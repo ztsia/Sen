@@ -9,6 +9,8 @@ on:
       - 'apps/shell/**'
       - 'apps/web/**'
       - 'packages/**'
+      - 'fixtures/**'
+      - 'docs/notifications.md'
       - 'pnpm-lock.yaml'
       - '.github/workflows/shell.yml'
   pull_request:
@@ -16,6 +18,8 @@ on:
       - 'apps/shell/**'
       - 'apps/web/**'
       - 'packages/**'
+      - 'fixtures/**'
+      - 'docs/notifications.md'
       - 'pnpm-lock.yaml'
       - '.github/workflows/shell.yml'
   workflow_dispatch:

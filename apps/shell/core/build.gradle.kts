@@ -16,6 +16,8 @@ kotlin {
 
 dependencies {
     testImplementation(kotlin("test"))
+    // Reads fixtures/parse/golden.json, the template engine's shared test file (B09).
+    testImplementation("org.json:json:20250517")
 }
 
 tasks.test {
