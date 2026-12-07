@@ -7,8 +7,9 @@ import type { ChartDescription, KindProps, PointRef } from './types';
 
 // The one chart (spec §9.8, D151, D152). This file draws no geometry and imports neither Recharts nor
 // `ui/chart.tsx` (which imports it): the box, the legend and the table are the shell, in the first screen's
-// code; the kinds (`./recharts`), the popover and the range switch are lazy chunks, preloaded once the
-// first frame has painted (`load.ts`). Until it arrives the box keeps its final height, so nothing jumps.
+// code; the kinds (`./recharts`), the popover and the range switch are lazy chunks, fetched when the first
+// chart mounts (a preload after first paint cost every screen 2 MB of heap and slowed first taps: QA, B08).
+// Until it arrives the box keeps its final height, so nothing jumps.
 
 const Kinds = React.lazy(() => import('./recharts'));
 const HeldPopover = React.lazy(() => import('./popover'));
