@@ -6,6 +6,13 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import io.github.ztsia.sen.core.ChannelRef
 import io.github.ztsia.sen.core.RawEvent
+import io.github.ztsia.sen.core.templates.Compiled
+import io.github.ztsia.sen.core.templates.Direction
+import io.github.ztsia.sen.core.templates.Engine
+import io.github.ztsia.sen.core.templates.IgnoreReason
+import io.github.ztsia.sen.core.templates.Template
+import io.github.ztsia.sen.core.templates.TemplateKind
+import io.github.ztsia.sen.core.templates.TemplateStatus
 import io.github.ztsia.sen.sync.Meta
 
 /**
@@ -50,6 +57,7 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
         addMaybeOtp(db)
         addSync(db)
         addOfflineCopy(db)
+        addKnownWording(db)
         db.execSQL(
             """
             CREATE TABLE channel_drops (
@@ -70,6 +78,57 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
         if (oldVersion < 4) addSync(db)
         // 5: the offline copy (B08): categories, accounts and names, for the template engine and the category prompt
         if (oldVersion < 5) addOfflineCopy(db)
+        // 6: known wordings (B09): templates in the offline copy; an event read on the phone keeps its masked text
+        // beside its raw text, its parse, and the transaction it booked
+        if (oldVersion < 6) addKnownWording(db)
+    }
+
+    /**
+     * B09's known wordings. An event the phone read with a template is stored unmasked, with its masked
+     * text beside it (`masked_*`, what the sync sends so the server can check the mask), the read's outcome
+     * (`parse_status`, `parsed_by`, `parsed`) and the transaction it booked, in `transactions`: the phone
+     * never sends that one, the server books its own with the same id. `templates` joins the offline copy,
+     * the server's rows only. Amounts are integer sen.
+     */
+    private fun addKnownWording(db: SQLiteDatabase) {
+        db.execSQL("ALTER TABLE events ADD COLUMN masked_title TEXT")
+        db.execSQL("ALTER TABLE events ADD COLUMN masked_text TEXT")
+        db.execSQL("ALTER TABLE events ADD COLUMN masked_big_text TEXT")
+        db.execSQL("ALTER TABLE events ADD COLUMN parse_status TEXT")
+        db.execSQL("ALTER TABLE events ADD COLUMN parsed_by TEXT")
+        db.execSQL("ALTER TABLE events ADD COLUMN parsed TEXT")
+        db.execSQL(
+            """
+            CREATE TABLE templates (
+              id TEXT PRIMARY KEY,
+              package TEXT NOT NULL,
+              kind TEXT NOT NULL,
+              ignore_reason TEXT,
+              direction TEXT,
+              account_id TEXT,
+              status TEXT NOT NULL,
+              title TEXT NOT NULL,
+              text TEXT NOT NULL,
+              version INTEGER NOT NULL
+            )
+            """.trimIndent(),
+        )
+        db.execSQL(
+            """
+            CREATE TABLE transactions (
+              id TEXT PRIMARY KEY,
+              event_id TEXT NOT NULL,
+              account_id TEXT,
+              kind TEXT NOT NULL,
+              direction TEXT NOT NULL,
+              amount INTEGER NOT NULL,
+              occurred_at TEXT NOT NULL,
+              merchant_raw TEXT,
+              status TEXT NOT NULL,
+              created_at INTEGER NOT NULL
+            )
+            """.trimIndent(),
+        )
     }
 
     /**
@@ -162,7 +221,7 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
     }
 
     /** Stores a raw event; false when its dedupe key is already there. */
-    fun insert(e: RawEvent, now: Long = System.currentTimeMillis()): Boolean {
+    fun insert(e: RawEvent, now: Long = System.currentTimeMillis(), parseStatus: String? = null): Boolean {
         val values =
             ContentValues().apply {
                 put("dedupe_key", e.dedupeKey)
@@ -175,10 +234,91 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
                 put("text", e.text)
                 put("big_text", e.bigText)
                 put("maybe_otp", if (e.maybeOtp) 1 else 0)
+                put("parse_status", parseStatus)
                 put("captured_at", now)
             }
         return writableDatabase.insertWithOnConflict("events", null, values, SQLiteDatabase.CONFLICT_IGNORE) != -1L
     }
+
+    /** What the phone's read of an event kept: its status, the template that read it, and the read as JSON. */
+    data class Read(val status: String, val templateId: String, val parsed: String)
+
+    /** The transaction an event's read booked on the phone. [amount] is integer sen. */
+    data class LocalTxn(
+        val id: String,
+        val eventId: String,
+        val accountId: String?,
+        val kind: String,
+        val direction: String,
+        val amount: Long,
+        val occurredAt: String,
+        val merchantRaw: String?,
+        val status: String,
+    )
+
+    /**
+     * Stores an event a template read (B09): [raw] holds the masked text (what its dedupe key is of),
+     * [title], [text] and [bigText] the text as the app wrote it. The event and its booked transaction go in
+     * one SQLite transaction; false, and nothing stored, when its dedupe key is already there.
+     */
+    fun insertRead(
+        raw: RawEvent,
+        title: String?,
+        text: String?,
+        bigText: String?,
+        read: Read,
+        txn: LocalTxn?,
+        now: Long = System.currentTimeMillis(),
+    ): Boolean {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            val values =
+                ContentValues().apply {
+                    put("dedupe_key", raw.dedupeKey)
+                    put("package", raw.packageName)
+                    put("channel", raw.channel)
+                    put("notification_key", raw.key)
+                    put("post_time", raw.postTime)
+                    put("when_ms", raw.whenMillis)
+                    put("title", title)
+                    put("text", text)
+                    put("big_text", bigText)
+                    put("masked_title", raw.title)
+                    put("masked_text", raw.text)
+                    put("masked_big_text", raw.bigText)
+                    put("maybe_otp", 0)
+                    put("parse_status", read.status)
+                    put("parsed_by", read.templateId)
+                    put("parsed", read.parsed)
+                    put("captured_at", now)
+                }
+            if (db.insertWithOnConflict("events", null, values, SQLiteDatabase.CONFLICT_IGNORE) == -1L) return false
+            if (txn != null) {
+                db.execSQL(
+                    "INSERT OR IGNORE INTO transactions (id, event_id, account_id, kind, direction, amount, occurred_at, merchant_raw, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    arrayOf<Any?>(txn.id, txn.eventId, txn.accountId, txn.kind, txn.direction, txn.amount, txn.occurredAt, txn.merchantRaw, txn.status, now),
+                )
+            }
+            db.setTransactionSuccessful()
+            return true
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    /** The transactions the phone booked itself, oldest first. */
+    fun transactions(): List<LocalTxn> =
+        readableDatabase.rawQuery(
+            "SELECT id, event_id, account_id, kind, direction, amount, occurred_at, merchant_raw, status FROM transactions ORDER BY created_at, id",
+            null,
+        ).use { c ->
+            buildList {
+                while (c.moveToNext()) {
+                    add(LocalTxn(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getLong(5), c.getString(6), c.getString(7), c.getString(8)))
+                }
+            }
+        }
 
     data class Stored(
         val id: Long,
@@ -193,6 +333,13 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
         val synced: Boolean,
         val maybeOtp: Boolean,
         val refused: String? = null,
+        /** B09: set when the event was read on the phone or marked `skipped` / `unparsed` at capture. */
+        val parseStatus: String? = null,
+        val parsedBy: String? = null,
+        val parsed: String? = null,
+        val maskedTitle: String? = null,
+        val maskedText: String? = null,
+        val maskedBigText: String? = null,
     )
 
     /** Newest first; `before` pages by id; `pending` keeps only what the server hasn't answered for yet. */
@@ -210,7 +357,7 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
             args += ids.map { it.toString() }
         }
         val sql =
-            "SELECT id, package, channel, post_time, when_ms, title, text, big_text, captured_at, synced_at, maybe_otp, refused FROM events" +
+            "SELECT id, package, channel, post_time, when_ms, title, text, big_text, captured_at, synced_at, maybe_otp, refused, parse_status, parsed_by, parsed, masked_title, masked_text, masked_big_text FROM events" +
                 (if (where.isEmpty()) "" else " WHERE " + where.joinToString(" AND ")) +
                 " ORDER BY id DESC LIMIT ?"
         args += limit.toString()
@@ -231,6 +378,12 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
                             synced = !c.isNull(9),
                             maybeOtp = c.getInt(10) == 1,
                             refused = c.getString(11),
+                            parseStatus = c.getString(12),
+                            parsedBy = c.getString(13),
+                            parsed = c.getString(14),
+                            maskedTitle = c.getString(15),
+                            maskedText = c.getString(16),
+                            maskedBigText = c.getString(17),
                         ),
                     )
                 }
@@ -251,12 +404,16 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
         val text: String?,
         val bigText: String?,
         val maybeOtp: Boolean,
+        /** Set only for an event read with a template: its text above is unmasked, and the server checks this against it. */
+        val maskedTitle: String? = null,
+        val maskedText: String? = null,
+        val maskedBigText: String? = null,
     )
 
     /** Oldest first. */
     fun pendingEvents(limit: Int): List<Pending> =
         readableDatabase.rawQuery(
-            "SELECT id, dedupe_key, package, channel, notification_key, post_time, when_ms, title, text, big_text, maybe_otp " +
+            "SELECT id, dedupe_key, package, channel, notification_key, post_time, when_ms, title, text, big_text, maybe_otp, masked_title, masked_text, masked_big_text " +
                 "FROM events WHERE $PENDING ORDER BY id ASC LIMIT ?",
             arrayOf(limit.toString()),
         ).use { c ->
@@ -275,6 +432,9 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
                             text = c.getString(8),
                             bigText = c.getString(9),
                             maybeOtp = c.getInt(10) == 1,
+                            maskedTitle = c.getString(11),
+                            maskedText = c.getString(12),
+                            maskedBigText = c.getString(13),
                         ),
                     )
                 }
@@ -418,6 +578,20 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
 
     data class AccountName(val id: String, val packageName: String, val label: String, val accountId: String)
 
+    /** A parse template as the server's changes carry it (B09); the engine's [Template] is made from it. */
+    data class TemplateRow(
+        val id: String,
+        val packageName: String,
+        val kind: String,
+        val ignoreReason: String?,
+        val direction: String?,
+        val accountId: String?,
+        val status: String,
+        val title: String,
+        val text: String,
+        val version: Long,
+    )
+
     /**
      * One page of the offline copy and the version it brings, in one transaction: a crash can't leave a
      * version without its rows. `ownNames` null means unchanged in this page; a list, even empty, replaces.
@@ -428,6 +602,7 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
         accountNames: List<AccountName>,
         ownNames: List<String>?,
         version: Long,
+        templates: List<TemplateRow> = emptyList(),
     ) {
         writableDatabase.transaction {
             categories.forEach {
@@ -448,12 +623,74 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
                     arrayOf<Any?>(it.id, it.packageName, it.label, it.accountId),
                 )
             }
+            templates.forEach {
+                // a template changes only upward: the row the server holds at a newer version replaces the phone's
+                val have = rawQuery("SELECT version FROM templates WHERE id = ?", arrayOf(it.id)).use { c -> if (c.moveToFirst()) c.getLong(0) else null }
+                if (have == null || it.version > have) {
+                    execSQL(
+                        "INSERT OR REPLACE INTO templates (id, package, kind, ignore_reason, direction, account_id, status, title, text, version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        arrayOf<Any?>(it.id, it.packageName, it.kind, it.ignoreReason, it.direction, it.accountId, it.status, it.title, it.text, it.version),
+                    )
+                }
+            }
             if (ownNames != null) {
                 execSQL("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", arrayOf<Any>(Meta.OWN_NAMES, org.json.JSONArray(ownNames).toString()))
             }
             execSQL("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", arrayOf<Any>(Meta.CHANGES_VERSION, version.toString()))
         }
+        // the templates may have changed: compile them again on the next notification
+        dropCompiled()
     }
+
+    /** The templates of the offline copy, rejected ones too (the engine never tries those). */
+    fun templates(): List<TemplateRow> =
+        readableDatabase.rawQuery(
+            "SELECT id, package, kind, ignore_reason, direction, account_id, status, title, text, version FROM templates ORDER BY package, id",
+            null,
+        ).use { c ->
+            buildList {
+                while (c.moveToNext()) {
+                    add(TemplateRow(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getString(6), c.getString(7), c.getString(8), c.getLong(9)))
+                }
+            }
+        }
+
+    @Volatile private var compiledCache: List<Compiled>? = null
+    @Volatile private var cacheGeneration = 0
+
+    private fun dropCompiled() {
+        cacheGeneration++
+        compiledCache = null
+    }
+
+    /**
+     * The templates compiled for the engine, once, until the next merge. A row the engine can't read (a kind
+     * or status this build doesn't know) or that won't compile is skipped, never a crash: the listener reads
+     * every notification with this.
+     */
+    fun compiledTemplates(): List<Compiled> =
+        compiledCache ?: synchronized(this) {
+            val generation = cacheGeneration
+            compiledCache ?: templates().mapNotNull { row ->
+                try {
+                    Engine.compile(
+                        Template(
+                            id = row.id,
+                            packageName = row.packageName,
+                            kind = TemplateKind.entries.single { it.wire == row.kind },
+                            ignoreReason = row.ignoreReason?.let { r -> IgnoreReason.entries.single { it.wire == r } },
+                            direction = row.direction?.let { d -> Direction.entries.single { it.wire == d } },
+                            accountId = row.accountId,
+                            status = TemplateStatus.entries.single { it.wire == row.status },
+                            title = row.title,
+                            text = row.text,
+                        ),
+                    )
+                } catch (_: RuntimeException) {
+                    null
+                }
+            }.also { if (generation == cacheGeneration) compiledCache = it }
+        }
 
     /** By position, then name; archived ones only when asked for. */
     fun categories(includeArchived: Boolean = false): List<Category> =
@@ -549,8 +786,11 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
             execSQL("DELETE FROM categories")
             execSQL("DELETE FROM accounts")
             execSQL("DELETE FROM account_names")
+            execSQL("DELETE FROM templates")
+            execSQL("DELETE FROM transactions")
             execSQL("DELETE FROM meta")
         }
+        dropCompiled()
     }
 
     // What the last sync learned (B07).
@@ -578,7 +818,7 @@ class Outbox private constructor(context: Context) : SQLiteOpenHelper(context, N
 
     companion object {
         private const val NAME = "outbox.db"
-        private const val VERSION = 5
+        private const val VERSION = 6
         private const val PENDING = "synced_at IS NULL AND refused IS NULL"
         private const val DAY_MS = 86_400_000L
         private const val TEN_MIN_MS = 600_000L
