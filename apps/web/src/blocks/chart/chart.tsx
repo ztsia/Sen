@@ -125,6 +125,7 @@ export function Chart({ description: d, onOpen, onRange, table = true, className
                   style={{ background: it.color }}
                 />
                 {it.label}
+                {it.total ? <span className="num font-semibold text-foreground">{it.total}</span> : null}
               </button>
             </li>
           ))}

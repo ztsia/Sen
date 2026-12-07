@@ -1,7 +1,7 @@
 // What the shell needs from a description without drawing it: how a value reads, what a tap shows, the
 // table behind the chart, the legend and the box's height. Pure and small, so none of it joins the lazy chunk.
 import { formatSen, percent } from '@sen/core/money';
-import { roleColor, type Role } from './roles';
+import { roleColor, seriesRole, type Role } from './roles';
 import type { ChartDescription, PointRef, Unit } from './types';
 
 /** `sen` is integer sen, `count` a plain number, `percent` a share from 0 to 1. */
@@ -39,11 +39,23 @@ export function pointView(
     case 'barLine': {
       const title = d.x[ref.index];
       if (title === undefined) return null;
-      const inColumn = d.series.filter((s) => !hidden.has(s.key) && (ref.series === COLUMN || s.key === ref.series));
+      const visible = d.series.filter((s) => !hidden.has(s.key));
+      const inColumn = visible.filter((s) => ref.series === COLUMN || s.key === ref.series);
+      // a chart of shares reads each figure as its share of the column's total, not as an amount
+      const share = (d.kind === 'area' && d.stack === 'share') || (d.kind === 'stackedBar' && d.share);
+      const total = visible.reduce((n, s) => n + (s.values[ref.index] ?? 0), 0);
       const rows = inColumn.flatMap((s) => {
         const v = s.values[ref.index];
         const u = d.kind === 'barLine' && s.key === d.line && d.lineUnit ? d.lineUnit : d.unit;
-        return v == null ? [] : [{ key: s.key, label: s.label, role: s.role, value: formatValue(u, v) }];
+        if (v == null) return [];
+        return [
+          {
+            key: s.key,
+            label: s.label,
+            role: s.role,
+            value: share ? formatValue('percent', total > 0 ? v / total : 0) : formatValue(u, v),
+          },
+        ];
       });
       return { title, rows };
     }
@@ -177,16 +189,36 @@ export interface LegendEntry {
   label: string;
   color: string;
   line?: boolean;
+  /** The series' total, already read in words (`amounts` legends). */
+  total?: string;
 }
 /** A legend for two or more series (patterns §4: identity is never colour alone); none for one. */
 export function legendOf(d: ChartDescription): LegendEntry[] {
+  if (d.legend === 'none') return [];
+  const amounts = d.legend === 'amounts';
   if (d.kind === 'line' || d.kind === 'area' || d.kind === 'bar' || d.kind === 'stackedBar' || d.kind === 'barLine') {
-    return d.series.length < 2
-      ? []
-      : d.series.map((s) => ({ key: s.key, label: s.label, color: roleColor(s.role), line: d.kind === 'line' }));
+    if (d.series.length < 2 && !amounts) return [];
+    return d.series.map((s) => ({
+      key: s.key,
+      label: s.label,
+      color: roleColor(s.role),
+      line: d.kind === 'line',
+      total: amounts
+        ? formatValue(
+            d.unit,
+            s.values.reduce<number>((n, v) => n + (v ?? 0), 0),
+          )
+        : undefined,
+    }));
   }
-  if (d.kind === 'donut')
-    return d.parts.map((p) => ({ key: p.key, label: p.label, color: roleColor(p.role ?? 'accent') }));
+  if (d.kind === 'donut') {
+    return d.parts.map((p, i) => ({
+      key: p.key,
+      label: p.label,
+      color: roleColor(p.role ?? seriesRole(i)),
+      total: amounts ? formatValue(d.unit, p.value) : undefined,
+    }));
+  }
   return [];
 }
 
@@ -210,7 +242,7 @@ export function heightOf(d: ChartDescription): number | null {
     case 'flow':
       return 208;
     case 'ring':
-      return d.rings.length > 1 ? 160 : 96;
+      return d.size ?? (d.rings.length > 1 ? 160 : 96);
     case 'spark':
       return 48;
     case 'calendar':

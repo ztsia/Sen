@@ -39,6 +39,8 @@ interface Base {
   /** Where its data comes from, and a note such as *Estimated from your last three cycles*. */
   note?: string;
   unit: Unit;
+  /** The legend: `auto` for two or more series, `amounts` with each series' total beside its name (fixed costs · spent · left), `none`. */
+  legend?: 'auto' | 'amounts' | 'none';
   /** The switch that changes the range (a cycle, three months, a year); the caller supplies each range's data. */
   ranges?: { options: { key: string; label: string }[]; value: string };
 }
@@ -106,6 +108,8 @@ export interface RingChart extends Base {
   /** One, or several with a total. `target` 0 means no target (a plain share). */
   rings: { key: string; label: string; value: number; target: number; role?: Role }[];
   total?: boolean;
+  /** The chart's height and width in px; default 96 for one ring, 160 for several. */
+  size?: number;
 }
 export interface TreemapChart extends Base {
   kind: 'treemap';
