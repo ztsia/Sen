@@ -1,0 +1,2169 @@
+{
+  "user": "c989b214-13b4-48bc-adae-079a3e1eb4c8",
+  "accounts": [
+    {
+      "id": "969e6b67-e15f-4157-849f-4fcea9fa83d9",
+      "notifierPackage": "my.rytbank.app",
+      "archived": false
+    },
+    {
+      "id": "dd496bbd-3abf-4369-96e7-0ca104771a0e",
+      "notifierPackage": "my.com.tngdigital.ewallet",
+      "archived": false
+    },
+    {
+      "id": "e86bd91c-742f-4fac-b0e6-c92c3c88c315",
+      "notifierPackage": "com.pbb.mypb",
+      "archived": false
+    },
+    {
+      "id": "6c4b6838-375a-477f-96f6-71d3472301cc",
+      "notifierPackage": "com.grabtaxi.passenger",
+      "archived": true
+    },
+    {
+      "id": "3c1bf1d8-d959-428b-9a8e-89f7c82ab84a",
+      "notifierPackage": null,
+      "archived": false
+    }
+  ],
+  "accountNames": [
+    {
+      "package": "my.rytbank.app",
+      "label": "Main Account",
+      "accountId": "3c1bf1d8-d959-428b-9a8e-89f7c82ab84a"
+    }
+  ],
+  "normalise": [
+    [
+      "‘a’",
+      "'a'"
+    ],
+    [
+      "xʼy",
+      "x'y"
+    ],
+    [
+      "x′y",
+      "x'y"
+    ],
+    [
+      "You’ve received money!",
+      "You've received money!"
+    ],
+    [
+      "a b",
+      "a b"
+    ],
+    [
+      "a b",
+      "a b"
+    ],
+    [
+      " \tTEXT　",
+      "TEXT"
+    ],
+    [
+      " \t Trim me \t ",
+      "Trim me"
+    ],
+    [
+      "a\n\nb",
+      "a b"
+    ],
+    [
+      "a  \t b",
+      "a b"
+    ],
+    [
+      "﻿x",
+      "x"
+    ],
+    [
+      "café",
+      "café"
+    ],
+    [
+      "RM Card Payment",
+      "RM Card Payment"
+    ],
+    [
+      "",
+      ""
+    ]
+  ],
+  "amounts": [
+    [
+      "0",
+      0
+    ],
+    [
+      "0.5",
+      50
+    ],
+    [
+      "0.50",
+      50
+    ],
+    [
+      "5",
+      500
+    ],
+    [
+      "5.5",
+      550
+    ],
+    [
+      "12.90",
+      1290
+    ],
+    [
+      "1,000",
+      100000
+    ],
+    [
+      "1000.5",
+      100050
+    ],
+    [
+      "1,234.50",
+      123450
+    ],
+    [
+      "05.00",
+      null
+    ],
+    [
+      "007",
+      null
+    ],
+    [
+      "1,00",
+      null
+    ],
+    [
+      "12.345",
+      null
+    ],
+    [
+      "99999999999.99",
+      9999999999999
+    ],
+    [
+      "100000000000.00",
+      null
+    ],
+    [
+      "",
+      null
+    ],
+    [
+      "1,2345",
+      null
+    ]
+  ],
+  "templates": [
+    {
+      "key": "ryt-transfer-out",
+      "package": "my.rytbank.app",
+      "kind": "out",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Nice! Transfer settled!",
+      "text": "You've sent RM{amount} to {name} on {date}, {time} (GMT+8) using your {account}.",
+      "skeleton": "Nice! Transfer settled!\nYou've sent RM{amount} to {name} on {date}, {time} (GMT+8) using your {account}.",
+      "skeletonHash": "73871ff6266514fe5e9073afc31e5f3f0652349f6350d9d4948b1ba4931fcfd0",
+      "id": "72839f6c-9497-5c09-945f-1f379ac77943"
+    },
+    {
+      "key": "ryt-transfer-in",
+      "package": "my.rytbank.app",
+      "kind": "in",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Your money is in!",
+      "text": "You've received RM{amount} from {name} on {date}, {time} (GMT+8).",
+      "skeleton": "Your money is in!\nYou've received RM{amount} from {name} on {date}, {time} (GMT+8).",
+      "skeletonHash": "e3e29569aab46e97e7b5e6e921d7432c44d533649445003cf3e191145d51850f",
+      "id": "c4e8218b-a5d2-561e-adbd-725ed2c02ef8"
+    },
+    {
+      "key": "ryt-card-paid",
+      "package": "my.rytbank.app",
+      "kind": "out",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Card payment completed 👍",
+      "text": "RM{amount} paid at {merchant} using your {account}.",
+      "skeleton": "Card payment completed 👍\nRM{amount} paid at {merchant} using your {account}.",
+      "skeletonHash": "2c2197181ed2ba13ea08554b040c967f9af8faaf7749737f23e322916f6c79ed",
+      "id": "aef62983-50e0-5a19-830a-e759e2504ae6"
+    },
+    {
+      "key": "ryt-card-hold",
+      "package": "my.rytbank.app",
+      "kind": "hold",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Card payment on hold ⏳",
+      "text": "RM{amount} is on hold with {merchant} from your {account}.",
+      "skeleton": "Card payment on hold ⏳\nRM{amount} is on hold with {merchant} from your {account}.",
+      "skeletonHash": "9d5f5dcaccbcf52ec382710dbe22b48a7bed9dad27992415b4472a145860df93",
+      "id": "523681ef-0da2-578d-9a50-16e2862e57df"
+    },
+    {
+      "key": "otp-ignore",
+      "package": "my.rytbank.app",
+      "kind": "ignore",
+      "ignoreReason": "otp",
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Ryt Bank",
+      "text": "Your TAC is {reference}. Do not share it with anyone.",
+      "skeleton": "Ryt Bank\nYour TAC is {reference}. Do not share it with anyone.",
+      "skeletonHash": "4e11149b367d17cf26f5112f6662cab488b4f3648bcc97a50986161f46f9028b",
+      "id": "e42bfa99-e94c-5a76-987f-83f5701b1d57"
+    },
+    {
+      "key": "ryt-internal",
+      "package": "my.rytbank.app",
+      "kind": "internal",
+      "ignoreReason": null,
+      "direction": "out",
+      "accountId": null,
+      "status": "active",
+      "title": "Moved to GO+",
+      "text": "RM{amount} moved to your GO+ account.",
+      "skeleton": "Moved to GO+\nRM{amount} moved to your GO+ account.",
+      "skeletonHash": "6fd3997a6db624350b7864c11d774ef147c527b099af959c23fd7562441d72fa",
+      "id": "5fd39e16-24b5-5c89-aae3-f1d55e04d19d"
+    },
+    {
+      "key": "ryt-card-paid-provisional",
+      "package": "my.rytbank.app",
+      "kind": "out",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "provisional",
+      "title": "Card payment completed 👍",
+      "text": "RM{amount} paid at {any}.",
+      "skeleton": "Card payment completed 👍\nRM{amount} paid at {any}.",
+      "skeletonHash": "8a5f12124aec4e0f8855c8ae4b786566402cd293d5a4acfb28f07a7aa89c7198",
+      "id": "79f846a7-4f22-561a-a44a-9bef1a127583"
+    },
+    {
+      "key": "tng-duitnow-out",
+      "package": "my.com.tngdigital.ewallet",
+      "kind": "out",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": "dd496bbd-3abf-4369-96e7-0ca104771a0e",
+      "status": "active",
+      "title": "DuitNow Transfer is successful!",
+      "text": "You have successfully transferred RM {amount} to {name}.",
+      "skeleton": "DuitNow Transfer is successful!\nYou have successfully transferred RM {amount} to {name}.",
+      "skeletonHash": "f831570ab12f0b7105b551c206cf6e7772798e262d12f807bbf8f0c2b461f86d",
+      "id": "0f0fc8ca-5a8a-5147-8f1f-992783b32817"
+    },
+    {
+      "key": "tng-money-in",
+      "package": "my.com.tngdigital.ewallet",
+      "kind": "in",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "You’ve received money!",
+      "text": "{name} has transferred RM {amount} to you. Tap here to check the transaction details.",
+      "skeleton": "You've received money!\n{name} has transferred RM {amount} to you. Tap here to check the transaction details.",
+      "skeletonHash": "9237aff33fe45588f02609223fe35dfdbb9467276579907b916fe6fc12eabc98",
+      "id": "e9b41060-690b-5e1f-a96b-302d109d8dc6"
+    },
+    {
+      "key": "tng-go-cash-in",
+      "package": "my.com.tngdigital.ewallet",
+      "kind": "ignore",
+      "ignoreReason": "status",
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Cash In Successful",
+      "text": "You have successfully cashed in RM{amount} into your GO+ account.",
+      "skeleton": "Cash In Successful\nYou have successfully cashed in RM{amount} into your GO+ account.",
+      "skeletonHash": "3e832b5b7c5c9c5ab1ab3a8ed06611dc43afe525020c0ce402f2fba2ec0de889",
+      "id": "c6543a61-3070-53ce-9907-9823298e6478"
+    },
+    {
+      "key": "rejected-catchall",
+      "package": "my.com.tngdigital.ewallet",
+      "kind": "out",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "rejected",
+      "title": "{any}",
+      "text": "{any}RM{amount}{any}",
+      "skeleton": "{any}\n{any}RM{amount}{any}",
+      "skeletonHash": "9759255b6c3d152950a4bcd2ae10cb7d8f87c9ad8678e5315e5761ebf20d0e52",
+      "id": "dc2f452b-810d-51d4-8dfb-0686b6fc1599"
+    },
+    {
+      "key": "mypb-transfer-in",
+      "package": "com.pbb.mypb",
+      "kind": "in",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Money Received",
+      "text": "PBB. You have received a DuitNow Transfer of RM{amount} from {name}.",
+      "skeleton": "Money Received\nPBB. You have received a DuitNow Transfer of RM{amount} from {name}.",
+      "skeletonHash": "7f87a11f934a516aaf7f3dc2298c771d41c80aa8bd231fefdbc7c4212fabfffe",
+      "id": "e951f17c-ee1f-554c-8e3e-a42faab59932"
+    },
+    {
+      "key": "mypb-time-only",
+      "package": "com.pbb.mypb",
+      "kind": "out",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Payment",
+      "text": "RM{amount} paid at {time}.",
+      "skeleton": "Payment\nRM{amount} paid at {time}.",
+      "skeletonHash": "8912876496ed25d350925bb20c71c65a52d59cc7fb3046954f1268f66681ebaf",
+      "id": "2a47c2ae-fa34-5b81-bbc4-000a22ae06fb"
+    },
+    {
+      "key": "mypb-date-only",
+      "package": "com.pbb.mypb",
+      "kind": "out",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Payment made",
+      "text": "RM{amount} paid on {date}.",
+      "skeleton": "Payment made\nRM{amount} paid on {date}.",
+      "skeletonHash": "b5c04e77ab855b6bb648125a85fa819d6efa0d418ac325606b0b33f139e719a6",
+      "id": "71c52292-f739-5d85-8106-a4b3878c4102"
+    },
+    {
+      "key": "mypb-balance-ref",
+      "package": "com.pbb.mypb",
+      "kind": "out",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Payment ok",
+      "text": "RM{amount} to {merchant}, ref {reference}. Bal RM{balance}",
+      "skeleton": "Payment ok\nRM{amount} to {merchant}, ref {reference}. Bal RM{balance}",
+      "skeletonHash": "11441c54290a667792dbffb823fc8bf86597193b3548b690201220250e994d6f",
+      "id": "7e31459b-b192-5bc6-a74f-2ae4c07249fe"
+    },
+    {
+      "key": "tie-merchant",
+      "package": "com.pbb.mypb",
+      "kind": "out",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Paid",
+      "text": "RM{amount} to {merchant}.",
+      "skeleton": "Paid\nRM{amount} to {merchant}.",
+      "skeletonHash": "31804d66fc7b6a4fa3d2812a40a30c0204f6b2d2546cee4f9a38ca7e08a62ff2",
+      "id": "b1678376-5e1e-5e0b-b01b-2112f1f00ba7"
+    },
+    {
+      "key": "tie-name",
+      "package": "com.pbb.mypb",
+      "kind": "out",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Paid",
+      "text": "RM{amount} to {name}.",
+      "skeleton": "Paid\nRM{amount} to {name}.",
+      "skeletonHash": "c3091842c9e2142d49e25981be1f1d6f1b1f14747d49b70a5843f7ccc479dc2f",
+      "id": "a7f5c725-b076-5cf3-bc84-3c880126de1b"
+    },
+    {
+      "key": "grab-hold",
+      "package": "com.grabtaxi.passenger",
+      "kind": "hold",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "RM{amount} is currently on hold",
+      "text": "You'll only be charged the final amount once the service is complete. Any unused amount will be returned to your payment method.",
+      "skeleton": "RM{amount} is currently on hold\nYou'll only be charged the final amount once the service is complete. Any unused amount will be returned to your payment method.",
+      "skeletonHash": "e850e96914447de17ab380e1a739e0b3aa47c0bf458e40d576df0897fbb80629",
+      "id": "40e42a8e-59f7-59bf-84e4-af58fee9fccd"
+    },
+    {
+      "key": "grab-order-placed",
+      "package": "com.grabtaxi.passenger",
+      "kind": "ignore",
+      "ignoreReason": "status",
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "GrabFood – Group Order",
+      "text": "Group order placed! Your food is on the way.",
+      "skeleton": "GrabFood – Group Order\nGroup order placed! Your food is on the way.",
+      "skeletonHash": "1f21ee5ac2574124614e31cd1fa73e6eb4c1947703b39fa7d6bd49e8a74c985e",
+      "id": "584fe00a-4b38-58f0-b644-d01943c25719"
+    },
+    {
+      "key": "grab-arrived",
+      "package": "com.grabtaxi.passenger",
+      "kind": "context",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "{name}’s group order has arrived",
+      "text": "Enjoy your food from {merchant}!",
+      "skeleton": "{name}'s group order has arrived\nEnjoy your food from {merchant}!",
+      "skeletonHash": "dfc5ff73ca179896fe98eb8a8e1dd1e7ee7d4f00d0a9aa564d2fed493ff1785b",
+      "id": "97feba48-b59b-5613-b2a1-b0aeb9313bbe"
+    },
+    {
+      "key": "grab-collected",
+      "package": "com.grabtaxi.passenger",
+      "kind": "ignore",
+      "ignoreReason": "status",
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "Collected your food?",
+      "text": "Let the host know, so they can ensure everyone gets exactly what they ordered.",
+      "skeleton": "Collected your food?\nLet the host know, so they can ensure everyone gets exactly what they ordered.",
+      "skeletonHash": "6a2990a14e40695b90e30b35244cb8f381274f146b87f2c9feafd574a1845ec6",
+      "id": "88e483ce-9791-5d0a-a686-1fd2dbb0cb93"
+    },
+    {
+      "key": "grab-charge",
+      "package": "com.grabtaxi.passenger",
+      "kind": "out",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "",
+      "text": "Your GrabPay Wallet has been charged MYR {amount} for booking {reference}.",
+      "skeleton": "\nYour GrabPay Wallet has been charged MYR {amount} for booking {reference}.",
+      "skeletonHash": "60407a0fa3229f3b6ab7c0890d3b1431dfcbd70fd372afa624a693610176571f",
+      "id": "751e7e68-4b1e-508d-961c-d2e6232bf2e1"
+    },
+    {
+      "key": "grab-grabcoins",
+      "package": "com.grabtaxi.passenger",
+      "kind": "context",
+      "ignoreReason": null,
+      "direction": null,
+      "accountId": null,
+      "status": "active",
+      "title": "You just earned {any} GrabCoins from {service}",
+      "text": "Check out our catalogue to use your GrabCoins!",
+      "skeleton": "You just earned {any} GrabCoins from {service}\nCheck out our catalogue to use your GrabCoins!",
+      "skeletonHash": "f9b0b2febdae60168e0c10109743b36dadd6bb026bffc6e9eeae3af168eb1e20",
+      "id": "a20c75c8-4f83-57a5-a17d-0492d9bd3e21"
+    }
+  ],
+  "refused": [
+    {
+      "title": "Shop",
+      "text": "RM{amount} at {foo}",
+      "kind": "out",
+      "why": "an unknown blank, {foo}"
+    },
+    {
+      "title": "Paid",
+      "text": "RM{amount} done}",
+      "kind": "out",
+      "why": "a stray } outside a blank"
+    },
+    {
+      "title": "Paid",
+      "text": "Paid at {merchant}",
+      "kind": "out",
+      "why": "a money kind with no {amount}"
+    },
+    {
+      "title": "Balance",
+      "text": "Balance RM{balance}",
+      "kind": "in",
+      "why": "a money kind with only {balance}"
+    }
+  ],
+  "events": [
+    {
+      "name": "ryt-transfer-out-raw",
+      "id": "63f758e2-99d6-4ba0-92af-35f4485cc292",
+      "package": "my.rytbank.app",
+      "title": "Nice! Transfer settled!",
+      "text": "You've sent RM42.50 to TAN WEI MING on 12/9/2026, 9:47 PM (GMT+8) using your Main Account.",
+      "bigText": null,
+      "when": 1789220851123,
+      "expect": {
+        "template": "ryt-transfer-out",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 4250,
+          "balance": null,
+          "name": "TAN WEI MING",
+          "merchant": null,
+          "service": null,
+          "account": "Main Account",
+          "reference": null,
+          "occurredAt": "2026-09-12T13:47:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "72839f6c-9497-5c09-945f-1f379ac77943",
+          "txn": {
+            "id": "76ad7660-02a0-5aaa-819c-319e4c50df5e",
+            "accountId": "3c1bf1d8-d959-428b-9a8e-89f7c82ab84a",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 4250,
+            "occurredAt": "2026-09-12T13:47:00Z",
+            "merchantRaw": "TAN WEI MING",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "ryt-transfer-in-raw",
+      "id": "231c0459-31dc-440d-a2b0-db325cf932e1",
+      "package": "my.rytbank.app",
+      "title": "Your money is in!",
+      "text": "You've received RM42.50 from TAN WEI MING on 12/9/2026, 9:48 PM (GMT+8).",
+      "bigText": null,
+      "when": 1789220882456,
+      "expect": {
+        "template": "ryt-transfer-in",
+        "status": "parsed",
+        "result": {
+          "kind": "in",
+          "amount": 4250,
+          "balance": null,
+          "name": "TAN WEI MING",
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-09-12T13:48:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "c4e8218b-a5d2-561e-adbd-725ed2c02ef8",
+          "txn": {
+            "id": "924056bb-d699-51a8-90e8-4ff1ebd2bca7",
+            "accountId": "969e6b67-e15f-4157-849f-4fcea9fa83d9",
+            "kind": "income",
+            "direction": "in",
+            "amount": 4250,
+            "occurredAt": "2026-09-12T13:48:00Z",
+            "merchantRaw": "TAN WEI MING",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "ryt-card-hold-raw",
+      "id": "71e6ae42-202e-4c8e-ba58-b7a5fd7e3237",
+      "package": "my.rytbank.app",
+      "title": "Card payment on hold ⏳",
+      "text": "RM150.00 is on hold with Petron from your Main Account.",
+      "bigText": null,
+      "when": 1791195644789,
+      "expect": {
+        "template": "ryt-card-hold",
+        "status": "parsed",
+        "result": {
+          "kind": "hold",
+          "amount": 15000,
+          "balance": null,
+          "name": null,
+          "merchant": "Petron",
+          "service": null,
+          "account": "Main Account",
+          "reference": null,
+          "occurredAt": "2026-10-05T10:20:44Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "523681ef-0da2-578d-9a50-16e2862e57df",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "ryt-card-paid-raw",
+      "id": "87c60dca-d071-4ad0-acac-53580105a5b7",
+      "package": "my.rytbank.app",
+      "title": "Card payment completed 👍",
+      "text": "RM38.15 paid at Petron using your Main Account.",
+      "bigText": null,
+      "when": 1791195715012,
+      "expect": {
+        "template": "ryt-card-paid",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 3815,
+          "balance": null,
+          "name": null,
+          "merchant": "Petron",
+          "service": null,
+          "account": "Main Account",
+          "reference": null,
+          "occurredAt": "2026-10-05T10:21:55Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "aef62983-50e0-5a19-830a-e759e2504ae6",
+          "txn": {
+            "id": "6e691bc2-9e2e-5dea-bae5-e1263464016f",
+            "accountId": "3c1bf1d8-d959-428b-9a8e-89f7c82ab84a",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 3815,
+            "occurredAt": "2026-10-05T10:21:55Z",
+            "merchantRaw": "Petron",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "tng-duitnow-out-raw",
+      "id": "aa7c49dd-c4ed-4fab-a7e0-d76f003c8823",
+      "package": "my.com.tngdigital.ewallet",
+      "title": "DuitNow Transfer is successful!",
+      "text": "You have successfully transferred RM 18.00 to LIM KAH HOE.",
+      "bigText": null,
+      "when": 1789214710100,
+      "expect": {
+        "template": "tng-duitnow-out",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 1800,
+          "balance": null,
+          "name": "LIM KAH HOE",
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-09-12T12:05:10Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "0f0fc8ca-5a8a-5147-8f1f-992783b32817",
+          "txn": {
+            "id": "f230672e-8e42-57ce-a7e6-cc6e96bb6645",
+            "accountId": "dd496bbd-3abf-4369-96e7-0ca104771a0e",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 1800,
+            "occurredAt": "2026-09-12T12:05:10Z",
+            "merchantRaw": "LIM KAH HOE",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "tng-money-in-raw",
+      "id": "b911c769-aa56-457d-b600-4468e43ee877",
+      "package": "my.com.tngdigital.ewallet",
+      "title": "You’ve received money!",
+      "text": "TAN WEI MING has transferred RM 18.00 to you. Tap here to check the transaction details.",
+      "bigText": null,
+      "when": 1789215000250,
+      "expect": {
+        "template": "tng-money-in",
+        "status": "parsed",
+        "result": {
+          "kind": "in",
+          "amount": 1800,
+          "balance": null,
+          "name": "TAN WEI MING",
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-09-12T12:10:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "e9b41060-690b-5e1f-a96b-302d109d8dc6",
+          "txn": {
+            "id": "c2674f57-9073-5bd7-a15a-e0bfce4ed945",
+            "accountId": "dd496bbd-3abf-4369-96e7-0ca104771a0e",
+            "kind": "income",
+            "direction": "in",
+            "amount": 1800,
+            "occurredAt": "2026-09-12T12:10:00Z",
+            "merchantRaw": "TAN WEI MING",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "tng-go-cash-in-raw",
+      "id": "9ca01e7e-eedf-4a9c-9666-33249275ce3f",
+      "package": "my.com.tngdigital.ewallet",
+      "title": "Cash In Successful",
+      "text": "You have successfully cashed in RM25.00 into your GO+ account.",
+      "bigText": null,
+      "when": 1789215333000,
+      "expect": {
+        "template": "tng-go-cash-in",
+        "status": "ignored",
+        "result": {
+          "kind": "ignore",
+          "amount": 2500,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-09-12T12:15:33Z"
+        },
+        "booking": {
+          "eventStatus": "ignored",
+          "templateId": "c6543a61-3070-53ce-9907-9823298e6478",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "mypb-transfer-in-raw",
+      "id": "61cea284-1590-471b-9eba-578ab3ce9bef",
+      "package": "com.pbb.mypb",
+      "title": "Money Received",
+      "text": "PBB. You have received a DuitNow Transfer of RM150.00 from TAN WEI MING.",
+      "bigText": null,
+      "when": 1789261337640,
+      "expect": {
+        "template": "mypb-transfer-in",
+        "status": "parsed",
+        "result": {
+          "kind": "in",
+          "amount": 15000,
+          "balance": null,
+          "name": "TAN WEI MING",
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-09-13T01:02:17Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "e951f17c-ee1f-554c-8e3e-a42faab59932",
+          "txn": {
+            "id": "e4b5b5c5-0b69-51ca-9fa4-531cdb1b958b",
+            "accountId": "e86bd91c-742f-4fac-b0e6-c92c3c88c315",
+            "kind": "income",
+            "direction": "in",
+            "amount": 15000,
+            "occurredAt": "2026-09-13T01:02:17Z",
+            "merchantRaw": "TAN WEI MING",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "grab-hold-raw",
+      "id": "e10aa76a-91bd-4387-82c5-2174d8925e8d",
+      "package": "com.grabtaxi.passenger",
+      "title": "RM12.40 is currently on hold",
+      "text": "You'll only be charged the final amount once the service is complete. Any unused amount will be returned to your payment method.",
+      "bigText": null,
+      "when": 1791172800500,
+      "expect": {
+        "template": "grab-hold",
+        "status": "parsed",
+        "result": {
+          "kind": "hold",
+          "amount": 1240,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-10-05T04:00:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "40e42a8e-59f7-59bf-84e4-af58fee9fccd",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "grab-order-placed-raw",
+      "id": "5fd9ec21-a2d6-4c10-b417-89c406bafb56",
+      "package": "com.grabtaxi.passenger",
+      "title": "GrabFood – Group Order",
+      "text": "Group order placed! Your food is on the way.",
+      "bigText": null,
+      "when": 1791172801250,
+      "expect": {
+        "template": "grab-order-placed",
+        "status": "ignored",
+        "result": {
+          "kind": "ignore",
+          "amount": null,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-10-05T04:00:01Z"
+        },
+        "booking": {
+          "eventStatus": "ignored",
+          "templateId": "584fe00a-4b38-58f0-b644-d01943c25719",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "grab-arrived-raw",
+      "id": "7812fed1-25fd-4caa-98af-ab8bef85b6c0",
+      "package": "com.grabtaxi.passenger",
+      "title": "Tan Mei Ling’s group order has arrived",
+      "text": "Enjoy your food from Nasi Lemak Corner 植浆饭 - Bangsar [Non-Halal]!",
+      "bigText": null,
+      "when": 1791177005700,
+      "expect": {
+        "template": "grab-arrived",
+        "status": "parsed",
+        "result": {
+          "kind": "context",
+          "amount": null,
+          "balance": null,
+          "name": "Tan Mei Ling",
+          "merchant": "Nasi Lemak Corner 植浆饭 - Bangsar [Non-Halal]",
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-10-05T05:10:05Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "97feba48-b59b-5613-b2a1-b0aeb9313bbe",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "grab-collected-raw",
+      "id": "faf80c14-5f9f-474e-aaf6-e6eed78072bc",
+      "package": "com.grabtaxi.passenger",
+      "title": "Collected your food?",
+      "text": "Let the host know, so they can ensure everyone gets exactly what they ordered.",
+      "bigText": null,
+      "when": 1791177030000,
+      "expect": {
+        "template": "grab-collected",
+        "status": "ignored",
+        "result": {
+          "kind": "ignore",
+          "amount": null,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-10-05T05:10:30Z"
+        },
+        "booking": {
+          "eventStatus": "ignored",
+          "templateId": "88e483ce-9791-5d0a-a686-1fd2dbb0cb93",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "grab-charge-raw",
+      "id": "78ad51ff-dfa0-4ba6-8336-0369b7d4fb05",
+      "package": "com.grabtaxi.passenger",
+      "title": null,
+      "text": "Your GrabPay Wallet has been charged MYR 12.40 for booking 00129876543-K4XQ2PLM7RTWA-G-1.",
+      "bigText": null,
+      "when": 1791177062999,
+      "expect": {
+        "template": "grab-charge",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 1240,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": "00129876543-K4XQ2PLM7RTWA-G-1",
+          "occurredAt": "2026-10-05T05:11:02Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "751e7e68-4b1e-508d-961c-d2e6232bf2e1",
+          "txn": {
+            "id": "56babbe5-2248-5fe0-b973-2a998ab2e2fe",
+            "accountId": null,
+            "kind": "spend",
+            "direction": "out",
+            "amount": 1240,
+            "occurredAt": "2026-10-05T05:11:02Z",
+            "merchantRaw": null,
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "grab-grabcoins-raw",
+      "id": "a04ffb4c-dcdf-4599-95e4-56d8d462338d",
+      "package": "com.grabtaxi.passenger",
+      "title": "You just earned 6 GrabCoins from GrabFood",
+      "text": "Check out our catalogue to use your GrabCoins!",
+      "bigText": null,
+      "when": 1791177068420,
+      "expect": {
+        "template": "grab-grabcoins",
+        "status": "parsed",
+        "result": {
+          "kind": "context",
+          "amount": null,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": "GrabFood",
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-10-05T05:11:08Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "a20c75c8-4f83-57a5-a17d-0492d9bd3e21",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "ryt-transfer-out-masked",
+      "id": "1de64b8a-a060-469c-a91a-a974c4acc699",
+      "package": "my.rytbank.app",
+      "title": "Nice! Transfer settled!",
+      "text": "You've sent RM42.50 to TAN WEI MING on ••/•/••••, •:•• PM (GMT+•) using your Main Account.",
+      "bigText": null,
+      "when": 1789220851123,
+      "expect": {
+        "template": "ryt-transfer-out",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 4250,
+          "balance": null,
+          "name": "TAN WEI MING",
+          "merchant": null,
+          "service": null,
+          "account": "Main Account",
+          "reference": null,
+          "occurredAt": "2026-09-12T13:47:31Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "72839f6c-9497-5c09-945f-1f379ac77943",
+          "txn": {
+            "id": "e11c3080-514f-5695-bf9e-286882ef9d62",
+            "accountId": "3c1bf1d8-d959-428b-9a8e-89f7c82ab84a",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 4250,
+            "occurredAt": "2026-09-12T13:47:31Z",
+            "merchantRaw": "TAN WEI MING",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "ryt-transfer-in-masked",
+      "id": "78e4af99-a759-4ed7-beb9-84aee568cb20",
+      "package": "my.rytbank.app",
+      "title": "Your money is in!",
+      "text": "You've received RM42.50 from TAN WEI MING on ••/•/••••, •:•• PM (GMT+•).",
+      "bigText": null,
+      "when": 1789220882456,
+      "expect": {
+        "template": "ryt-transfer-in",
+        "status": "parsed",
+        "result": {
+          "kind": "in",
+          "amount": 4250,
+          "balance": null,
+          "name": "TAN WEI MING",
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-09-12T13:48:02Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "c4e8218b-a5d2-561e-adbd-725ed2c02ef8",
+          "txn": {
+            "id": "0939a318-865f-55ef-8a1a-a4ce4766b5cc",
+            "accountId": "969e6b67-e15f-4157-849f-4fcea9fa83d9",
+            "kind": "income",
+            "direction": "in",
+            "amount": 4250,
+            "occurredAt": "2026-09-12T13:48:02Z",
+            "merchantRaw": "TAN WEI MING",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "ryt-card-hold-masked",
+      "id": "40538bdd-2a8a-4457-ada2-0a7ccf328bd5",
+      "package": "my.rytbank.app",
+      "title": "Card payment on hold ⏳",
+      "text": "RM150.00 is on hold with Petron from your Main Account.",
+      "bigText": null,
+      "when": 1791195644789,
+      "expect": {
+        "template": "ryt-card-hold",
+        "status": "parsed",
+        "result": {
+          "kind": "hold",
+          "amount": 15000,
+          "balance": null,
+          "name": null,
+          "merchant": "Petron",
+          "service": null,
+          "account": "Main Account",
+          "reference": null,
+          "occurredAt": "2026-10-05T10:20:44Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "523681ef-0da2-578d-9a50-16e2862e57df",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "ryt-card-paid-masked",
+      "id": "7ab2fc65-e0da-47c3-a07e-ec02dbd47fc8",
+      "package": "my.rytbank.app",
+      "title": "Card payment completed 👍",
+      "text": "RM38.15 paid at Petron using your Main Account.",
+      "bigText": null,
+      "when": 1791195715012,
+      "expect": {
+        "template": "ryt-card-paid",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 3815,
+          "balance": null,
+          "name": null,
+          "merchant": "Petron",
+          "service": null,
+          "account": "Main Account",
+          "reference": null,
+          "occurredAt": "2026-10-05T10:21:55Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "aef62983-50e0-5a19-830a-e759e2504ae6",
+          "txn": {
+            "id": "5f061732-447a-5c37-8cf9-2b38bdb6b01d",
+            "accountId": "3c1bf1d8-d959-428b-9a8e-89f7c82ab84a",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 3815,
+            "occurredAt": "2026-10-05T10:21:55Z",
+            "merchantRaw": "Petron",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "tng-duitnow-out-masked",
+      "id": "6b053579-3352-4fcf-bf40-4df1a8be0e5b",
+      "package": "my.com.tngdigital.ewallet",
+      "title": "DuitNow Transfer is successful!",
+      "text": "You have successfully transferred RM 18.00 to LIM KAH HOE.",
+      "bigText": null,
+      "when": 1789214710100,
+      "expect": {
+        "template": "tng-duitnow-out",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 1800,
+          "balance": null,
+          "name": "LIM KAH HOE",
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-09-12T12:05:10Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "0f0fc8ca-5a8a-5147-8f1f-992783b32817",
+          "txn": {
+            "id": "33c443c3-7003-5400-b4e1-2f2ca2e3dbf5",
+            "accountId": "dd496bbd-3abf-4369-96e7-0ca104771a0e",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 1800,
+            "occurredAt": "2026-09-12T12:05:10Z",
+            "merchantRaw": "LIM KAH HOE",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "tng-money-in-masked",
+      "id": "21ddc96e-c706-4203-9f98-d98ca1e6cf34",
+      "package": "my.com.tngdigital.ewallet",
+      "title": "You’ve received money!",
+      "text": "TAN WEI MING has transferred RM 18.00 to you. Tap here to check the transaction details.",
+      "bigText": null,
+      "when": 1789215000250,
+      "expect": {
+        "template": "tng-money-in",
+        "status": "parsed",
+        "result": {
+          "kind": "in",
+          "amount": 1800,
+          "balance": null,
+          "name": "TAN WEI MING",
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-09-12T12:10:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "e9b41060-690b-5e1f-a96b-302d109d8dc6",
+          "txn": {
+            "id": "d0569c3f-e04f-54e4-ab9d-d8804545ca6e",
+            "accountId": "dd496bbd-3abf-4369-96e7-0ca104771a0e",
+            "kind": "income",
+            "direction": "in",
+            "amount": 1800,
+            "occurredAt": "2026-09-12T12:10:00Z",
+            "merchantRaw": "TAN WEI MING",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "tng-go-cash-in-masked",
+      "id": "3ffbd594-92e3-4ce1-af1b-ef28c3fb08f6",
+      "package": "my.com.tngdigital.ewallet",
+      "title": "Cash In Successful",
+      "text": "You have successfully cashed in RM25.00 into your GO+ account.",
+      "bigText": null,
+      "when": 1789215333000,
+      "expect": {
+        "template": "tng-go-cash-in",
+        "status": "ignored",
+        "result": {
+          "kind": "ignore",
+          "amount": 2500,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-09-12T12:15:33Z"
+        },
+        "booking": {
+          "eventStatus": "ignored",
+          "templateId": "c6543a61-3070-53ce-9907-9823298e6478",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "mypb-transfer-in-masked",
+      "id": "40036ee9-f6dc-47ab-995e-a2dfb77c4eb2",
+      "package": "com.pbb.mypb",
+      "title": "Money Received",
+      "text": "PBB. You have received a DuitNow Transfer of RM150.00 from TAN WEI MING.",
+      "bigText": null,
+      "when": 1789261337640,
+      "expect": {
+        "template": "mypb-transfer-in",
+        "status": "parsed",
+        "result": {
+          "kind": "in",
+          "amount": 15000,
+          "balance": null,
+          "name": "TAN WEI MING",
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-09-13T01:02:17Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "e951f17c-ee1f-554c-8e3e-a42faab59932",
+          "txn": {
+            "id": "756b9946-f0f0-5546-814f-8614a5494f49",
+            "accountId": "e86bd91c-742f-4fac-b0e6-c92c3c88c315",
+            "kind": "income",
+            "direction": "in",
+            "amount": 15000,
+            "occurredAt": "2026-09-13T01:02:17Z",
+            "merchantRaw": "TAN WEI MING",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "grab-hold-masked",
+      "id": "ad5bb8ff-289d-4335-a06b-59acf58da121",
+      "package": "com.grabtaxi.passenger",
+      "title": "RM12.40 is currently on hold",
+      "text": "You'll only be charged the final amount once the service is complete. Any unused amount will be returned to your payment method.",
+      "bigText": null,
+      "when": 1791172800500,
+      "expect": {
+        "template": "grab-hold",
+        "status": "parsed",
+        "result": {
+          "kind": "hold",
+          "amount": 1240,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-10-05T04:00:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "40e42a8e-59f7-59bf-84e4-af58fee9fccd",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "grab-arrived-masked",
+      "id": "3f9d671f-1662-421e-b5d4-aff0c16341b9",
+      "package": "com.grabtaxi.passenger",
+      "title": "Tan Mei Ling’s group order has arrived",
+      "text": "Enjoy your food from Nasi Lemak Corner 椰浆饭 - Bangsar [Non-Halal]!",
+      "bigText": null,
+      "when": 1791177005700,
+      "expect": {
+        "template": "grab-arrived",
+        "status": "parsed",
+        "result": {
+          "kind": "context",
+          "amount": null,
+          "balance": null,
+          "name": "Tan Mei Ling",
+          "merchant": "Nasi Lemak Corner 植浆饭 - Bangsar [Non-Halal]",
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-10-05T05:10:05Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "97feba48-b59b-5613-b2a1-b0aeb9313bbe",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "grab-charge-masked",
+      "id": "661f82ba-1128-406c-95e1-99bca7a6ed54",
+      "package": "com.grabtaxi.passenger",
+      "title": null,
+      "text": "Your GrabPay Wallet has been charged MYR 12.40 for booking •••••••••••-K•XQ•PLM•RTWA-G-•.",
+      "bigText": null,
+      "when": 1791177062999,
+      "expect": {
+        "template": "grab-charge",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 1240,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-10-05T05:11:02Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "751e7e68-4b1e-508d-961c-d2e6232bf2e1",
+          "txn": {
+            "id": "f31041fe-8294-53d9-9a3b-33c55355bafe",
+            "accountId": null,
+            "kind": "spend",
+            "direction": "out",
+            "amount": 1240,
+            "occurredAt": "2026-10-05T05:11:02Z",
+            "merchantRaw": null,
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "grab-grabcoins-masked",
+      "id": "f19d4e2b-dc24-4739-ac66-d05569f11ed9",
+      "package": "com.grabtaxi.passenger",
+      "title": "You just earned • GrabCoins from GrabFood",
+      "text": "Check out our catalogue to use your GrabCoins!",
+      "bigText": null,
+      "when": 1791177068420,
+      "expect": {
+        "template": "grab-grabcoins",
+        "status": "parsed",
+        "result": {
+          "kind": "context",
+          "amount": null,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": "GrabFood",
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-10-05T05:11:08Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "a20c75c8-4f83-57a5-a17d-0492d9bd3e21",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "ryt-card-paid-7eleven-raw",
+      "id": "c3d64006-ebc3-41c0-9394-c9ce176a4d7d",
+      "package": "my.rytbank.app",
+      "title": "Card payment completed 👍",
+      "text": "RM38.15 paid at 7-ELEVEN using your Main Account.",
+      "bigText": null,
+      "when": 1791195730250,
+      "expect": {
+        "template": "ryt-card-paid",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 3815,
+          "balance": null,
+          "name": null,
+          "merchant": "7-ELEVEN",
+          "service": null,
+          "account": "Main Account",
+          "reference": null,
+          "occurredAt": "2026-10-05T10:22:10Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "aef62983-50e0-5a19-830a-e759e2504ae6",
+          "txn": {
+            "id": "7baf7fc3-9341-5469-8f93-24b3d4aedb6a",
+            "accountId": "3c1bf1d8-d959-428b-9a8e-89f7c82ab84a",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 3815,
+            "occurredAt": "2026-10-05T10:22:10Z",
+            "merchantRaw": "7-ELEVEN",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "ryt-card-paid-7eleven-masked",
+      "id": "5de587b9-c57c-497b-9566-ed14f942e1c4",
+      "package": "my.rytbank.app",
+      "title": "Card payment completed 👍",
+      "text": "RM38.15 paid at •-ELEVEN using your Main Account.",
+      "bigText": null,
+      "when": 1791195730250,
+      "expect": {
+        "template": "ryt-card-paid",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 3815,
+          "balance": null,
+          "name": null,
+          "merchant": "•-ELEVEN",
+          "service": null,
+          "account": "Main Account",
+          "reference": null,
+          "occurredAt": "2026-10-05T10:22:10Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "aef62983-50e0-5a19-830a-e759e2504ae6",
+          "txn": {
+            "id": "c6b3aa40-7244-5cfc-97e9-638c19d29a07",
+            "accountId": "3c1bf1d8-d959-428b-9a8e-89f7c82ab84a",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 3815,
+            "occurredAt": "2026-10-05T10:22:10Z",
+            "merchantRaw": "•-ELEVEN",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "ryt-near-miss",
+      "id": "db931aac-a2c3-4d6d-b1f7-06f3d598351f",
+      "package": "my.rytbank.app",
+      "title": "Nice! Transfer settled!",
+      "text": "You've transferred RM42.50 to TAN WEI MING on 12/9/2026, 9:47 PM (GMT+8) using your Main Account.",
+      "bigText": null,
+      "when": 1789221000001,
+      "expect": {
+        "template": null,
+        "status": "unparsed",
+        "result": null,
+        "booking": null
+      }
+    },
+    {
+      "name": "tng-near-miss",
+      "id": "18d827bf-1596-4d4a-a355-ecf687ed2205",
+      "package": "my.com.tngdigital.ewallet",
+      "title": "DuitNow Transfer is successful!",
+      "text": "You have successfully sent RM 18.00 to LIM KAH HOE.",
+      "bigText": null,
+      "when": 1789215600000,
+      "expect": {
+        "template": null,
+        "status": "unparsed",
+        "result": null,
+        "booking": null
+      }
+    },
+    {
+      "name": "mypb-near-miss",
+      "id": "8823b717-f5a7-4955-9c8e-56426212c059",
+      "package": "com.pbb.mypb",
+      "title": "Money Received",
+      "text": "PBB. You have received a DuitNow Transfer of RM150.00 by TAN WEI MING.",
+      "bigText": null,
+      "when": 1789261500000,
+      "expect": {
+        "template": null,
+        "status": "unparsed",
+        "result": null,
+        "booking": null
+      }
+    },
+    {
+      "name": "grab-near-miss",
+      "id": "cd260e55-8215-4955-9040-41ae868842d5",
+      "package": "com.grabtaxi.passenger",
+      "title": null,
+      "text": "Your GrabPay Wallet has been debited MYR 12.40 for booking 00129876543-K4XQ2PLM7RTWA-G-1.",
+      "bigText": null,
+      "when": 1791177120000,
+      "expect": {
+        "template": null,
+        "status": "unparsed",
+        "result": null,
+        "booking": null
+      }
+    },
+    {
+      "name": "ryt-no-amount",
+      "id": "cd21cae1-c7bb-4665-bfae-4308c0e54a7a",
+      "package": "my.rytbank.app",
+      "title": "Welcome!",
+      "text": "Thanks for banking with us.",
+      "bigText": null,
+      "when": 1791162000000,
+      "expect": {
+        "template": null,
+        "status": "skipped",
+        "result": null,
+        "booking": null
+      }
+    },
+    {
+      "name": "tng-no-amount",
+      "id": "0dc1de71-144f-48ad-869d-a851b5f34913",
+      "package": "my.com.tngdigital.ewallet",
+      "title": "Account verified",
+      "text": "Your account is verified.",
+      "bigText": null,
+      "when": 1791162060000,
+      "expect": {
+        "template": null,
+        "status": "skipped",
+        "result": null,
+        "booking": null
+      }
+    },
+    {
+      "name": "ryt-transfer-out-thousands",
+      "id": "d1cc161d-b0b6-4b17-a7f3-c06dcba60759",
+      "package": "my.rytbank.app",
+      "title": "Nice! Transfer settled!",
+      "text": "You've sent RM1,250.00 to TAN WEI MING on 5/10/2026, 10:05 AM (GMT+8) using your Joint Account.",
+      "bigText": null,
+      "when": 1791165940100,
+      "expect": {
+        "template": "ryt-transfer-out",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 125000,
+          "balance": null,
+          "name": "TAN WEI MING",
+          "merchant": null,
+          "service": null,
+          "account": "Joint Account",
+          "reference": null,
+          "occurredAt": "2026-10-05T02:05:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "72839f6c-9497-5c09-945f-1f379ac77943",
+          "txn": {
+            "id": "ccf8b699-b83b-59f4-a7dd-9811a4635e46",
+            "accountId": "969e6b67-e15f-4157-849f-4fcea9fa83d9",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 125000,
+            "occurredAt": "2026-10-05T02:05:00Z",
+            "merchantRaw": "TAN WEI MING",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "tng-money-in-open-quote",
+      "id": "4054c5a6-f5fd-4c2f-86fa-786006df3632",
+      "package": "my.com.tngdigital.ewallet",
+      "title": "You‘ve received money!",
+      "text": "TAN WEI MING has transferred RM 18.00 to you. Tap here to check the transaction details.",
+      "bigText": null,
+      "when": 1789215001001,
+      "expect": {
+        "template": "tng-money-in",
+        "status": "parsed",
+        "result": {
+          "kind": "in",
+          "amount": 1800,
+          "balance": null,
+          "name": "TAN WEI MING",
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-09-12T12:10:01Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "e9b41060-690b-5e1f-a96b-302d109d8dc6",
+          "txn": {
+            "id": "fdc68d10-e99d-5e1d-8714-34dcafd3917d",
+            "accountId": "dd496bbd-3abf-4369-96e7-0ca104771a0e",
+            "kind": "income",
+            "direction": "in",
+            "amount": 1800,
+            "occurredAt": "2026-09-12T12:10:01Z",
+            "merchantRaw": "TAN WEI MING",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "ryt-card-paid-joint-account",
+      "id": "37eb8c17-6253-40f0-9852-5201c24f0ca2",
+      "package": "my.rytbank.app",
+      "title": "Card payment completed 👍",
+      "text": "RM38.15 paid at Petron using your Joint Account.",
+      "bigText": null,
+      "when": 1791195720000,
+      "expect": {
+        "template": "ryt-card-paid",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 3815,
+          "balance": null,
+          "name": null,
+          "merchant": "Petron",
+          "service": null,
+          "account": "Joint Account",
+          "reference": null,
+          "occurredAt": "2026-10-05T10:22:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "aef62983-50e0-5a19-830a-e759e2504ae6",
+          "txn": {
+            "id": "faf02451-a8dc-5af2-949b-399a41c586eb",
+            "accountId": "969e6b67-e15f-4157-849f-4fcea9fa83d9",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 3815,
+            "occurredAt": "2026-10-05T10:22:00Z",
+            "merchantRaw": "Petron",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "mypb-time-only-previous-day",
+      "id": "ecaba0a6-f246-4582-9196-41a9c08aa817",
+      "package": "com.pbb.mypb",
+      "title": "Payment",
+      "text": "RM12.00 paid at 11:58 PM.",
+      "bigText": null,
+      "when": 1795104192345,
+      "expect": {
+        "template": "mypb-time-only",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 1200,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-11-19T15:58:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "2a47c2ae-fa34-5b81-bbc4-000a22ae06fb",
+          "txn": {
+            "id": "357d1c62-4c11-5c87-95a2-b497433f4d80",
+            "accountId": "e86bd91c-742f-4fac-b0e6-c92c3c88c315",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 1200,
+            "occurredAt": "2026-11-19T15:58:00Z",
+            "merchantRaw": null,
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "mypb-time-only-same-day",
+      "id": "d103c846-9c26-49a0-95c3-98abfec3992e",
+      "package": "com.pbb.mypb",
+      "title": "Payment",
+      "text": "RM12.00 paid at 9:47 PM.",
+      "bigText": null,
+      "when": 1795185040321,
+      "expect": {
+        "template": "mypb-time-only",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 1200,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-11-20T13:47:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "2a47c2ae-fa34-5b81-bbc4-000a22ae06fb",
+          "txn": {
+            "id": "6339c2bc-036d-57e0-903e-ca567ffea57f",
+            "accountId": "e86bd91c-742f-4fac-b0e6-c92c3c88c315",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 1200,
+            "occurredAt": "2026-11-20T13:47:00Z",
+            "merchantRaw": null,
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "mypb-date-only-same-day",
+      "id": "fa896484-3de5-49c6-97ae-c858b3e24c0d",
+      "package": "com.pbb.mypb",
+      "title": "Payment made",
+      "text": "RM30.00 paid on 20/11/2026.",
+      "bigText": null,
+      "when": 1795155309876,
+      "expect": {
+        "template": "mypb-date-only",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 3000,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-11-20T06:15:09Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "71c52292-f739-5d85-8106-a4b3878c4102",
+          "txn": {
+            "id": "ed819324-7aff-57e9-92ea-adda96fd18db",
+            "accountId": "e86bd91c-742f-4fac-b0e6-c92c3c88c315",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 3000,
+            "occurredAt": "2026-11-20T06:15:09Z",
+            "merchantRaw": null,
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "mypb-date-only-other-day",
+      "id": "9f01e874-fd84-40bb-8972-973b3ed553df",
+      "package": "com.pbb.mypb",
+      "title": "Payment made",
+      "text": "RM30.00 paid on 18/11/2026.",
+      "bigText": null,
+      "when": 1795155309876,
+      "expect": {
+        "template": "mypb-date-only",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 3000,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-11-18T04:00:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "71c52292-f739-5d85-8106-a4b3878c4102",
+          "txn": {
+            "id": "7c9e5ca7-7569-5715-9a16-03c97c0bff27",
+            "accountId": "e86bd91c-742f-4fac-b0e6-c92c3c88c315",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 3000,
+            "occurredAt": "2026-11-18T04:00:00Z",
+            "merchantRaw": null,
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "ryt-card-paid-provisional-only",
+      "id": "fc7bb1e5-a678-4e43-8e4b-3ab010384daa",
+      "package": "my.rytbank.app",
+      "title": "Card payment completed 👍",
+      "text": "RM38.15 paid at Petron.",
+      "bigText": null,
+      "when": 1791195780000,
+      "expect": {
+        "template": "ryt-card-paid-provisional",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 3815,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-10-05T10:23:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "79f846a7-4f22-561a-a44a-9bef1a127583",
+          "txn": {
+            "id": "9a21e16f-9fe8-5138-b2f9-3f44cc0dd6e8",
+            "accountId": "969e6b67-e15f-4157-849f-4fcea9fa83d9",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 3815,
+            "occurredAt": "2026-10-05T10:23:00Z",
+            "merchantRaw": null,
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "tng-rejected-catchall-only",
+      "id": "c32a5407-722b-45d7-b1cc-273f7c71b8bd",
+      "package": "my.com.tngdigital.ewallet",
+      "title": "Weird news",
+      "text": "Your RM5.00 reward is ready.",
+      "bigText": null,
+      "when": 1789215600000,
+      "expect": {
+        "template": null,
+        "status": "unparsed",
+        "result": null,
+        "booking": null
+      }
+    },
+    {
+      "name": "ryt-otp-ignore",
+      "id": "6219f48f-dcf6-48cd-bb88-b85e143cbb67",
+      "package": "my.rytbank.app",
+      "title": "Ryt Bank",
+      "text": "Your TAC is 482913. Do not share it with anyone.",
+      "bigText": null,
+      "when": 1791195840000,
+      "expect": {
+        "template": "otp-ignore",
+        "status": "ignored",
+        "result": {
+          "kind": "ignore",
+          "amount": null,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": "482913",
+          "occurredAt": "2026-10-05T10:24:00Z"
+        },
+        "booking": {
+          "eventStatus": "ignored",
+          "templateId": "e42bfa99-e94c-5a76-987f-83f5701b1d57",
+          "txn": null
+        }
+      }
+    },
+    {
+      "name": "ryt-internal",
+      "id": "29edea94-8373-4a90-9f68-56fec4596797",
+      "package": "my.rytbank.app",
+      "title": "Moved to GO+",
+      "text": "RM200.00 moved to your GO+ account.",
+      "bigText": null,
+      "when": 1791195900000,
+      "expect": {
+        "template": "ryt-internal",
+        "status": "parsed",
+        "result": {
+          "kind": "internal",
+          "amount": 20000,
+          "balance": null,
+          "name": null,
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-10-05T10:25:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "5fd39e16-24b5-5c89-aae3-f1d55e04d19d",
+          "txn": {
+            "id": "23a55027-94f1-585d-bb2e-52ff3f1c44b8",
+            "accountId": "969e6b67-e15f-4157-849f-4fcea9fa83d9",
+            "kind": "transfer",
+            "direction": "out",
+            "amount": 20000,
+            "occurredAt": "2026-10-05T10:25:00Z",
+            "merchantRaw": null,
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "mypb-balance-ref-readable",
+      "id": "37358003-e3fd-4e9f-95a9-14a3d628ee5c",
+      "package": "com.pbb.mypb",
+      "title": "Payment ok",
+      "text": "RM20.00 to Kopitiam, ref REFABC. Bal RM1,234.56",
+      "bigText": null,
+      "when": 1795154400000,
+      "expect": {
+        "template": "mypb-balance-ref",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 2000,
+          "balance": 123456,
+          "name": null,
+          "merchant": "Kopitiam",
+          "service": null,
+          "account": null,
+          "reference": "REFABC",
+          "occurredAt": "2026-11-20T06:00:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "7e31459b-b192-5bc6-a74f-2ae4c07249fe",
+          "txn": {
+            "id": "8812c5bc-be19-5773-b883-ccc0f68dbf5d",
+            "accountId": "e86bd91c-742f-4fac-b0e6-c92c3c88c315",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 2000,
+            "occurredAt": "2026-11-20T06:00:00Z",
+            "merchantRaw": "Kopitiam",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "mypb-balance-ref-masked",
+      "id": "275393d0-684b-477d-9e17-2f70f37d18ce",
+      "package": "com.pbb.mypb",
+      "title": "Payment ok",
+      "text": "RM20.00 to Kopitiam, ref ••••. Bal RM1,234.56",
+      "bigText": null,
+      "when": 1795154460500,
+      "expect": {
+        "template": "mypb-balance-ref",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 2000,
+          "balance": 123456,
+          "name": null,
+          "merchant": "Kopitiam",
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-11-20T06:01:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "7e31459b-b192-5bc6-a74f-2ae4c07249fe",
+          "txn": {
+            "id": "5ac268e9-46ea-509c-9c41-57fac50d45fe",
+            "accountId": "e86bd91c-742f-4fac-b0e6-c92c3c88c315",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 2000,
+            "occurredAt": "2026-11-20T06:01:00Z",
+            "merchantRaw": "Kopitiam",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "ryt-card-paid-leading-zero",
+      "id": "e813159a-154f-4865-a3c6-dbd960ff4f7b",
+      "package": "my.rytbank.app",
+      "title": "Card payment completed 👍",
+      "text": "RM05.00 paid at Petron using your Main Account.",
+      "bigText": null,
+      "when": 1791195960000,
+      "expect": {
+        "template": null,
+        "status": "unparsed",
+        "result": null,
+        "booking": null
+      }
+    },
+    {
+      "name": "ryt-card-paid-bigtext",
+      "id": "ee81e66a-101b-4c54-a66e-ed9bd65015e0",
+      "package": "my.rytbank.app",
+      "title": "Card payment completed 👍",
+      "text": "Tap to see details",
+      "bigText": "RM38.15 paid at Petron using your Main Account.",
+      "when": 1791196020000,
+      "expect": {
+        "template": "ryt-card-paid",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 3815,
+          "balance": null,
+          "name": null,
+          "merchant": "Petron",
+          "service": null,
+          "account": "Main Account",
+          "reference": null,
+          "occurredAt": "2026-10-05T10:27:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "aef62983-50e0-5a19-830a-e759e2504ae6",
+          "txn": {
+            "id": "6a7ec6f1-b92e-5633-b31f-cfe453f38495",
+            "accountId": "3c1bf1d8-d959-428b-9a8e-89f7c82ab84a",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 3815,
+            "occurredAt": "2026-10-05T10:27:00Z",
+            "merchantRaw": "Petron",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "ryt-card-paid-blank-bigtext",
+      "id": "ce86a847-f09e-4fab-a977-40af1d33c0b2",
+      "package": "my.rytbank.app",
+      "title": "Card payment completed 👍",
+      "text": "RM38.15 paid at Petron using your Main Account.",
+      "bigText": "   ",
+      "when": 1791196080000,
+      "expect": {
+        "template": "ryt-card-paid",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 3815,
+          "balance": null,
+          "name": null,
+          "merchant": "Petron",
+          "service": null,
+          "account": "Main Account",
+          "reference": null,
+          "occurredAt": "2026-10-05T10:28:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "aef62983-50e0-5a19-830a-e759e2504ae6",
+          "txn": {
+            "id": "fd59c78c-1af5-5660-b9d3-80d90b84d83f",
+            "accountId": "3c1bf1d8-d959-428b-9a8e-89f7c82ab84a",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 3815,
+            "occurredAt": "2026-10-05T10:28:00Z",
+            "merchantRaw": "Petron",
+            "status": "needs_attention"
+          }
+        }
+      }
+    },
+    {
+      "name": "tng-sends-ryt-card-text",
+      "id": "f75056ad-0586-4d1b-a387-d51b9c64db5a",
+      "package": "my.com.tngdigital.ewallet",
+      "title": "Card payment completed 👍",
+      "text": "RM38.15 paid at Petron using your Main Account.",
+      "bigText": null,
+      "when": 1791196140000,
+      "expect": {
+        "template": null,
+        "status": "unparsed",
+        "result": null,
+        "booking": null
+      }
+    },
+    {
+      "name": "mypb-tie-break",
+      "id": "c2c79555-5446-41e5-a90b-cbd7d8599711",
+      "package": "com.pbb.mypb",
+      "title": "Paid",
+      "text": "RM5.00 to Ali.",
+      "bigText": null,
+      "when": 1795158000000,
+      "expect": {
+        "template": "tie-name",
+        "status": "parsed",
+        "result": {
+          "kind": "out",
+          "amount": 500,
+          "balance": null,
+          "name": "Ali",
+          "merchant": null,
+          "service": null,
+          "account": null,
+          "reference": null,
+          "occurredAt": "2026-11-20T07:00:00Z"
+        },
+        "booking": {
+          "eventStatus": "parsed",
+          "templateId": "a7f5c725-b076-5cf3-bc84-3c880126de1b",
+          "txn": {
+            "id": "a484cade-0961-5ed5-b1ef-fb8bc56890b3",
+            "accountId": "e86bd91c-742f-4fac-b0e6-c92c3c88c315",
+            "kind": "spend",
+            "direction": "out",
+            "amount": 500,
+            "occurredAt": "2026-11-20T07:00:00Z",
+            "merchantRaw": "Ali",
+            "status": "needs_attention"
+          }
+        }
+      }
+    }
+  ]
+}
