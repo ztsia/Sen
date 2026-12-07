@@ -22,7 +22,9 @@ const LOOKS = ['minted', 'instrument', 'firefly', 'line', 'mercury', 'copper'];
 const MODES = ['light', 'dark'];
 
 // the three hues: OKLCH hue, a chroma ceiling, and the contrast each slot keeps against the card
-export const HUES = [
+// SEN_HUES (JSON, same shape) tries other hues, and SEN_JSON=1 prints one summary line, for the search that
+// B08 · Charts ran for a fourth to sixth slot (patterns.md §4): neither writes anything.
+export const HUES = process.env.SEN_HUES ? JSON.parse(process.env.SEN_HUES) : [
   { slot: 1, name: 'Blue', h: 268, c: 0.2, contrast: { light: 7.4, dark: 4.75 } },
   { slot: 2, name: 'Orchid', h: 343, c: 0.164, contrast: { light: 3.3, dark: 3.6 } },
   { slot: 3, name: 'Gold', h: 93, c: 0.164, contrast: { light: 3.05, dark: 4.8 } },
@@ -101,6 +103,11 @@ for (const id of LOOKS) {
   }
 }
 
+if (process.env.SEN_JSON) {
+  const all = LOOKS.flatMap((id) => MODES.map((m) => report[id][m]));
+  console.log(JSON.stringify({ ok: all.filter((r) => r.ok).length, cvd: Math.min(...all.map((r) => r.cvd)), normal: Math.min(...all.map((r) => r.normal)), contrast: Math.min(...all.flatMap((r) => r.contrast)), reserved: Math.min(...all.map((r) => r.nearest.de - r.nearest.min)) }));
+  process.exit(0);
+}
 // ---------- the report ----------
 const pad = (s, n) => String(s).padEnd(n);
 console.log(`Sen's chart palette: ${HUES.map((h) => `${h.slot} ${h.name}`).join(', ')}. All pairs, every look, light and dark.\n`);

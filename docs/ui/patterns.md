@@ -173,11 +173,15 @@ them in its *Charts* section.
   Copper's verdigris stay at least 12 away: the warning and `destructive` always come with an icon and
   words, and the verdigris never appears in a chart. Teal, green, orange and red were left out for
   this reason, and a fourth hue couldn't be found that passed every pair in every look.
-- **At most three series, until B08 · Charts widens it to six (D152).** A fourth thing folds into
-  *Other*, in `chart-context`. Sen's answers and stacked charts need more, so B08 · Charts extends the
-  palette to six slots and re-runs every check above in all twelve. A fourth hue didn't pass every
-  pair in every look when three were chosen; if six can't, the slice reports what passes and the
-  owner decides.
+- **At most three series (B08 · Charts tried six, D152, and six can't pass).** A fourth thing folds into
+  *Other*, in `chart-context`. B08 searched 1,900 random fourth hues (hue, chroma and the contrast each
+  keeps in light and dark) against every check above in all twelve pairs: none passed all twelve. The
+  best reached ΔE 15.7 for normal vision but only 5.8 for colour-blind readers (target 8), or cleared
+  colour-blind readers (8.5) but only 10.9 for everyone else (floor 15), or sat on the green or the
+  warning. Three is what holds; `SERIES_SLOTS` in `blocks/chart/roles.ts` is the one constant, and a
+  chart that needs more than three groups shows the rest as *Other* or uses another way to tell them
+  apart. The owner decides whether to widen it another way (shades of the three hues, or marks and
+  patterns, not colour alone).
 - **Categories have no colour of their own.** A chart names categories in words; a chart of
   categories is one series, in the accent and the grey (*Where did it go?*). A category's colour would
   have to come from three hues across eighteen categories, so two would always share.
