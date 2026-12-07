@@ -21,7 +21,7 @@ export function Render({ description: d, hidden, held, onPoint }: KindProps) {
     <div className="relative size-full">
       <ChartContainer config={config} className="aspect-auto size-full" initialDimension={{ width: 320, height: h }}>
         <PieChart accessibilityLayer>
-          {/* the hole is wide enough for the total printed in it, at 16 px, without touching the ring */}
+          {/* the hole is wide enough for the total printed in it, at 14 px, without touching the ring */}
           <Pie
             data={slices}
             dataKey="value"
@@ -55,7 +55,7 @@ export function Render({ description: d, hidden, held, onPoint }: KindProps) {
       {d.center ? (
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
           <span className="text-xs text-muted-foreground">{d.center.label}</span>
-          <span className="num text-base font-semibold text-foreground">{formatValue(d.unit, d.center.value)}</span>
+          <span className="num text-sm font-semibold text-foreground">{formatValue(d.unit, d.center.value)}</span>
         </div>
       ) : null}
     </div>
