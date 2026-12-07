@@ -51,6 +51,7 @@ function Cell({ x, y, width, height, nodeKey, label, amount, held, onTap }: Cell
   return (
     <g
       role="button"
+      data-dense-target=""
       tabIndex={0}
       aria-label={`${label}, ${amount}`}
       onClick={(e) => onTap({ clientX: e.clientX, clientY: e.clientY })}

@@ -210,6 +210,10 @@ them in its *Charts* section.
   tap opens the payments behind it; a tap on the legend hides a series; a switch changes the range.
   The takeaway line says the answer in words and the chart's table sits behind it, so the chart is
   never the only way to get it.
+- **Dense charts (B08 · Charts).** A treemap's cell, a flow's node and link and a waterfall's step are
+  drawn to their data, so a small one can't be 48 px without covering its neighbour. They are the
+  one exemption from §8 (`data-dense-target`, which `e2e/checks.ts` skips): the chart's table holds the
+  same figures, and a screen that uses one of these three kinds also lists them as rows.
 - **An estimate is dashed,** apart from the fact it continues: a prediction is never drawn as one.
 - The context grey sits below 3:1 against the card on purpose. It's recessive, so it never carries
   meaning alone: the legend or a direct label names it.

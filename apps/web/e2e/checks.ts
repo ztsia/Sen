@@ -33,6 +33,10 @@ export const smallTargets = (page: Page) =>
         const cs = getComputedStyle(el);
         if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden') return false;
         if (el.closest('.sr-only, [aria-hidden="true"]')) return false;
+        // a shape of a space-filling chart (treemap, flow, waterfall): drawn to its data, so a small one can't
+        // reach 48 px without covering its neighbour; a screen that uses one of these kinds must also give
+        // the same figures as finger-sized rows (patterns.md §4, *Dense charts*)
+        if (el.hasAttribute('data-dense-target')) return false;
         // the dev panel's handle: previews only, a strip in the side gutter
         if (el.hasAttribute('data-dev-handle')) return false;
         // a toggle group's own box holds its toggles, each a target of its own

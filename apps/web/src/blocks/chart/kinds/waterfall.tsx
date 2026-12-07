@@ -109,6 +109,7 @@ export function Render({ description: d, held, onPoint }: KindProps) {
             stroke={isHeld ? 'var(--foreground)' : 'var(--card)'}
             strokeWidth={2}
             role="button"
+            data-dense-target=""
             tabIndex={0}
             aria-label={`${row.x}, ${row.amount}`}
             onClick={(e) => onPoint({ series: row.stepKey, index: row.index }, e)}
