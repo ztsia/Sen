@@ -1,0 +1,365 @@
+# NEEDS YOU — B08-charts
+head: 45ce21278723166cc8e5b4b8d9a578f13dbcfa83
+base: d32d5c872f13c125ee0d6c9fe1642aa7360df5e7
+maps: 1c7bbd357b70
+criteria: 3 pass · 0 fail · 7 unverifiable · 0 blocked · 0 waived
+
+## Criteria
+- [exp:palette-result-reported] PASS — palette-result-reported: ch:4 · doc docs/ui/patterns.md: 3 of 3 text(s) found at head 45ce21278723 · base: 2 of 3 already there
+- [ch:1] UNVERIFIABLE — every kind draws from a description alone in the gallery, with its table behind it: the gallery screen was captured and its tree holds the "Chart kinds" region with marks for the kinds, but eyes saw only the top of the page and nothing shows the tables — would prove it: a capture scrolled to the chart kinds with their tables, or the user's word
+- [ch:2] UNVERIFIABLE — no chart outside the component draws its own geometry except SpendCalendar: manual — ask: Is any chart in blocks/charts.tsx or goals.tsx still drawing its own svg geometry, other than SpendCalendar?
+- [ch:3] UNVERIFIABLE — Home and Insights read as before in all twelve look-and-mode pairs: Home and Goals screens captured at one look only, trees same, eyes fine on Home; Insights was not captured and e2e was not run — would prove it: a capture of Insights and the twelve pairs, and a green e2e run
+- [ch:4] PASS — six series colours: the doc check finds the palette result stated in docs/ui/patterns.md (exp:palette-result-reported)
+- [ch:5] UNVERIFIABLE — pixel changes only in chart areas, no metric flag except installBytes: metric flags exist only on the two gallery screens, and Home and Insights show none, but installBytes and first-screen code size are not in the evidence — would prove it: the bundle size numbers against main
+- [ch:6] UNVERIFIABLE — Home and Insights no slower than main beyond the limits: manual — ask: Does node apps/web/scripts/frame-times.mjs show Home and Insights within the limits against main?
+- [ch:7] UNVERIFIABLE — QA's full run says ship, with the eyes pass on every changed screen: eyes ran on every changed screen and Minor findings stand below, but the full-run criteria ch:1, ch:2, ch:3, ch:5 and ch:6 are open — would prove it: those criteria answered
+- [ch:8] UNVERIFIABLE — a tap holds a point, a second opens, the legend never hides the last series: manual — ask: On a chart, does a first tap hold its amount, a second open the payments, and can the legend never hide the last series? — advisory
+- [ch:9] PASS — the gallery's calendar chart page also loads and shows its heading: screen dev-gallery-charts/charts was captured on desktop and phone (checks ran) and shows the "Charts" region, status changed with no failure — advisory
+
+## Expectations
+- [unx:desktop/dev-gallery-charts__charts/1] explained — the spec adds the chart kinds gallery section, so the new region is expected
+- [unx:phone/dev-gallery-charts__charts/1] explained — the spec adds the chart kinds gallery section, so the new region is expected
+
+## Findings
+- Major [unm:1] unmapped: apps/web/src/main.tsx — no map entry walks it — files: apps/web/src/main.tsx
+- Minor [chk:desktop/dev-gallery-charts__charts/57] overlap: target button "Fixed costsRM1,520.00" 165×32 overlaps button "LeftRM1,284.50" 123×32 by 123×4 — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/1] contrast: div "Day 2, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/2] contrast: div "Day 3, RM12.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/3] contrast: div "Day 5, RM23.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/4] contrast: div "Day 6, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/5] contrast: div "Day 7, RM15.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/6] contrast: div "Day 10, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/7] contrast: div "Day 11, RM27.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/8] contrast: div "Day 1, RM52.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/9] contrast: div "Day 3, RM8.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/10] contrast: div "Day 4, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/11] contrast: div "Day 5, RM12.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/12] contrast: div "Day 7, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/13] contrast: div "Day 8, RM6.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/14] contrast: div "Day 9, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/15] contrast: div "Day 10, RM3.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/16] contrast: div "Day 12, RM22.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/17] contrast: div "Day 13, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/18] contrast: div "Day 14, RM7.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/19] contrast: div "Day 15, RM31.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/20] contrast: div "Day 16, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/21] contrast: div "Day 17, RM9.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/22] contrast: div "Day 19, RM28.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/23] contrast: div "Day 20, RM15.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/24] contrast: div "Day 1, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/25] contrast: div "Day 3, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/26] contrast: div "Day 4, RM12.50" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/27] contrast: div "Day 5, RM28.90" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/28] contrast: div "Day 7, RM9.80" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/29] contrast: div "Day 8, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/30] contrast: div "Day 9, RM31.50" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/31] contrast: div "Day 10, RM17.30" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/32] contrast: div "Day 11, RM5.20" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/33] contrast: div "Day 13, RM22.40" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/34] contrast: div "Day 14, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/35] contrast: div "Day 15, RM14.50" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/36] contrast: div "Day 17, RM6.10" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/37] contrast: div "Day 19, RM11.90" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/38] target: rect "Income, RM5,850.00" 10×144 under 24 px — shared chrome chrome:3: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/39] target: rect "Fixed costs, RM2,500.00" 10×62 under 24 px — shared chrome chrome:4: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/40] target: rect "Spending, RM3,000.00" 10×74 under 24 px — shared chrome chrome:5: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/41] target: rect "Savings, RM350.00" 10×9 under 24 px — shared chrome chrome:6: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/42] target: rect "Rent, RM1,850.00" 10×46 under 24 px — shared chrome chrome:7: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/43] target: rect "Bills, RM650.00" 10×16 under 24 px — shared chrome chrome:8: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/44] target: rect "Food, RM2,420.00" 10×60 under 24 px — shared chrome chrome:9: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/45] target: rect "Transport, RM580.00" 10×14 under 24 px — shared chrome chrome:10: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/46] target: rect "Salary, RM5,850.00" 10×163 under 24 px — shared chrome chrome:11: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/47] target: rect "Side gig, RM600.00" 10×17 under 24 px — shared chrome chrome:12: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/48] target: rect "Spent, RM3,372.50" 10×94 under 24 px — shared chrome chrome:13: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/49] target: rect "Saved, RM3,077.50" 10×86 under 24 px — shared chrome chrome:14: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/50] target: path "Groce…, −RM624.50" 24×12 under 24 px — shared chrome chrome:15: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/51] target: path "Trans…, −RM287.00" 24×6 under 24 px — shared chrome chrome:16: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/52] target: path "Eatin…, −RM412.00" 24×8 under 24 px — shared chrome chrome:17: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/53] target: path "Refund, RM125.00" 24×2 under 24 px — shared chrome chrome:18: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/54] target: path "Other, −RM199.00" 24×4 under 24 px — shared chrome chrome:19: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/55] target: path "Start, RM150.00" 39×19 under 24 px — shared chrome chrome:20: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/56] target: path "Left, RM145.00" 39×19 under 24 px — shared chrome chrome:21: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/57] covered: button "Emergency fundRM1,200.00" 192×32 under button.tap "CarRM800.00" — shared chrome chrome:22: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/58] covered: button "Fixed costsRM1,800.00" 165×32 under button.tap "LeftRM1,247.50" — shared chrome chrome:23: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/59] covered: button "Fixed costsRM1,520.00" 165×32 under button.tap "LeftRM1,284.50" — shared chrome chrome:24: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/60] covered: button "Eating outRM842.50" 142×32 under button.tap "TransportRM306.00" — shared chrome chrome:25: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-chart-kinds__chart-kinds/61] covered: button "GroceriesRM412.00" 141×32 under button.tap "OtherRM123.00" — shared chrome chrome:26: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/1] contrast: div "Day 2, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/2] contrast: div "Day 3, RM12.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/3] contrast: div "Day 5, RM23.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/4] contrast: div "Day 6, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/5] contrast: div "Day 7, RM15.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/6] contrast: div "Day 10, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/7] contrast: div "Day 11, RM27.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/8] contrast: div "Day 1, RM52.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/9] contrast: div "Day 3, RM8.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/10] contrast: div "Day 4, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/11] contrast: div "Day 5, RM12.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/12] contrast: div "Day 7, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/13] contrast: div "Day 8, RM6.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/14] contrast: div "Day 9, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/15] contrast: div "Day 10, RM3.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/16] contrast: div "Day 12, RM22.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/17] contrast: div "Day 13, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/18] contrast: div "Day 14, RM7.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/19] contrast: div "Day 15, RM31.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/20] contrast: div "Day 16, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/21] contrast: div "Day 17, RM9.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/22] contrast: div "Day 19, RM28.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/23] contrast: div "Day 20, RM15.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/24] contrast: div "Day 1, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/25] contrast: div "Day 3, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/26] contrast: div "Day 4, RM12.50" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/27] contrast: div "Day 5, RM28.90" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/28] contrast: div "Day 7, RM9.80" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/29] contrast: div "Day 8, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/30] contrast: div "Day 9, RM31.50" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/31] contrast: div "Day 10, RM17.30" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/32] contrast: div "Day 11, RM5.20" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/33] contrast: div "Day 13, RM22.40" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/34] contrast: div "Day 14, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/35] contrast: div "Day 15, RM14.50" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/36] contrast: div "Day 17, RM6.10" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/37] contrast: div "Day 19, RM11.90" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/38] target: rect "Income, RM5,850.00" 10×144 under 24 px — shared chrome chrome:3: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/39] target: rect "Fixed costs, RM2,500.00" 10×62 under 24 px — shared chrome chrome:4: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/40] target: rect "Spending, RM3,000.00" 10×74 under 24 px — shared chrome chrome:5: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/41] target: rect "Savings, RM350.00" 10×9 under 24 px — shared chrome chrome:6: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/42] target: rect "Rent, RM1,850.00" 10×46 under 24 px — shared chrome chrome:7: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/43] target: rect "Bills, RM650.00" 10×16 under 24 px — shared chrome chrome:8: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/44] target: rect "Food, RM2,420.00" 10×60 under 24 px — shared chrome chrome:9: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/45] target: rect "Transport, RM580.00" 10×14 under 24 px — shared chrome chrome:10: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/46] target: rect "Salary, RM5,850.00" 10×163 under 24 px — shared chrome chrome:11: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/47] target: rect "Side gig, RM600.00" 10×17 under 24 px — shared chrome chrome:12: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/48] target: rect "Spent, RM3,372.50" 10×94 under 24 px — shared chrome chrome:13: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/49] target: rect "Saved, RM3,077.50" 10×86 under 24 px — shared chrome chrome:14: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/50] target: path "Groce…, −RM624.50" 24×12 under 24 px — shared chrome chrome:15: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/51] target: path "Trans…, −RM287.00" 24×6 under 24 px — shared chrome chrome:16: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/52] target: path "Eatin…, −RM412.00" 24×8 under 24 px — shared chrome chrome:17: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/53] target: path "Refund, RM125.00" 24×2 under 24 px — shared chrome chrome:18: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/54] target: path "Other, −RM199.00" 24×4 under 24 px — shared chrome chrome:19: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/55] target: path "Start, RM150.00" 39×19 under 24 px — shared chrome chrome:20: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/56] target: path "Left, RM145.00" 39×19 under 24 px — shared chrome chrome:21: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/58] covered: button "Emergency fundRM1,200.00" 192×32 under button.tap "CarRM800.00" — shared chrome chrome:22: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/59] covered: button "Fixed costsRM1,800.00" 165×32 under button.tap "LeftRM1,247.50" — shared chrome chrome:23: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/60] covered: button "Fixed costsRM1,520.00" 165×32 under button.tap "LeftRM1,284.50" — shared chrome chrome:24: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/61] covered: button "Eating outRM842.50" 142×32 under button.tap "TransportRM306.00" — shared chrome chrome:25: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:desktop/dev-gallery-charts__charts/62] covered: button "GroceriesRM412.00" 141×32 under button.tap "OtherRM123.00" — shared chrome chrome:26: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/1] contrast: div "Day 2, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/2] contrast: div "Day 3, RM12.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/3] contrast: div "Day 5, RM23.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/4] contrast: div "Day 6, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/5] contrast: div "Day 7, RM15.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/6] contrast: div "Day 10, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/7] contrast: div "Day 11, RM27.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/8] contrast: div "Day 1, RM52.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/9] contrast: div "Day 3, RM8.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/10] contrast: div "Day 4, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/11] contrast: div "Day 5, RM12.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/12] contrast: div "Day 7, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/13] contrast: div "Day 8, RM6.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/14] contrast: div "Day 9, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/15] contrast: div "Day 10, RM3.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/16] contrast: div "Day 12, RM22.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/17] contrast: div "Day 13, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/18] contrast: div "Day 14, RM7.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/19] contrast: div "Day 15, RM31.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/20] contrast: div "Day 16, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/21] contrast: div "Day 17, RM9.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/22] contrast: div "Day 19, RM28.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/23] contrast: div "Day 20, RM15.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/24] contrast: div "Day 1, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/25] contrast: div "Day 3, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/26] contrast: div "Day 4, RM12.50" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/27] contrast: div "Day 5, RM28.90" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/28] contrast: div "Day 7, RM9.80" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/29] contrast: div "Day 8, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/30] contrast: div "Day 9, RM31.50" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/31] contrast: div "Day 10, RM17.30" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/32] contrast: div "Day 11, RM5.20" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/33] contrast: div "Day 13, RM22.40" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/34] contrast: div "Day 14, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/35] contrast: div "Day 15, RM14.50" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/36] contrast: div "Day 17, RM6.10" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/37] contrast: div "Day 19, RM11.90" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/38] target: rect "Income, RM5,850.00" 10×144 under 48 px — shared chrome chrome:3: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/39] target: rect "Fixed costs, RM2,500.00" 10×62 under 48 px — shared chrome chrome:4: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/40] target: rect "Spending, RM3,000.00" 10×74 under 48 px — shared chrome chrome:5: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/41] target: rect "Savings, RM350.00" 10×9 under 48 px — shared chrome chrome:6: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/42] target: rect "Rent, RM1,850.00" 10×46 under 48 px — shared chrome chrome:7: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/43] target: rect "Bills, RM650.00" 10×16 under 48 px — shared chrome chrome:8: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/44] target: rect "Food, RM2,420.00" 10×60 under 48 px — shared chrome chrome:9: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/45] target: rect "Transport, RM580.00" 10×14 under 48 px — shared chrome chrome:10: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/46] target: rect "Salary, RM5,850.00" 10×163 under 48 px — shared chrome chrome:11: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/47] target: rect "Side gig, RM600.00" 10×17 under 48 px — shared chrome chrome:12: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/48] target: rect "Spent, RM3,372.50" 10×94 under 48 px — shared chrome chrome:13: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/49] target: rect "Saved, RM3,077.50" 10×86 under 48 px — shared chrome chrome:14: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/50] target: g "Transport, RM287.00" 97×45 under 48 px — shared chrome chrome:10: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/51] target: g "Shopping, RM226.00" 97×35 under 48 px — shared chrome chrome:27: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/52] target: g "Utilities, RM143.00" 40×55 under 48 px — shared chrome chrome:28: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/53] target: g "Phone, RM99.00" 27×55 under 48 px — shared chrome chrome:29: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/54] target: g "Subscriptions, RM64.80" 39×25 under 48 px — shared chrome chrome:30: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/55] target: g "Gifts, RM45.00" 28×25 under 48 px — shared chrome chrome:31: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/56] target: path "Salary, RM5,850.00" 18×116 under 48 px — shared chrome chrome:11: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/57] target: path "Rent, −RM1,850.00" 18×37 under 48 px — shared chrome chrome:32: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/58] target: path "Groce…, −RM624.50" 18×12 under 48 px — shared chrome chrome:15: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/59] target: path "Trans…, −RM287.00" 18×6 under 48 px — shared chrome chrome:16: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/60] target: path "Eatin…, −RM412.00" 18×8 under 48 px — shared chrome chrome:17: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/61] target: path "Refund, RM125.00" 18×2 under 48 px — shared chrome chrome:18: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/62] target: path "Other, −RM199.00" 18×4 under 48 px — shared chrome chrome:19: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/63] target: path "Left, RM2,602.50" 18×52 under 48 px — shared chrome chrome:33: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/64] target: path "Start, RM150.00" 30×19 under 48 px — shared chrome chrome:20: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/65] target: path "Bills, −RM620.00" 30×80 under 48 px — shared chrome chrome:34: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/66] target: path "Pay, RM900.00" 30×116 under 48 px — shared chrome chrome:35: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/67] target: path "Food, −RM285.00" 30×37 under 48 px — shared chrome chrome:36: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/68] target: path "Left, RM145.00" 30×19 under 48 px — shared chrome chrome:21: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/69] covered: button "Emergency fundRM1,200.00" 192×32 under button.tap "HolidayRM500.00" — shared chrome chrome:22: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/70] covered: button "Fixed costsRM1,800.00" 165×32 under button.tap "LeftRM1,247.50" — shared chrome chrome:23: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/71] covered: button "Fixed costsRM1,520.00" 165×32 under button.tap "LeftRM1,284.50" — shared chrome chrome:24: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/72] covered: button "Eating outRM842.50" 142×32 under button.tap "TransportRM306.00" — shared chrome chrome:25: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-chart-kinds__chart-kinds/73] covered: button "GroceriesRM412.00" 141×32 under button.tap "OtherRM123.00" — shared chrome chrome:26: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/1] contrast: div "Day 2, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/2] contrast: div "Day 3, RM12.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/3] contrast: div "Day 5, RM23.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/4] contrast: div "Day 6, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/5] contrast: div "Day 7, RM15.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/6] contrast: div "Day 10, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/7] contrast: div "Day 11, RM27.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/8] contrast: div "Day 1, RM52.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/9] contrast: div "Day 3, RM8.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/10] contrast: div "Day 4, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/11] contrast: div "Day 5, RM12.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/12] contrast: div "Day 7, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/13] contrast: div "Day 8, RM6.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/14] contrast: div "Day 9, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/15] contrast: div "Day 10, RM3.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/16] contrast: div "Day 12, RM22.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/17] contrast: div "Day 13, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/18] contrast: div "Day 14, RM7.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/19] contrast: div "Day 15, RM31.00" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/20] contrast: div "Day 16, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/21] contrast: div "Day 17, RM9.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/22] contrast: div "Day 19, RM28.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/23] contrast: div "Day 20, RM15.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:1: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/24] contrast: div "Day 1, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/25] contrast: div "Day 3, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/26] contrast: div "Day 4, RM12.50" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/27] contrast: div "Day 5, RM28.90" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/28] contrast: div "Day 7, RM9.80" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/29] contrast: div "Day 8, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/30] contrast: div "Day 9, RM31.50" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/31] contrast: div "Day 10, RM17.30" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/32] contrast: div "Day 11, RM5.20" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/33] contrast: div "Day 13, RM22.40" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/34] contrast: div "Day 14, RM0.00" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/35] contrast: div "Day 15, RM14.50" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/36] contrast: div "Day 17, RM6.10" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/37] contrast: div "Day 19, RM11.90" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1 — shared chrome chrome:2: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/38] target: rect "Income, RM5,850.00" 10×144 under 48 px — shared chrome chrome:3: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/39] target: rect "Fixed costs, RM2,500.00" 10×62 under 48 px — shared chrome chrome:4: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/40] target: rect "Spending, RM3,000.00" 10×74 under 48 px — shared chrome chrome:5: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/41] target: rect "Savings, RM350.00" 10×9 under 48 px — shared chrome chrome:6: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/42] target: rect "Rent, RM1,850.00" 10×46 under 48 px — shared chrome chrome:7: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/43] target: rect "Bills, RM650.00" 10×16 under 48 px — shared chrome chrome:8: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/44] target: rect "Food, RM2,420.00" 10×60 under 48 px — shared chrome chrome:9: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/45] target: rect "Transport, RM580.00" 10×14 under 48 px — shared chrome chrome:10: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/46] target: rect "Salary, RM5,850.00" 10×163 under 48 px — shared chrome chrome:11: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/47] target: rect "Side gig, RM600.00" 10×17 under 48 px — shared chrome chrome:12: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/48] target: rect "Spent, RM3,372.50" 10×94 under 48 px — shared chrome chrome:13: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/49] target: rect "Saved, RM3,077.50" 10×86 under 48 px — shared chrome chrome:14: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/50] target: g "Transport, RM287.00" 97×45 under 48 px — shared chrome chrome:10: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/51] target: g "Shopping, RM226.00" 97×35 under 48 px — shared chrome chrome:27: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/52] target: g "Utilities, RM143.00" 40×55 under 48 px — shared chrome chrome:28: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/53] target: g "Phone, RM99.00" 27×55 under 48 px — shared chrome chrome:29: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/54] target: g "Subscriptions, RM64.80" 39×25 under 48 px — shared chrome chrome:30: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/55] target: g "Gifts, RM45.00" 28×25 under 48 px — shared chrome chrome:31: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/56] target: path "Salary, RM5,850.00" 18×116 under 48 px — shared chrome chrome:11: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/57] target: path "Rent, −RM1,850.00" 18×37 under 48 px — shared chrome chrome:32: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/58] target: path "Groce…, −RM624.50" 18×12 under 48 px — shared chrome chrome:15: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/59] target: path "Trans…, −RM287.00" 18×6 under 48 px — shared chrome chrome:16: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/60] target: path "Eatin…, −RM412.00" 18×8 under 48 px — shared chrome chrome:17: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/61] target: path "Refund, RM125.00" 18×2 under 48 px — shared chrome chrome:18: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/62] target: path "Other, −RM199.00" 18×4 under 48 px — shared chrome chrome:19: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/63] target: path "Left, RM2,602.50" 18×52 under 48 px — shared chrome chrome:33: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/64] target: path "Start, RM150.00" 30×19 under 48 px — shared chrome chrome:20: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/65] target: path "Bills, −RM620.00" 30×80 under 48 px — shared chrome chrome:34: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/66] target: path "Pay, RM900.00" 30×116 under 48 px — shared chrome chrome:35: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/67] target: path "Food, −RM285.00" 30×37 under 48 px — shared chrome chrome:36: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/68] target: path "Left, RM145.00" 30×19 under 48 px — shared chrome chrome:21: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/69] covered: button "Emergency fundRM1,200.00" 192×32 under button.tap "HolidayRM500.00" — shared chrome chrome:22: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/70] covered: button "Fixed costsRM1,800.00" 165×32 under button.tap "LeftRM1,247.50" — shared chrome chrome:23: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/71] covered: button "Fixed costsRM1,520.00" 165×32 under button.tap "LeftRM1,284.50" — shared chrome chrome:24: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/72] covered: button "Eating outRM842.50" 142×32 under button.tap "TransportRM306.00" — shared chrome chrome:25: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Note [chk:phone/dev-gallery-charts__charts/73] covered: button "GroceriesRM412.00" 141×32 under button.tap "OtherRM123.00" — shared chrome chrome:26: on 2 screens, never gating — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [met:desktop/dev-gallery-chart-kinds__chart-kinds/screen.readyMs] screen.readyMs 2869 ms over 1000 ms — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [met:desktop/dev-gallery-chart-kinds__chart-kinds/screen.longTaskMs] screen.longTaskMs 613 ms over 200 ms — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [met:desktop/dev-gallery-charts__charts/screen.longTaskMs] screen.longTaskMs 543 ms over 200 ms (base 154 ms) — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [met:phone/dev-gallery-chart-kinds__chart-kinds/screen.readyMs] screen.readyMs 2770 ms over 1000 ms — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [met:phone/dev-gallery-chart-kinds__chart-kinds/screen.longTaskMs] screen.longTaskMs 513 ms over 200 ms — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [met:phone/dev-gallery-charts__charts/screen.longTaskMs] screen.longTaskMs 576 ms over 200 ms (base 136 ms) — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [scr:desktop/dev-gallery-chart-kinds__chart-kinds] eyes: the capture lands at the top of the gallery and shows no chart, so the screen shows nothing of its name — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [scr:desktop/dev-gallery-charts__charts] eyes: the category label is truncated at desktop width and the typical-marker gap splits bars in two — files: apps/web/src/blocks/chart/chart.tsx
+- Note [scr:desktop/goal__screen] eyes: the same date contradiction (predates the change) — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [scr:desktop/goals__screen] eyes: ring percentages touch the ring stroke on desktop — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [scr:desktop/home--empty__empty] eyes: the empty chart is a lone dot with no track — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [scr:phone/dev-gallery-chart-kinds__chart-kinds] eyes: the capture lands at the top of the gallery and shows no chart — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [scr:phone/dev-gallery-charts__charts] eyes: "Drinks & desser…" is truncated where the base wrapped it; the typical-marker gap splits bars in two — files: apps/web/src/blocks/chart/chart.tsx
+- Note [scr:phone/goal__screen] eyes: "Done by 15 Mar" vs "At this pace 16 May 2027" vs "Within reach" reads as a contradiction (predates the change) — files: apps/web/src/blocks/chart/chart.tsx
+- Minor [scr:phone/home--empty__empty] eyes: the empty sparkline is a lone dot with no baseline — files: apps/web/src/blocks/chart/chart.tsx
+- Note [scr:phone/home--offline__offline] eyes: the Sen floating button covers the balance card chevron on phone — files: apps/web/src/blocks/chart/chart.tsx
+
+## Spec cases
+- none (the runner ran data only)
+
+## Gaps
+- none
+
+## Standing
+- 0 standing item(s), never gating — qa/standing.md
+- [chrome:1] contrast on button "Day 2, RM0.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:2] contrast on button "Day 1, RM0.00" in region "Charts": 2 screens — add to standing?
+- [chrome:3] target on button "Income, RM5,850.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:4] target on button "Fixed costs, RM2,500.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:5] target on button "Spending, RM3,000.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:6] target on button "Savings, RM350.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:7] target on button "Rent, RM1,850.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:8] target on button "Bills, RM650.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:9] target on button "Food, RM2,420.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:10] target on button "Transport, RM580.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:11] target on button "Salary, RM5,850.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:12] target on button "Side gig, RM600.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:13] target on button "Spent, RM3,372.50" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:14] target on button "Saved, RM3,077.50" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:15] target on button "Groce…, −RM624.50" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:16] target on button "Trans…, −RM287.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:17] target on button "Eatin…, −RM412.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:18] target on button "Refund, RM125.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:19] target on button "Other, −RM199.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:20] target on button "Start, RM150.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:21] target on button "Left, RM145.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:22] covered on button "Emergency fundRM1,200.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:23] covered on button "Fixed costsRM1,800.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:24] covered on button "Fixed costsRM1,520.00" in region "Charts": 2 screens — add to standing?
+- [chrome:25] covered on button "Eating outRM842.50" in region "Charts": 2 screens — add to standing?
+- [chrome:26] covered on button "GroceriesRM412.00" in region "Charts": 2 screens — add to standing?
+- [chrome:27] target on button "Shopping, RM226.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:28] target on button "Utilities, RM143.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:29] target on button "Phone, RM99.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:30] target on button "Subscriptions, RM64.80" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:31] target on button "Gifts, RM45.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:32] target on button "Rent, −RM1,850.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:33] target on button "Left, RM2,602.50" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:34] target on button "Bills, −RM620.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:35] target on button "Pay, RM900.00" in region "Chart kinds": 2 screens — add to standing?
+- [chrome:36] target on button "Food, −RM285.00" in region "Chart kinds": 2 screens — add to standing?
+
+## Notes
+- new on head: 2 screen(s) have no before picture (base could not reach it); their checks, tour, console, metrics and expectations are judged on head alone
+- lived-in: not run in this step
+- standing and shared chrome: 0 finding(s) match qa/standing.md, 268 sit on 2 or more screens (shared chrome); Notes, never gating; the candidates are under Standing
+- routes: no route table
+- advisory: 2 charter row(s) beyond the spec (ch:8, ch:9); checked and reported, never gating
+- round 1: full — round 1
+- ch:4 is PASS only by the doc check; the palette result itself is the owner's call. Project not proven ready: stale map and suites explain the unmapped main.tsx; `qa ready` closes it.
+
+cost: plan $0.21 · eyes $0.76 · judge $0.21 · mapper $0.02 · security $0.12 · runner 0 · total $1.31

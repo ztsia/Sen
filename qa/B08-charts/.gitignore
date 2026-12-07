@@ -1,0 +1,9 @@
+logs/
+shots/
+agents/
+prev/
+report.html
+artifact-*.html
+publish.json
+published.json
+verify.log
