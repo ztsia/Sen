@@ -14,7 +14,9 @@ the first real templates and takes B09's phone check), both on **Opus** (`/model
   written (`packages/db/src/book.ts`), idempotently; templates join the offline copy; `payments`, `txn` and `skipped` are real.
   The phone reads a known wording before the OTP filter and books it natively offline (outbox v6), with the same ids.
 - **QA:** `qa/B09-template-engine/verdict.md` is **NEEDS YOU** at 4f1242c: 5 pass, 6 manual rows, each answered from this
-  session's runs in `qa/B09-template-engine/ledger.md`. Security review clean. RESULTS_LINE
+  session's runs in `qa/B09-template-engine/ledger.md`. Security review clean.
+  `pnpm e2e` green after two outdated specs were fixed (ledger); `e2e:lived` 24/24; `qa-diff` 0 check findings, two metric
+  flags explained in the ledger. Report: https://claude.ai/artifact/Fwuc2HEbADHkgnHF82KRpD
 - **Not proven here:** the emulator test (no KVM in a cloud session); CI's `emulator` job in `shell.yml` runs it on the PR.
 
 ## Open with the owner (decide when you merge)
@@ -54,4 +56,6 @@ text's. Shape versus fill.
   `pnpm --filter @sen/web e2e:lived`, `pnpm test:db`, `e2e:server`, `pnpm e2e`, one at a time (ports, CPU).
 - `gradle assembleDebugAndroidTest` fails on duplicate kotlin-stdlib in the cordova plugins module; CI builds
   `assembleE2eAndroidTest`, which passes.
+- **Standing flaky test:** `e2e:server`'s *a suspended person is told their access is paused* fails about a third to a half
+  of runs, on `main` too (sign-in's paused note races a later 401). Not B09's; worth a look in the polish pass.
 - A stale preview server from a killed e2e run holds 4173/4174: kill it before the next run.

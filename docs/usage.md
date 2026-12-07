@@ -46,3 +46,4 @@ The same pointer brief, run on both models, each in its own worktree:
 | 12 Nov | D151, D152 | `ef258ec9` | $9.53 | 7× general-purpose on fable-5-2 $0 | $9.53 | opus 100%, other 0% |
 | 13 Nov | respec | `42f65960` | $0 | 3× workflow:implementer on sonnet-5-5 $2.68 | $2.68 | sonnet 100%, other 0% |
 | 7 Dec | B08/charts | `ee2a65ca` | $12.75 (incl. advisor $0.72) | 7× workflow:implementer on haiku-5-5 $0.61 | $13.37 | sonnet 90%, opus 5%, haiku 5% |
+| 7 Dec | B09 | `b967d820` | $12.12 (incl. advisor $1.03) | 7× workflow:implementer on haiku-5-5 $1.69; 1× Explore on opus-5-5 $2.4; 1× workflow:implementer on sonnet-5-5 $1.55 | $17.76 | opus 85%, sonnet 9%, haiku 6% |
