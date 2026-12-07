@@ -1,6 +1,16 @@
 import type { Command, WriteResult } from '@sen/core/commands';
 import type { CaptureHealthView, CapturedView } from '@sen/core/sync';
-import type { AccountsView, AccountView, MeView, SettingsCore, SettingsView } from '@sen/core/views';
+import type {
+  AccountsView,
+  AccountView,
+  MeView,
+  PaymentFilters,
+  PaymentsView,
+  SettingsCore,
+  SettingsView,
+  SkippedView,
+  TxnView,
+} from '@sen/core/views';
 import { toastDone, toastRetry, toastUndo } from '@/blocks/toast';
 import { readStored, writeStored } from '@/lib/storage';
 import { newId } from '@/lib/uid';
@@ -52,6 +62,20 @@ export function forgetKept() {
   writeStored(KEPT, null);
   // and first run's unsaved draft: balances typed, a name, a payday (B08 security review)
   writeStored(FIRST_RUN_KEY, null);
+}
+
+/**
+ * The payments query string for a filter set. Payments opens on *All cycles* (screens.md), so no cycle means
+ * every cycle here; the server's own default is the current one, which a picked cycle overrides.
+ */
+function paymentQuery(f: PaymentFilters): string {
+  const p = new URLSearchParams();
+  p.set('cycle', f.cycle ?? 'all');
+  if (f.accountId) p.set('accountId', f.accountId);
+  if (f.categoryId) p.set('categoryId', f.categoryId);
+  if (f.q) p.set('q', f.q);
+  if (f.shared) p.set('shared', 'true');
+  return `?${p.toString()}`;
 }
 
 /**
@@ -107,6 +131,22 @@ export function createApiBackend(rest: Backend | null): Backend {
       }
     },
     categories: (kind) => kept(`categories:${kind}`, () => apiCall<Choice[]>(`/categories?kind=${kind}`)),
+    // B09: the payments the notifications booked, one with what its bank said, and the skipped notifications.
+    // Only the unfiltered list is kept: each search would keep another copy of its rows on the phone
+    payments(filters) {
+      const path = `/payments${paymentQuery(filters)}`;
+      const filtered = Object.values(filters).some(Boolean);
+      return filtered ? apiCall<PaymentsView>(path) : kept('payments', () => apiCall<PaymentsView>(path));
+    },
+    async txn(id): Promise<TxnView | null> {
+      try {
+        return await kept(`txn:${id}`, () => apiCall<TxnView>(`/txn/${encodeURIComponent(id)}`));
+      } catch (e) {
+        if (e instanceof ApiFailure && e.status === 404) return null;
+        throw e;
+      }
+    },
+    skipped: () => kept('skipped', () => apiCall<SkippedView>('/skipped')),
     async accounts() {
       const v = await self.accountList();
       // the one used last arrives with payments (B09)

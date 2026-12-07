@@ -20,4 +20,8 @@ export const REAL: Record<string, LazyExoticComponent<ComponentType>> = {
   account: lazy(() => import('./money/account')),
   'settings/you': lazy(() => import('./settings/you')),
   'settings/categories': lazy(() => import('./settings/categories')),
+  // B09
+  payments: lazy(() => import('./more/payments')),
+  txn: lazy(() => import('./more/txn')),
+  skipped: lazy(() => import('./review/skipped')),
 };

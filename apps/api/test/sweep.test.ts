@@ -171,6 +171,12 @@ beforeAll(async () => {
      values ('00000000-0000-4000-8000-0000000000aa', $1, 'Ryt Bank', 'tracked', 'my.rytbank.app', 'Ryt Bank', 100)`,
     [member.id],
   );
+  // and a payment of the member's, so GET /txn/:id answers its good request too (B09)
+  await owner.query(
+    `insert into transactions (id, user_id, occurred_at, direction, amount, kind, source)
+     values ('00000000-0000-4000-8000-0000000000aa', $1, now(), 'out', 1000, 'spend', 'manual')`,
+    [member.id],
+  );
   cookies.admin = await signIn(admin.email);
   cookies.member = await signIn(member.email);
   cookies.spare = await signIn(spare.email);

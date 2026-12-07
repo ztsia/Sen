@@ -144,7 +144,8 @@ async function seedLedger(client: pg.ClientBase, p: PreviewPerson): Promise<void
 /**
  * The made-up notifications a preview's *Captured on this phone* shows (B07), masked as the listener stores them.
  * The last two are TNG wordings the preview's templates read (seedTemplates), so they stay unmasked, as the
- * listener keeps a wording a template knows (D119): their amounts are what the templates read.
+ * listener keeps a wording a template knows (D119): their amounts are what the templates read. The security alert
+ * before them has no amount, so no template reads it and it's skipped (B09, screens.md `skipped`).
  */
 const PREVIEW_EVENTS = [
   {
@@ -154,6 +155,11 @@ const PREVIEW_EVENTS = [
   },
   { minutesAgo: 60 * 26, title: 'eWallet reload', text: 'RM50.00 has been reloaded into your eWallet.' },
   { minutesAgo: 60 * 50, title: 'Payment successful', text: 'You have paid RM8.50 to •-ELEVEN MALAYSIA.' },
+  {
+    minutesAgo: 90,
+    title: 'Security alert',
+    text: 'Your eWallet PIN was changed. If this wasn’t you, call us.',
+  },
   {
     minutesAgo: 30,
     title: 'DuitNow Transfer is successful!',
