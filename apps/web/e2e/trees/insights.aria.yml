@@ -161,36 +161,36 @@
     - button "Ask Sen about this"
     - text: When does the money leak?
     - group "Each day of the cycle, shaded by treats and extras spent":
-      - button /Day 1, RM0\.\d+/
-      - button /Day 2, RM15\.\d+/
-      - button /Day 3, RM11\.\d+/
-      - button /Day 4, RM171\.\d+/
-      - button /Day 5, RM90\.\d+/
-      - button /Day 6, RM0\.\d+/
-      - button /Day 7, RM15\.\d+/
-      - button /Day 8, RM59\.\d+/
-      - button /Day 9, RM0\.\d+/
-      - button /Day \d+, RM0\.\d+/
-      - button /Day \d+, RM0\.\d+/
-      - button /Day \d+, RM0\.\d+/
-      - button /Day \d+, RM0\.\d+/
-      - button /Day \d+, RM14\.\d+/
-      - button /Day \d+, RM15\.\d+/
-      - button /Day \d+, RM0\.\d+/
-      - button /Day \d+, RM0\.\d+/
-      - button /Day \d+, RM0\.\d+/
-      - button /Day \d+, RM0\.\d+/
-      - button /Day \d+, not yet/
-      - button /Day \d+, not yet/
-      - button /Day \d+, not yet/
-      - button /Day \d+, not yet/
-      - button /Day \d+, not yet/
-      - button /Day \d+, not yet/
-      - button /Day \d+, not yet/
-      - button /Day \d+, not yet/
-      - button /Day \d+, not yet/
-      - button /Day \d+, not yet/
-      - button /Day \d+, not yet/
+      - button /Wed \d+ Sep, RM0\.\d+/
+      - button /Thu 1 Oct, RM15\.\d+/
+      - button /Fri 2 Oct, RM11\.\d+/
+      - button /Sat 3 Oct, RM171\.\d+/
+      - button /Sun 4 Oct, RM90\.\d+/
+      - button /Mon 5 Oct, RM0\.\d+/
+      - button /Tue 6 Oct, RM15\.\d+/
+      - button /Wed 7 Oct, RM59\.\d+/
+      - button /Thu 8 Oct, RM0\.\d+/
+      - button /Fri 9 Oct, RM0\.\d+/
+      - button /Sat \d+ Oct, RM0\.\d+/
+      - button /Sun \d+ Oct, RM0\.\d+/
+      - button /Mon \d+ Oct, RM0\.\d+/
+      - button /Tue \d+ Oct, RM14\.\d+/
+      - button /Wed \d+ Oct, RM15\.\d+/
+      - button /Thu \d+ Oct, RM0\.\d+/
+      - button /Fri \d+ Oct, RM0\.\d+/
+      - button /Sat \d+ Oct, RM0\.\d+/
+      - button /Sun \d+ Oct, RM0\.\d+/
+      - button /Mon \d+ Oct, not yet/
+      - button /Tue \d+ Oct, not yet/
+      - button /Wed \d+ Oct, not yet/
+      - button /Thu \d+ Oct, not yet/
+      - button /Fri \d+ Oct, not yet/
+      - button /Sat \d+ Oct, not yet/
+      - button /Sun \d+ Oct, not yet/
+      - button /Mon \d+ Oct, not yet/
+      - button /Tue \d+ Oct, not yet/
+      - button /Wed \d+ Oct, not yet/
+      - button /Thu \d+ Oct, not yet/
     - table "Treats and extras spent each day":
       - caption: Treats and extras spent each day
       - rowgroup:
@@ -198,95 +198,95 @@
           - columnheader "Day"
           - columnheader "Spent"
       - rowgroup:
-        - row /1 RM0\.\d+/:
-          - cell "1"
+        - row /\d+ Sep RM0\.\d+/:
+          - cell /\d+ Sep/
           - cell /RM0\.\d+/
-        - row /2 RM15\.\d+/:
-          - cell "2"
+        - row /1 Oct RM15\.\d+/:
+          - cell "1 Oct"
           - cell /RM15\.\d+/
-        - row /3 RM11\.\d+/:
-          - cell "3"
+        - row /2 Oct RM11\.\d+/:
+          - cell "2 Oct"
           - cell /RM11\.\d+/
-        - row /4 RM171\.\d+/:
-          - cell "4"
+        - row /3 Oct RM171\.\d+/:
+          - cell "3 Oct"
           - cell /RM171\.\d+/
-        - row /5 RM90\.\d+/:
-          - cell "5"
+        - row /4 Oct RM90\.\d+/:
+          - cell "4 Oct"
           - cell /RM90\.\d+/
-        - row /6 RM0\.\d+/:
-          - cell "6"
+        - row /5 Oct RM0\.\d+/:
+          - cell "5 Oct"
           - cell /RM0\.\d+/
-        - row /7 RM15\.\d+/:
-          - cell "7"
+        - row /6 Oct RM15\.\d+/:
+          - cell "6 Oct"
           - cell /RM15\.\d+/
-        - row /8 RM59\.\d+/:
-          - cell "8"
+        - row /7 Oct RM59\.\d+/:
+          - cell "7 Oct"
           - cell /RM59\.\d+/
-        - row /9 RM0\.\d+/:
-          - cell "9"
+        - row /8 Oct RM0\.\d+/:
+          - cell "8 Oct"
           - cell /RM0\.\d+/
-        - row /\d+ RM0\.\d+/:
-          - cell /\d+/
+        - row /9 Oct RM0\.\d+/:
+          - cell "9 Oct"
           - cell /RM0\.\d+/
-        - row /\d+ RM0\.\d+/:
-          - cell /\d+/
+        - row /\d+ Oct RM0\.\d+/:
+          - cell /\d+ Oct/
           - cell /RM0\.\d+/
-        - row /\d+ RM0\.\d+/:
-          - cell /\d+/
+        - row /\d+ Oct RM0\.\d+/:
+          - cell /\d+ Oct/
           - cell /RM0\.\d+/
-        - row /\d+ RM0\.\d+/:
-          - cell /\d+/
+        - row /\d+ Oct RM0\.\d+/:
+          - cell /\d+ Oct/
           - cell /RM0\.\d+/
-        - row /\d+ RM14\.\d+/:
-          - cell /\d+/
+        - row /\d+ Oct RM14\.\d+/:
+          - cell /\d+ Oct/
           - cell /RM14\.\d+/
-        - row /\d+ RM15\.\d+/:
-          - cell /\d+/
+        - row /\d+ Oct RM15\.\d+/:
+          - cell /\d+ Oct/
           - cell /RM15\.\d+/
-        - row /\d+ RM0\.\d+/:
-          - cell /\d+/
+        - row /\d+ Oct RM0\.\d+/:
+          - cell /\d+ Oct/
           - cell /RM0\.\d+/
-        - row /\d+ RM0\.\d+/:
-          - cell /\d+/
+        - row /\d+ Oct RM0\.\d+/:
+          - cell /\d+ Oct/
           - cell /RM0\.\d+/
-        - row /\d+ RM0\.\d+/:
-          - cell /\d+/
+        - row /\d+ Oct RM0\.\d+/:
+          - cell /\d+ Oct/
           - cell /RM0\.\d+/
-        - row /\d+ RM0\.\d+/:
-          - cell /\d+/
+        - row /\d+ Oct RM0\.\d+/:
+          - cell /\d+ Oct/
           - cell /RM0\.\d+/
-        - row /\d+ not yet/:
-          - cell /\d+/
+        - row /\d+ Oct not yet/:
+          - cell /\d+ Oct/
           - cell "not yet"
-        - row /\d+ not yet/:
-          - cell /\d+/
+        - row /\d+ Oct not yet/:
+          - cell /\d+ Oct/
           - cell "not yet"
-        - row /\d+ not yet/:
-          - cell /\d+/
+        - row /\d+ Oct not yet/:
+          - cell /\d+ Oct/
           - cell "not yet"
-        - row /\d+ not yet/:
-          - cell /\d+/
+        - row /\d+ Oct not yet/:
+          - cell /\d+ Oct/
           - cell "not yet"
-        - row /\d+ not yet/:
-          - cell /\d+/
+        - row /\d+ Oct not yet/:
+          - cell /\d+ Oct/
           - cell "not yet"
-        - row /\d+ not yet/:
-          - cell /\d+/
+        - row /\d+ Oct not yet/:
+          - cell /\d+ Oct/
           - cell "not yet"
-        - row /\d+ not yet/:
-          - cell /\d+/
+        - row /\d+ Oct not yet/:
+          - cell /\d+ Oct/
           - cell "not yet"
-        - row /\d+ not yet/:
-          - cell /\d+/
+        - row /\d+ Oct not yet/:
+          - cell /\d+ Oct/
           - cell "not yet"
-        - row /\d+ not yet/:
-          - cell /\d+/
+        - row /\d+ Oct not yet/:
+          - cell /\d+ Oct/
           - cell "not yet"
-        - row /\d+ not yet/:
-          - cell /\d+/
+        - row /\d+ Oct not yet/:
+          - cell /\d+ Oct/
           - cell "not yet"
-        - row /\d+ not yet/:
-          - cell /\d+/
+        - row /\d+ Oct not yet/:
+          - cell /\d+ Oct/
           - cell "not yet"
     - paragraph: "/Most of your treats and extras land on Saturdays: RM171\\.\\d+ this cycle\\./"
     - button "Ask Sen about this"

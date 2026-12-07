@@ -1,5 +1,6 @@
 // What the shell needs from a description without drawing it: how a value reads, what a tap shows, the
 // table behind the chart, the legend and the box's height. Pure and small, so none of it joins the lazy chunk.
+import { addDays, weekday } from '@sen/core/cycles';
 import { formatSen, percent } from '@sen/core/money';
 import { roleColor, seriesRole, type Role } from './roles';
 import type { ChartDescription, PointRef, Unit } from './types';
@@ -9,6 +10,35 @@ export function formatValue(unit: Unit, v: number): string {
   if (unit === 'sen') return formatSen(v);
   if (unit === 'percent') return `${percent(v)}%`;
   return String(v);
+}
+
+// Dates for the calendar: the names are fixed here, so a label never depends on the device's locale.
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MONTHS: Record<string, string> = {
+  '01': 'Jan',
+  '02': 'Feb',
+  '03': 'Mar',
+  '04': 'Apr',
+  '05': 'May',
+  '06': 'Jun',
+  '07': 'Jul',
+  '08': 'Aug',
+  '09': 'Sep',
+  '10': 'Oct',
+  '11': 'Nov',
+  '12': 'Dec',
+};
+
+/** The blank cells before a day in a Monday-first grid: 0 for a Monday, 6 for a Sunday. */
+export const weekdayOffset = (day: string): number => weekday(day) - 1;
+
+/** A KL day's day of the month, without its leading zero: `2026-12-05` is `5`. */
+export const dayOfMonth = (day: string): string => day.slice(8, 10).replace(/^0/, '');
+
+/** A KL day as `5 Dec`, or `Sat 5 Dec` with its weekday (`withWeekday`). */
+export function dateLabel(day: string, withWeekday = false): string {
+  const date = `${dayOfMonth(day)} ${MONTHS[day.slice(5, 7)] ?? ''}`;
+  return withWeekday ? `${WEEKDAYS[weekday(day) - 1] ?? ''} ${date}` : date;
 }
 
 /** A tap on the whole column of an x-indexed chart, rather than on one series of it. */
@@ -109,7 +139,7 @@ export function pointView(
     case 'calendar': {
       const v = d.days[ref.index];
       return {
-        title: `Day ${ref.index + 1}`,
+        title: d.start ? dateLabel(addDays(d.start, ref.index), true) : `Day ${ref.index + 1}`,
         rows: [{ key: 'day', label: 'Spent', value: v === undefined ? 'Not yet' : formatValue(d.unit, v) }],
       };
     }

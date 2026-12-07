@@ -15,9 +15,13 @@ type Ring = RingChart['rings'][number];
 /** A part of a whole as a whole percent, capped at a full ring: the share `percent` reads, never an amount. */
 const shareOf = (part: number, whole: number): number => (whole > 0 ? Math.min(100, percent(part / whole)) : 0);
 
-/** A ring's fill as a whole percent: its value against its target, or with no target its share of every ring's value. */
+/**
+ * A ring's fill as a whole percent: its value against its target. With no target, a chart of one ring draws only
+ * its track (0, never a full ring that reads as done); a chart of several takes its share of every ring's value.
+ */
 function fillOf(d: RingChart, r: Ring): number {
   if (r.target > 0) return shareOf(r.value, r.target);
+  if (d.rings.length === 1) return 0;
   return shareOf(
     r.value,
     d.rings.reduce((n, x) => n + x.value, 0),
