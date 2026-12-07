@@ -208,9 +208,9 @@ ev("grab-order-placed-raw", GRAB_PKG, "GrabFood – Group Order",
 
 w_e11 = kl(2026, 10, 5, 13, 10, 5, 700)
 ev("grab-arrived-raw", GRAB_PKG, "Tan Mei Ling’s group order has arrived",
-   "Enjoy your food from Nasi Lemak Corner 植浆饭 - Bangsar [Non-Halal]!", w_e11,
+   "Enjoy your food from Nasi Lemak Corner 椰浆饭 - Bangsar [Non-Halal]!", w_e11,
    ex("grab-arrived", "parsed",
-      res("context", "2026-10-05T05:10:05Z", name="Tan Mei Ling", merchant="Nasi Lemak Corner 植浆饭 - Bangsar [Non-Halal]"),
+      res("context", "2026-10-05T05:10:05Z", name="Tan Mei Ling", merchant="Nasi Lemak Corner 椰浆饭 - Bangsar [Non-Halal]"),
       book("parsed", "grab-arrived", None)))
 
 w_e12 = kl(2026, 10, 5, 13, 10, 30, 0)
@@ -276,7 +276,7 @@ masked_ev("grab-hold-masked", GRAB_PKG, 8, w_e9,
       book("parsed", "grab-hold", None)))
 masked_ev("grab-arrived-masked", GRAB_PKG, 9, w_e11,
    ex("grab-arrived", "parsed",
-      res("context", "2026-10-05T05:10:05Z", name="Tan Mei Ling", merchant="Nasi Lemak Corner 植浆饭 - Bangsar [Non-Halal]"),
+      res("context", "2026-10-05T05:10:05Z", name="Tan Mei Ling", merchant="Nasi Lemak Corner 椰浆饭 - Bangsar [Non-Halal]"),
       book("parsed", "grab-arrived", None)))
 masked_ev("grab-charge-masked", GRAB_PKG, 10, w_e13,
    ex("grab-charge", "parsed",

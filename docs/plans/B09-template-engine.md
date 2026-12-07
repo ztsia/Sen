@@ -154,3 +154,12 @@ only for `preview`).
                "expect": { "template": key|null, "status": "parsed"|"ignored"|"skipped"|"unparsed",
                            "result": Result|null, "booking": Booking|null } }] }
 ```
+
+### Settled while building U3 (the Kotlin copy follows them)
+- `hasAmount` normalises the title and the body first.
+- A `{date}` or `{time}` holding a `•`, or not a real date or time, counts as not read: `occurredAt` falls back as if
+  the blank were absent.
+- `when` is truncated to the second before the 10-minute rule.
+- A refused amount or balance in **any** occurrence makes `read` return `null`; only the first occurrence's value is kept.
+- `book` throws on a money read with a null amount, or an `internal` template with no direction (neither can come from `read`).
+- Years are full four-digit years: never read `0`–`99` as 1900s (the TypeScript side shifts by 400 years around `Date.UTC`).
