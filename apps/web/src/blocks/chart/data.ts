@@ -219,6 +219,14 @@ export function legendOf(d: ChartDescription): LegendEntry[] {
       total: amounts ? formatValue(d.unit, p.value) : undefined,
     }));
   }
+  if (d.kind === 'ring' && d.rings.length > 1) {
+    return d.rings.map((r, i) => ({
+      key: r.key,
+      label: r.label,
+      color: roleColor(r.role ?? seriesRole(i)),
+      total: amounts ? formatValue(d.unit, r.value) : undefined,
+    }));
+  }
   return [];
 }
 

@@ -5,7 +5,7 @@ import { Cell, PolarAngleAxis, RadialBar, RadialBarChart } from 'recharts';
 import { ChartContainer, type ChartConfig } from '@/components/ui/chart';
 import { percent } from '@sen/core/money';
 import { heightOf } from '../data';
-import { roleColor } from '../roles';
+import { roleColor, seriesRole } from '../roles';
 import type { KindProps, RingChart } from '../types';
 
 export const kind = 'ring' as const;
@@ -42,7 +42,10 @@ export function Render({ description: d, held, onPoint }: KindProps) {
   const thick = d.rings.length > 1 ? 10 : Math.max(4, Math.round(size / 10));
   const outer = size / 2 - 2; // room for the held outline inside the box
   const config: ChartConfig = Object.fromEntries(
-    d.rings.map((r) => [r.key, { label: r.label, color: roleColor(r.role ?? 'accent') }]),
+    d.rings.map((r, i) => [
+      r.key,
+      { label: r.label, color: roleColor(r.role ?? (d.rings.length > 1 ? seriesRole(i) : 'accent')) },
+    ]),
   );
   // Recharts draws the first datum innermost, so the rings are handed over reversed: the first ring is outermost
   const rings = [...d.rings].reverse();
