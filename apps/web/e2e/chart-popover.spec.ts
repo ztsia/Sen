@@ -19,12 +19,32 @@ const IDLE = 'A second tap on a held point opens what is behind it.';
 const EDGE = 1;
 
 /** Kinds with no point to tap at the middle of the drawing: a tap goes a quarter and three quarters across. */
-const NO_CLEAR_POINTS = new Set(['donut', 'ring', 'treemap', 'flow']);
+const NO_CLEAR_POINTS = new Set(['treemap', 'flow']);
 
-/** A tap, as a fraction of the chart box's width and height. */
-type Spot = readonly [number, number];
+/** Kinds whose taps land only on a drawn shape (a bar, a sector, a day), so a tap goes to the first, middle and last one. */
+const SHAPE_KINDS = new Set(['calendar', 'donut', 'rankedBar', 'ring', 'waterfall']);
+const SHAPES =
+  '.recharts-bar-rectangle path, .recharts-sector:not(.recharts-radial-bar-background-sector), [role="button"]';
+
+/**
+ * A tap: a fraction of the chart box's width and height; the first, middle or last drawn shape; or a fraction
+ * of the way along the drawn line (a spark's line stops at today, so the box's right half is empty).
+ */
+type Spot = readonly [number, number] | { pick: 'first' | 'middle' | 'last' } | { along: number };
 
 function spotsOf(kind: string): { names: string[]; taps: Spot[]; middle: Spot } {
+  if (SHAPE_KINDS.has(kind))
+    return {
+      names: ['the first shape', 'the last shape', 'the middle shape', 'the first shape, again'],
+      taps: [{ pick: 'first' }, { pick: 'last' }, { pick: 'middle' }, { pick: 'first' }],
+      middle: { pick: 'middle' },
+    };
+  if (kind === 'spark')
+    return {
+      names: ['near the line start', 'near the line end', 'along the line middle', 'near the line start, again'],
+      taps: [{ along: 0.06 }, { along: 0.94 }, { along: 0.5 }, { along: 0.06 }],
+      middle: { along: 0.5 },
+    };
   if (NO_CLEAR_POINTS.has(kind))
     return {
       names: ['a quarter across', 'three quarters across', 'a quarter across, again', 'three quarters across, again'],
@@ -37,14 +57,16 @@ function spotsOf(kind: string): { names: string[]; taps: Spot[]; middle: Spot } 
       middle: [0.25, 0.5],
     };
   return {
+    // the middle is a little right of centre: with an even number of columns, the exact centre is the line
+    // between two of them, and a tap there may go to either
     names: ['the first point', 'the last point', 'the middle column, upper part', 'the middle column, lower part'],
     taps: [
       [0.06, 0.5],
       [0.94, 0.5],
-      [0.5, 0.3],
-      [0.5, 0.7],
+      [0.56, 0.3],
+      [0.56, 0.7],
     ],
-    middle: [0.5, 0.5],
+    middle: [0.56, 0.5],
   };
 }
 
@@ -86,12 +108,72 @@ async function settle(page: Page, ex: Example, place: Place): Promise<Locator> {
  * A touch at a spot of the chart box, then the wait the check needs. The card goes back to its place first:
  * a tap on the heading may have scrolled a tall card's top out of view.
  */
-async function tap(page: Page, c: Locator, [fx, fy]: Spot, waitMs: number, place: Place = 'center') {
+async function where(c: Locator, spot: Spot, place: Place = 'center'): Promise<[number, number]> {
   await c.evaluate((el, b) => el.scrollIntoView({ block: b }), place);
-  const b = await c.locator('[data-slot=chart-box]').boundingBox();
+  const box = c.locator('[data-slot=chart-box]');
+  const b = await box.boundingBox();
   if (!b) throw new Error('the chart box has no size on screen');
-  await page.touchscreen.tap(b.x + b.width * fx, b.y + b.height * fy);
+  let x: number;
+  let y: number;
+  if ('pick' in spot) {
+    // drawn shapes of a useful size, in drawing order (a hair-thin bar is no target for a finger); where a
+    // shape is hit is found by looking at what the page has under the points of a grid across it, since the
+    // middle of a ring's arc is its hole
+    const shapes = box.locator(SHAPES);
+    const sized = await shapes.evaluateAll((els) =>
+      els.flatMap((el, i) => {
+        const r = el.getBoundingClientRect();
+        return r.width < 8 || r.height < 8 ? [] : [i];
+      }),
+    );
+    const want = spot.pick === 'first' ? 0 : spot.pick === 'last' ? sized.length - 1 : Math.floor(sized.length / 2);
+    const index = sized[want];
+    if (index === undefined) throw new Error('the chart draws no shape to tap');
+    const hit = await shapes.nth(index).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const cx = r.x + r.width / 2;
+      const cy = r.y + r.height / 2;
+      const on = (x: number, y: number) => {
+        const top = document.elementFromPoint(x, y);
+        return !!top && (el === top || el.contains(top));
+      };
+      // the grid points on the shape, each scored by how many of the points 3 px around it are on it too, so
+      // the pick is well inside the shape and not on its edge
+      const hits: { at: [number, number]; score: number; dist: number }[] = [];
+      for (let i = 1; i <= 11; i++)
+        for (let j = 1; j <= 11; j++) {
+          const x = r.x + (r.width * i) / 12;
+          const y = r.y + (r.height * j) / 12;
+          if (!on(x, y)) continue;
+          let score = 0;
+          for (const dx of [-3, 0, 3]) for (const dy of [-3, 0, 3]) if (on(x + dx, y + dy)) score++;
+          hits.push({ at: [x, y], score, dist: Math.hypot(x - cx, y - cy) });
+        }
+      hits.sort((a, b) => b.score - a.score || a.dist - b.dist);
+      return hits[0]?.at;
+    });
+    if (!hit) throw new Error('the chart shape to tap is covered');
+    [x, y] = hit;
+  } else if ('along' in spot) {
+    // the last curve is the line itself; a spark's grey context line, drawn first, runs the whole length
+    const line = await box.locator('.recharts-line-curve').last().boundingBox();
+    if (!line) throw new Error('the chart draws no line to tap');
+    x = line.x + line.width * spot.along;
+    y = b.y + b.height / 2;
+  } else {
+    x = b.x + b.width * spot[0];
+    y = b.y + b.height * spot[1];
+  }
+  return [x, y];
+}
+
+async function tapAt(page: Page, [x, y]: [number, number], waitMs: number) {
+  await page.touchscreen.tap(x, y);
   await page.waitForTimeout(waitMs);
+}
+
+async function tap(page: Page, c: Locator, spot: Spot, waitMs: number, place: Place = 'center') {
+  await tapAt(page, await where(c, spot, place), waitMs);
 }
 
 /**
@@ -243,9 +325,11 @@ for (const vp of VIEWPORTS)
         const opened = page.getByTestId('chart-opened');
         await expect(opened).toHaveText(IDLE);
         const { middle } = spotsOf(ex.kind);
-        await tap(page, c, middle, 600);
+        // found once, before the first tap: the popover then covers part of the drawing
+        const at = await where(c, middle);
+        await tapAt(page, at, 600);
         await expect(popover(page)).toBeVisible();
-        await tap(page, c, middle, 400);
+        await tapAt(page, at, 400);
         await expect(opened, 'the second tap opens the point').toHaveText(/^Opened .+ \d+$/);
       });
 
