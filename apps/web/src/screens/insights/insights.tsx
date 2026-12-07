@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { CalendarRangeIcon, ChartLineIcon, CheckIcon, ChevronRightIcon } from 'lucide-react';
+import { addDays } from '@sen/core/cycles';
 import { formatSen, medianSen, percent, scaleSen } from '@sen/core/money';
 import type { InsightsView } from '@sen/core/views';
 import {
@@ -15,6 +16,7 @@ import {
   SpendCalendar,
   Sparkline,
 } from '@/blocks/charts';
+import { dateLabel } from '@/blocks/chart/data';
 import { Money } from '@/blocks/money';
 import { GroupCard, NavRow } from '@/blocks/group';
 import { Sheet } from '@/blocks/sheet';
@@ -315,7 +317,7 @@ function leakCard(v: InsightsView) {
         <ChartTable
           caption="Treats and extras spent each day"
           head={['Day', 'Spent']}
-          rows={l.spent.map((s, i) => [i + 1, s === null ? 'not yet' : formatSen(s)])}
+          rows={l.spent.map((s, i) => [dateLabel(addDays(v.cycle.start, i)), s === null ? 'not yet' : formatSen(s)])}
         />
       }
     >
@@ -323,6 +325,7 @@ function leakCard(v: InsightsView) {
         spent={l.spent.map((s) => s ?? undefined)}
         days={l.days}
         label="Each day of the cycle, shaded by treats and extras spent"
+        start={v.cycle.start}
       />
     </ChartCard>
   );

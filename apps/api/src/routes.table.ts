@@ -77,6 +77,15 @@ export const ROUTES: RouteSpec[] = [
     calls: ['/api/accounts/00000000-0000-4000-8000-0000000000aa'],
   },
   { method: 'GET', path: '/api/categories', access: 'person' },
+  // B09: the payments the notifications booked, one with what its bank said, and the skipped notifications
+  { method: 'GET', path: '/api/payments', access: 'person' },
+  {
+    method: 'GET',
+    path: '/api/txn/:id',
+    access: 'person',
+    calls: ['/api/txn/00000000-0000-4000-8000-0000000000aa'],
+  },
+  { method: 'GET', path: '/api/skipped', access: 'person' },
 ];
 
 /**

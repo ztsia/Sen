@@ -10,6 +10,7 @@ import {
   SyncEdit,
   SyncEvent,
   SyncHeartbeat,
+  maskMatches,
   type CapturedView,
   type SyncChanges,
   type SyncResult,
@@ -19,7 +20,7 @@ import type { Env } from '../context';
 import { ApiError, parse, readJson } from '../errors';
 import { runCommand } from '../routes';
 import { captureHealth, morningAt } from './health';
-import { dedupeKey, eventId } from '@sen/db';
+import { dedupeKey, eventId, readAndBook } from '@sen/db';
 
 /**
  * The envelope is checked as a whole and each item on its own (§16 `/sync`), so one malformed item
@@ -94,7 +95,20 @@ export function syncRoutes() {
         continue;
       }
       const e = p.data;
-      const key = dedupeKey(e.package, e.notificationKey, Date.parse(e.notifiedAt), e.title, e.text, e.bigText);
+      // a masked copy (D119) must be a true mask of the stored text; the key and the id are of the masked text
+      if (e.masked && !maskMatches(e, e.masked)) {
+        result.refused.events.push({ id: e.id, reason: 'mask' });
+        continue;
+      }
+      const hashed = e.masked ?? e;
+      const key = dedupeKey(
+        e.package,
+        e.notificationKey,
+        Date.parse(e.notifiedAt),
+        hashed.title,
+        hashed.text,
+        hashed.bigText,
+      );
       if (key !== e.dedupeKey) result.refused.events.push({ id: e.id, reason: 'dedupe_key' });
       else if (eventId(me, key) !== e.id) result.refused.events.push({ id: e.id, reason: 'id' });
       else events.push(e);
@@ -124,6 +138,8 @@ export function syncRoutes() {
         if (r.rows[0]?.added) addedEvents++;
         result.synced.events.push(e.id);
       }
+      // the server reads what it took with its own templates and books it, with the ids the phone derives (B09)
+      if (events.length) await readAndBook(db, me, { eventIds: events.map((e) => e.id) });
       for (const a of apps) {
         const r = await db.execute<{ outcome: string }>(
           sql`select sync_capture_app(${a.id}, ${a.package}, ${a.label}, ${a.chosenAt}, ${a.deletedAt}) as outcome`,
@@ -209,10 +225,11 @@ export function syncRoutes() {
   });
 
   /**
-   * What the phone keeps offline, changed since a version (§5): the chosen apps (B07), and the
-   * categories, accounts, the names apps print for them and your names (B08). Every row takes the next
-   * number of one counter, so a page is the lowest versions across all of them: each table gives at most
-   * a page's worth, and the page keeps the lowest of those, so nothing is skipped.
+   * What the phone keeps offline, changed since a version (§5): the chosen apps (B07), the
+   * categories, accounts, the names apps print for them and your names (B08), and the parse
+   * templates (B09). Every row takes the next number of one counter, so a page is the lowest
+   * versions across all of them: each table gives at most a page's worth, and the page keeps the
+   * lowest of those, so nothing is skipped.
    */
   r.get('/sync/changes', async (c) => {
     if (!c.var.access.features.shell)
@@ -222,14 +239,21 @@ export function syncRoutes() {
       c.req.query('since') ?? '0',
     );
     const me = c.var.person.id;
-    const { apps, cats, accts, names, you } = await c.var.db(async (db) => {
+    const { apps, cats, accts, names, you, tpls } = await c.var.db(async (db) => {
       const ca = schema.captureApps;
       const cg = schema.categories;
       const ac = schema.accounts;
       const an = schema.accountNames;
       const us = schema.userSettings;
+      const pt = schema.parseTemplates;
       const n = CHANGES_PAGE + 1;
       return {
+        tpls: await db
+          .select()
+          .from(pt)
+          .where(and(eq(pt.userId, me), gt(pt.version, since)))
+          .orderBy(asc(pt.version))
+          .limit(n),
         apps: await db
           .select()
           .from(ca)
@@ -261,7 +285,7 @@ export function syncRoutes() {
       };
     });
     // the page: the lowest CHANGES_PAGE versions across every table
-    const all = [...apps, ...cats, ...accts, ...names, ...you].map((x) => x.version).sort((a, b) => a - b);
+    const all = [...apps, ...cats, ...accts, ...names, ...you, ...tpls].map((x) => x.version).sort((a, b) => a - b);
     const more = all.length > CHANGES_PAGE;
     const top = more ? all[CHANGES_PAGE - 1]! : (all.at(-1) ?? since);
     const inPage = <T extends { version: number }>(rows: T[]) => rows.filter((x) => x.version <= top);
@@ -301,6 +325,18 @@ export function syncRoutes() {
         accountId: x.accountId,
       })),
       ownNames: settings ? settings.ownNames : null,
+      templates: inPage(tpls).map((x) => ({
+        id: x.id,
+        package: x.package,
+        kind: x.kind,
+        ignoreReason: x.ignoreReason,
+        direction: x.direction,
+        accountId: x.accountId,
+        status: x.status,
+        title: x.titleTemplate,
+        text: x.textTemplate,
+        version: x.version,
+      })),
     };
     return c.json(out);
   });

@@ -19,6 +19,7 @@ import { personJobRoutes, schedulerRoutes } from './jobs/routes';
 import { adminRoutes, personRoutes } from './routes';
 import { syncRoutes } from './sync/routes';
 import { ledgerRoutes } from './ledger';
+import { paymentRoutes } from './payments';
 
 /** The largest request body the API reads, in bytes. */
 export const MAX_BODY = 256 * 1024;
@@ -245,6 +246,7 @@ export function createApp(deps: Deps) {
   api.route('/', personJobRoutes({ auth: deps.auth }));
   api.route('/', syncRoutes());
   api.route('/', ledgerRoutes());
+  api.route('/', paymentRoutes());
   api.route('/admin', adminRoutes());
   return { api, auth };
 }

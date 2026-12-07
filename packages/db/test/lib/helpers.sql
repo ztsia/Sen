@@ -174,5 +174,9 @@ BEGIN
   INSERT INTO transactions (id, user_id, account_id, bank_event_id, occurred_at, direction, amount, kind, category_id, source) VALUES
     (gen_random_uuid(), a, '00000000-0000-4000-8000-0000000001a0', '00000000-0000-5000-8000-0000000000ea', now(), 'out', 1250, 'spend', '00000000-0000-4000-8000-0000000002a0', 'notification'),
     (gen_random_uuid(), b, '00000000-0000-4000-8000-0000000001b0', '00000000-0000-5000-8000-0000000000eb', now(), 'out', 800, 'spend', '00000000-0000-4000-8000-0000000002b0', 'notification');
+  -- B09
+  INSERT INTO parse_templates (id, user_id, package, kind, title_template, text_template, skeleton_hash, status) VALUES
+    ('00000000-0000-4000-8000-0000000004a0', a, 'my.com.tngdigital.ewallet', 'out', 'Payment', 'You paid {amount}', repeat('a', 64), 'active'),
+    ('00000000-0000-4000-8000-0000000004b0', b, 'my.com.tngdigital.ewallet', 'out', 'Payment', 'You paid {amount}', repeat('b', 64), 'active');
 END
 $$;

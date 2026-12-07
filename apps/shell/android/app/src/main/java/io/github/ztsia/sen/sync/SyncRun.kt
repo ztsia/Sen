@@ -182,6 +182,19 @@ class SyncRun(private val context: Context, private val client: SyncClient = Syn
                     .put("bigText", e.bigText ?: JSONObject.NULL)
                     .put("maybeOtp", e.maybeOtp)
                     .put("dedupeKey", e.dedupeKey)
+                    .also { o ->
+                        // an event read on the phone is stored unmasked: its masked text goes beside it, so the
+                        // server can check the mask and take the dedupe key from it (D119). Its booking never goes.
+                        if (e.maskedTitle != null || e.maskedText != null || e.maskedBigText != null) {
+                            o.put(
+                                "masked",
+                                JSONObject()
+                                    .put("title", e.maskedTitle ?: JSONObject.NULL)
+                                    .put("text", e.maskedText ?: JSONObject.NULL)
+                                    .put("bigText", e.maskedBigText ?: JSONObject.NULL),
+                            )
+                        }
+                    }
             }
             val n = BatchPlan.take(objs.map { it.toString().toByteArray(Charsets.UTF_8).size }, SYNC_LIMIT_EVENTS, BatchPlan.BODY_BUDGET - overhead)
             for (i in 0 until n) {
@@ -291,6 +304,25 @@ class SyncRun(private val context: Context, private val client: SyncClient = Syn
                         },
                         ownNames = body.optJSONArray("ownNames")?.let { strings(it) },
                         version = version,
+                        // B09: the parse templates, rejected ones too (an older server sends none); unknown fields are ignored
+                        templates = objects(body.optJSONArray("templates")).mapNotNull { t ->
+                            try {
+                                Outbox.TemplateRow(
+                                    id = t.getString("id"),
+                                    packageName = t.getString("package"),
+                                    kind = t.getString("kind"),
+                                    ignoreReason = if (t.isNull("ignoreReason")) null else t.optString("ignoreReason"),
+                                    direction = if (t.isNull("direction")) null else t.optString("direction"),
+                                    accountId = if (t.isNull("accountId")) null else t.optString("accountId"),
+                                    status = t.getString("status"),
+                                    title = t.getString("title"),
+                                    text = t.getString("text"),
+                                    version = t.optLong("version"),
+                                )
+                            } catch (_: org.json.JSONException) {
+                                null
+                            }
+                        },
                     )
                     val more = body.optBoolean("more", false)
                     if (!more || version <= since) break

@@ -36,6 +36,10 @@ const BUILT = new Set([
   'account',
   'settings/you',
   'settings/categories',
+  // B09: the payments the notifications booked, one with what its bank said, and the skipped ones
+  'payments',
+  'txn',
+  'skipped',
 ]);
 
 const s = (id: string, title: string, kind: ScreenKind, tab: TabId | undefined, slice: string): ScreenDef => ({
@@ -57,7 +61,7 @@ export const SCREENS: ScreenDef[] = [
   s('cycle', 'This cycle', 'sheet', 'home', 'B13'),
   s('payday', 'Payday', 'task', undefined, 'B30'),
   // Review
-  s('skipped', 'Skipped notifications', 'pushed', 'review', 'B10'),
+  s('skipped', 'Skipped notifications', 'pushed', 'review', 'B09; B10 adds *This was a payment*'),
   s('manual', 'Add expense', 'task', undefined, 'B08'),
   // Scan
   s('scan', 'Scan', 'task', undefined, 'B15'),
@@ -81,8 +85,8 @@ export const SCREENS: ScreenDef[] = [
   s('agent/research', 'Research', 'pushed', undefined, 'B32'),
   s('agent/usage', 'Usage', 'pushed', undefined, 'B38'),
   // More
-  s('payments', 'Payments', 'pushed', 'more', 'B13'),
-  s('txn', 'Payment', 'pushed', 'more', 'B13'),
+  s('payments', 'Payments', 'pushed', 'more', 'B09; B12 and B13 finish its filters'),
+  s('txn', 'Payment', 'pushed', 'more', 'B09; later slices add its rows'),
   s('receipt', 'Receipt', 'pushed', 'more', 'B16'),
   s('accounts', 'Accounts', 'pushed', 'more', 'B08'),
   s('account', 'Account', 'pushed', 'more', 'B08'),

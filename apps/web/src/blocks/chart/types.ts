@@ -129,6 +129,8 @@ export interface CalendarChart extends Base {
   kind: 'calendar';
   /** A month or a cycle: one value for each day; undefined for a day still to come. */
   days: (number | undefined)[];
+  /** The first day's date (a KL day, YYYY-MM-DD); with it the grid is Monday-first with day letters. */
+  start?: string;
   label: string;
   /** Streaks of days at or below this are marked. */
   streakBelow?: number;

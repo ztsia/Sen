@@ -10,7 +10,11 @@ export function GoalRing({ saved, target, size = 'md' }: { saved: number; target
   const description: RingChart = {
     kind: 'ring',
     title: 'Saved towards the goal',
-    takeaway: `${formatSen(saved)} of ${formatSen(target)} saved, ${percent(share)}%.`,
+    // with no target there's no share to read, so the takeaway says so and the ring draws only its track
+    takeaway:
+      target > 0
+        ? `${formatSen(saved)} of ${formatSen(target)} saved, ${percent(share)}%.`
+        : `${formatSen(saved)} saved, no target set.`,
     unit: 'sen',
     legend: 'none',
     rings: [{ key: 'saved', label: 'Saved', value: saved, target }],

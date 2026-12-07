@@ -16,7 +16,7 @@ test('production shows Not built yet, the pinned look, and no dev tools', async 
   await expect(page.getByTestId('review-badge')).toHaveCount(0);
   await page.goto('/dev/gallery');
   await expect(page).not.toHaveURL(/gallery/);
-  await page.goto('/s/payments');
+  await page.goto('/s/budgets');
   await expect(page.getByTestId('not-built')).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -140,17 +140,15 @@ test.describe('the service worker', () => {
 });
 
 // B03 done-when 5: the walking skeleton's screens still say Not built yet in production, and no made-up
-// figure reaches it: the fake backend and its scenario aren't even in the build (modules.md rule 6).
+// figure reaches it: the fake backend and its scenario aren't even in the build (modules.md rule 6). B09 made
+// payments, txn and skipped real.
 const B03 = [
   '/',
   '/review',
   '/insights',
   '/more',
   '/scan',
-  '/s/skipped',
   '/s/manual',
-  '/s/payments',
-  '/s/txn',
   '/s/receipt',
   '/s/budgets',
   '/s/subscriptions',
@@ -231,4 +229,20 @@ test("production holds none of B04's made-up data or dev tools in its files", as
     const text = readFileSync(join(dir, f), 'utf8');
     expect(/Pelita Everyday|KEDAI MEE ABC|HAIDILAO|Guided journeys|Native stand-ins/.test(text), f).toBe(false);
   }
+});
+
+// B09 made these real: production reads them from the server, never the skeleton's fake. Nothing made up
+// reaches them, and none of them breaks.
+test("B09's screens in production show nothing made up, and never break", async ({ page }) => {
+  const errors = watchErrors(page);
+  for (const path of ['/s/payments', '/s/txn', '/s/skipped']) {
+    await page.goto(path);
+    // the screen itself draws (with no API behind this build, its own Couldn't load state)
+    await expect(page.getByRole('heading', { level: 1 }), path).toBeVisible();
+    await expect(page.getByTestId('lost'), path).toHaveCount(0);
+    await expect(page.getByTestId('not-built'), path).toHaveCount(0);
+    await expect(page.getByText(/RM\d/)).toHaveCount(0);
+    await expect(page.getByText(/SITI AMINAH|NASI KANDAR|Wei Ming/)).toHaveCount(0);
+  }
+  expect(errors).toEqual([]);
 });

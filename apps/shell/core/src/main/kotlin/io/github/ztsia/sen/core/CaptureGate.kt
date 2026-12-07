@@ -56,15 +56,7 @@ class CaptureGate(
     private val isOtp: (String?, String?, String?) -> Boolean = { t, x, b -> otp.isOtp(t, x, b) },
 ) {
     fun decide(p: Posted, chosen: Set<String>, droppedChannels: Set<ChannelRef> = emptySet()): Decision {
-        if (p.packageName !in chosen) return Decision.Drop(DropReason.NOT_CHOSEN)
-        if (p.isGroupSummary) return Decision.Drop(DropReason.GROUP_SUMMARY)
-        if (p.isOngoing) return Decision.Drop(DropReason.ONGOING)
-        if (p.channel != null && ChannelRef(p.packageName, p.channel) in droppedChannels) {
-            return Decision.Drop(DropReason.CHANNEL)
-        }
-        if (p.title.isNullOrBlank() && p.text.isNullOrBlank() && p.bigText.isNullOrBlank()) {
-            return Decision.Drop(DropReason.EMPTY)
-        }
+        preflight(p, chosen, droppedChannels)?.let { return Decision.Drop(it) }
         val unread =
             try {
                 if (isOtp(p.title?.take(FILTER_READS), p.text?.take(FILTER_READS), p.bigText?.take(FILTER_READS))) return Decision.Drop(DropReason.OTP)
@@ -76,22 +68,43 @@ class CaptureGate(
                 // the same on Android, whose ICU-backed patterns fail with an exception instead
                 true
             }
+        return Decision.Keep(keep(p, unread))
+    }
+
+    /**
+     * Every check but the OTP filter, in the order [decide] makes them: the chosen-apps check first, then
+     * group summaries, ongoing notifications, dropped channels and empty ones. The reason it's dropped for,
+     * or null. A wording the phone knows (B09) is read between these and the OTP filter.
+     */
+    fun preflight(p: Posted, chosen: Set<String>, droppedChannels: Set<ChannelRef> = emptySet()): DropReason? {
+        if (p.packageName !in chosen) return DropReason.NOT_CHOSEN
+        if (p.isGroupSummary) return DropReason.GROUP_SUMMARY
+        if (p.isOngoing) return DropReason.ONGOING
+        if (p.channel != null && ChannelRef(p.packageName, p.channel) in droppedChannels) return DropReason.CHANNEL
+        if (p.title.isNullOrBlank() && p.text.isNullOrBlank() && p.bigText.isNullOrBlank()) return DropReason.EMPTY
+        return null
+    }
+
+    /**
+     * The event as the outbox keeps it for a notification that passed: its long numbers masked, its dedupe
+     * key taken from the masked text. The dedupe key is always the masked one, whether or not the unmasked
+     * text is what gets stored (B09).
+     */
+    fun keep(p: Posted, unread: Boolean = false): RawEvent {
         val whenMillis = if (p.whenMillis > 0) p.whenMillis else p.postTime
         val masked = mask.apply(p.title, p.text, p.bigText)
         val (title, text, bigText) = masked.parts
-        return Decision.Keep(
-            RawEvent(
-                dedupeKey = DedupeKey.of(p.packageName, p.key, whenMillis, title, text, bigText),
-                packageName = p.packageName,
-                channel = p.channel,
-                key = p.key,
-                postTime = p.postTime,
-                whenMillis = whenMillis,
-                title = title,
-                text = text,
-                bigText = bigText,
-                maybeOtp = masked.maybeOtp || unread,
-            ),
+        return RawEvent(
+            dedupeKey = DedupeKey.of(p.packageName, p.key, whenMillis, title, text, bigText),
+            packageName = p.packageName,
+            channel = p.channel,
+            key = p.key,
+            postTime = p.postTime,
+            whenMillis = whenMillis,
+            title = title,
+            text = text,
+            bigText = bigText,
+            maybeOtp = masked.maybeOtp || unread,
         )
     }
 }

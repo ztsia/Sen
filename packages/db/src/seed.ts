@@ -1,4 +1,8 @@
 import { dedupeKey, eventId } from './ids';
+import { readAndBook } from './book';
+import { previewTemplates } from './seed-templates';
+import * as schema from './schema';
+import { drizzle } from 'drizzle-orm/node-postgres';
 import type pg from 'pg';
 import type { MemberSwitches } from '@sen/core/views';
 
@@ -88,7 +92,7 @@ export interface PreviewCategory {
  * share one database (sen-preview), never production's, and hold nothing else. Each later slice adds
  * its own tables' rows.
  */
-export async function seedPreview(client: pg.ClientBase, people: PreviewPerson[]): Promise<void> {
+export async function seedPreview(client: pg.Client, people: PreviewPerson[]): Promise<void> {
   await client.query('begin');
   try {
     for (const p of people) {
@@ -110,6 +114,7 @@ export async function seedPreview(client: pg.ClientBase, people: PreviewPerson[]
       );
       await seedLedger(client, p);
       if (p.features.capture) await seedCapture(client, p.id, new Date());
+      await seedTemplates(client, p.id);
     }
     await client.query('commit');
   } catch (e) {
@@ -136,7 +141,12 @@ async function seedLedger(client: pg.ClientBase, p: PreviewPerson): Promise<void
     );
 }
 
-/** The made-up notifications a preview's *Captured on this phone* shows (B07), masked as the listener stores them. */
+/**
+ * The made-up notifications a preview's *Captured on this phone* shows (B07), masked as the listener stores them.
+ * The last two are TNG wordings the preview's templates read (seedTemplates), so they stay unmasked, as the
+ * listener keeps a wording a template knows (D119): their amounts are what the templates read. The security alert
+ * before them has no amount, so no template reads it and it's skipped (B09, screens.md `skipped`).
+ */
 const PREVIEW_EVENTS = [
   {
     minutesAgo: 50,
@@ -145,6 +155,21 @@ const PREVIEW_EVENTS = [
   },
   { minutesAgo: 60 * 26, title: 'eWallet reload', text: 'RM50.00 has been reloaded into your eWallet.' },
   { minutesAgo: 60 * 50, title: 'Payment successful', text: 'You have paid RM8.50 to •-ELEVEN MALAYSIA.' },
+  {
+    minutesAgo: 90,
+    title: 'Security alert',
+    text: 'Your eWallet PIN was changed. If this wasn’t you, call us.',
+  },
+  {
+    minutesAgo: 30,
+    title: 'DuitNow Transfer is successful!',
+    text: 'You have successfully transferred RM 25.00 to AINA BINTI RAHIM.',
+  },
+  {
+    minutesAgo: 120,
+    title: 'You’ve received money!',
+    text: 'AINA BINTI RAHIM has transferred RM 40.00 to you. Tap here to check the transaction details.',
+  },
 ];
 
 /**
@@ -174,4 +199,22 @@ async function seedCapture(client: pg.ClientBase, userId: string, now: Date): Pr
      values (gen_random_uuid(), $1, true, true, $2, 'preview')`,
     [userId, new Date(now.getTime() - PREVIEW_EVENTS[0]!.minutesAgo * 60_000)],
   );
+}
+
+/**
+ * A preview person's templates and their re-read (B09), reset on every deploy: the golden file's TNG wordings, so
+ * the seeded notifications book their payments with the same ids the server derives. Preview only (D87): production
+ * never calls this. The events' parsed_by is cleared first, so the templates can be replaced.
+ */
+async function seedTemplates(client: pg.Client, userId: string): Promise<void> {
+  await client.query('update bank_events set parsed_by = null where user_id = $1', [userId]);
+  await client.query('delete from parse_templates where user_id = $1', [userId]);
+  for (const t of previewTemplates(userId))
+    await client.query(
+      `insert into parse_templates (id, user_id, package, kind, ignore_reason, direction, title_template, text_template,
+         skeleton_hash, status, confirmed_at)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, now())`,
+      [t.id, userId, t.package, t.kind, t.ignoreReason, t.direction, t.title, t.text, t.skeletonHash, t.status],
+    );
+  await readAndBook(drizzle(client, { schema, casing: 'snake_case' }), userId, { all: true });
 }

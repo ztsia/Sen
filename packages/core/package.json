@@ -12,7 +12,8 @@
     "./cycles": "./src/cycles.ts",
     "./jobs": "./src/jobs.ts",
     "./realtime": "./src/realtime.ts",
-    "./sync": "./src/sync.ts"
+    "./sync": "./src/sync.ts",
+    "./templates": "./src/templates/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"

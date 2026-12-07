@@ -38,6 +38,9 @@ class FakeServer(var userId: String) {
     @Volatile var serverAccountNames: List<JSONObject> = emptyList()
     @Volatile var serverOwnNames: List<String>? = null
 
+    /** B09's parse templates as the server holds them, as `SyncTemplate` JSON. */
+    @Volatile var serverTemplates: List<JSONObject> = emptyList()
+
     /** The version the changes answer carries; by default the number of capture apps. */
     @Volatile var serverVersion: Long? = null
 
@@ -76,6 +79,7 @@ class FakeServer(var userId: String) {
                                     .put("categories", JSONArray(serverCategories))
                                     .put("accounts", JSONArray(serverAccounts))
                                     .put("accountNames", JSONArray(serverAccountNames))
+                                    .put("templates", JSONArray(serverTemplates))
                                     .put("ownNames", serverOwnNames?.let { JSONArray(it) } ?: JSONObject.NULL),
                             )
                         }
@@ -104,8 +108,19 @@ class FakeServer(var userId: String) {
         for (i in 0 until events.length()) {
             val e = events.getJSONObject(i)
             fun text(k: String) = if (e.isNull(k)) null else e.getString(k)
-            val key = DedupeKey.of(e.getString("package"), e.getString("notificationKey"), Iso.parse(e.getString("notifiedAt"))!!, text("title"), text("text"), text("bigText"))
+            // an event with its masked text beside it (B09): the mask must be a true mask of the stored text,
+            // and the dedupe key is of the masked text (apps/api/src/sync/routes.ts)
+            val masked = e.optJSONObject("masked")
+            fun mtext(k: String) = if (masked!!.isNull(k)) null else masked.getString(k)
+            val maskOk = masked == null || listOf("title", "text", "bigText").all { maskMatches(text(it), mtext(it)) }
+            val key =
+                if (masked == null) {
+                    DedupeKey.of(e.getString("package"), e.getString("notificationKey"), Iso.parse(e.getString("notifiedAt"))!!, text("title"), text("text"), text("bigText"))
+                } else {
+                    DedupeKey.of(e.getString("package"), e.getString("notificationKey"), Iso.parse(e.getString("notifiedAt"))!!, mtext("title"), mtext("text"), mtext("bigText"))
+                }
             when {
+                !maskOk -> refusedEvents.put(JSONObject().put("id", e.getString("id")).put("reason", "mask"))
                 key != e.getString("dedupeKey") -> refusedEvents.put(JSONObject().put("id", e.getString("id")).put("reason", "dedupe_key"))
                 Ids.event(userId, key) != e.getString("id") -> refusedEvents.put(JSONObject().put("id", e.getString("id")).put("reason", "id"))
                 else -> {
@@ -131,6 +146,14 @@ class FakeServer(var userId: String) {
                 .put("morningAt", morningAt ?: JSONObject.NULL)
                 .put("now", now),
         )
+    }
+
+    /** `maskMatches` of packages/core/src/sync.ts: the same code points, differing only where a digit became a bullet. */
+    private fun maskMatches(stored: String?, masked: String?): Boolean {
+        if (stored == null || masked == null) return stored == masked
+        val s = stored.codePoints().toArray()
+        val m = masked.codePoints().toArray()
+        return s.size == m.size && s.indices.all { s[it] == m[it] || (Character.isDigit(s[it]) && m[it] == 0x2022) }
     }
 
     /** The event ids of every POST so far, flattened, in the order sent. */
