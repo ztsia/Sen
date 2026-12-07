@@ -16,7 +16,7 @@ the first real templates and takes B09's phone check), both on **Opus** (`/model
 - **QA:** `qa/B09-template-engine/verdict.md` is **NEEDS YOU** at 4f1242c: 5 pass, 6 manual rows, each answered from this
   session's runs in `qa/B09-template-engine/ledger.md`. Security review clean.
   `pnpm e2e` green after two outdated specs were fixed (ledger); `e2e:lived` 24/24; `qa-diff` 0 check findings, two metric
-  flags explained in the ledger. Report: https://claude.ai/artifact/Fwuc2HEbADHkgnHF82KRpD
+  flags explained in the ledger; `pnpm security` passes (three tooling overrides added for new advisories). Report: https://claude.ai/artifact/Fwuc2HEbADHkgnHF82KRpD
 - **Not proven here:** the emulator test (no KVM in a cloud session); CI's `emulator` job in `shell.yml` runs it on the PR.
 
 ## Open with the owner (decide when you merge)
@@ -24,8 +24,10 @@ the first real templates and takes B09's phone check), both on **Opus** (`/model
 1. **Which account is this?** (Review) waits for B10: a booking whose account can't be found is `needs_attention` with no
    account, and Review's question comes with its items.
 2. **Beyond the brief:** `parse_templates.direction` (an `internal` template's side) and `balance` in a read's result.
-3. **Unmasked text on the phone:** a known wording's event is stored with its numbers (D119, D121), so the bridge's
-   *Captured on this phone* shows them; the server holds the same text. Masked text still keys the dedupe.
+3. **A known wording skips the OTP filter** (D119, D121): an event a template reads is stored with its numbers and reaches
+   JavaScript through the bridge (*Captured on this phone*); the server holds the same text, and the dedupe key is still the
+   masked text's. The OTP non-negotiable now leans on the templates: a loose provisional template (`{any}`, `{reference}`)
+   that matched an OTP-bearing bank message would store its code. Only an `ignore`/`otp` template drops one before the filter.
 4. **Skipped's *This was a payment*** shows in previews only until B10 serves `event.restore`.
 5. **The preview's seed** reads `fixtures/parse/golden.json` during Vercel's preview deploy: check the first preview seeds.
 6. **Grab's GrabCoins line** is a `context` template in the golden file; `notifications.md`'s older notes call holds
@@ -57,5 +59,5 @@ text's. Shape versus fill.
 - `gradle assembleDebugAndroidTest` fails on duplicate kotlin-stdlib in the cordova plugins module; CI builds
   `assembleE2eAndroidTest`, which passes.
 - **Standing flaky test:** `e2e:server`'s *a suspended person is told their access is paused* fails about a third to a half
-  of runs, on `main` too (sign-in's paused note races a later 401). Not B09's; worth a look in the polish pass.
+  of runs, on `main` too; cause not investigated. Not B09's; worth a look in the polish pass.
 - A stale preview server from a killed e2e run holds 4173/4174: kill it before the next run.

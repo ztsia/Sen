@@ -33,6 +33,15 @@ this session's own runs. Runs were on head 4f1242c, plus the two e2e test fixes 
   - `step:subscription/1` first change: 280 ms against 144 ms. B09 changed nothing on that journey; unexplained, left for
     the polish pass.
 - Security review: no findings. `pnpm typecheck`, `pnpm lint`, `pnpm test` (698 passed): green.
+- `pnpm security`: first run failed. The audit found new high advisories, standing on `main` with the same lockfile:
+  cross-spawn via eslint, ws via wrangler's miniflare, and tar via the Capacitor CLI. gitleaks wasn't on PATH. Fixed with
+  three `pnpm.overrides` (commit "Overrides for cross-spawn, ws and tar"); `cap sync`, lint and the unit tests pass on them.
+  gitleaks 8.30.1 was installed from the release, checked against CI's pinned hash. The re-run passed: audit, 492 commits
+  with no leaks, and the lint rules.
+- `pnpm hygiene`: passed. The `DENYLIST` secret isn't set in a cloud session, so only `private/` was checked.
+- Production: a new test, *B09's screens in production show nothing made up, and never break*. On payments, txn and
+  skipped it checks that each screen draws its own heading, with no broken page, no *Not built yet*, no `RM` figure and no
+  made-up name. `production.spec.ts`: 11 passed.
 
 ## Retro
 
