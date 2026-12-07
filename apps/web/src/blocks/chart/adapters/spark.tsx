@@ -21,7 +21,7 @@ export function PaceSpark({ thisCycle, lastCycle, days }: PaceSparkProps) {
     context: lastCycle ?? undefined,
     length: days,
   };
-  return <Chart description={description} table={false} />;
+  return <Chart description={description} table={false} decorative />;
 }
 
 export interface SparklineProps {

@@ -6,12 +6,24 @@
   - paragraph: /October, \d+ Sept – \d+ Oct\. Tap a budget to change it\. The line on each bar is how far through the cycle you are\./
   - region "At risk":
     - heading "At risk" [level=2]
-    - 'button /Meals RM932\.\d+ of RM1,\d+\.\d+ At risk: \d+% spent, \d+% of the cycle gone/'
-    - button /Shopping RM320\.\d+ of RM300\.\d+ Over by RM20\.\d+/
+    - 'button /Meals RM932\.\d+ of RM1,\d+\.\d+ \d+% At risk: \d+% spent, \d+% of the cycle gone/':
+      - text: ""
+      - 'progressbar "Meals: spent of the cap"'
+      - text: ""
+    - button /Shopping RM320\.\d+ of RM300\.\d+ \d+% Over by RM20\.\d+/:
+      - text: ""
+      - 'progressbar "Shopping: spent of the cap"'
+      - text: ""
   - region "On track":
     - heading "On track" [level=2]
-    - button /Drinks & desserts RM73\.\d+ of RM150\.\d+ On track/
-    - button /Entertainment RM0\.\d+ of RM150\.\d+ On track/
+    - button /Drinks & desserts RM73\.\d+ of RM150\.\d+ \d+% On track/:
+      - text: ""
+      - 'progressbar "Drinks & desserts: spent of the cap"'
+      - text: ""
+    - button /Entertainment RM0\.\d+ of RM150\.\d+ 0% On track/:
+      - text: ""
+      - 'progressbar "Entertainment: spent of the cap"'
+      - text: ""
 - navigation "Tabs":
   - link "Home":
     - /url: /

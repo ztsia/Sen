@@ -45,7 +45,7 @@ export function Render({ description: d, held, onPoint }: KindProps) {
                 const r = e.currentTarget.getBoundingClientRect();
                 tap(i, { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
               }}
-              className="relative flex aspect-square items-start rounded-[6px] p-1 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="tap relative flex aspect-square items-start rounded-[6px] p-1 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{
                 background: v === undefined ? undefined : roleColor(RAMP[step - 1] ?? 'seq1'),
                 border: v === undefined ? '1px solid var(--border)' : undefined,

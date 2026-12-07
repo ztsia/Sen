@@ -14,10 +14,10 @@ export const kind = 'rankedBar' as const;
 // of a phone's card, and the amount sits in its own column at the row's right end.
 const ROW = 34;
 const BAR = 18;
-const LABEL_W = 96;
+const LABEL_W = 112;
 const AMOUNT_W = 80;
-// A label is cut to what the column holds at 12 px (about 7 px a character, the wide end), then ends in an ellipsis.
-const MAX_CHARS = Math.floor((LABEL_W - 8) / 7);
+// A label is cut to what the column holds at 12 px (about 6.4 px a character), then ends in an ellipsis.
+const MAX_CHARS = Math.floor((LABEL_W - 8) / 6.4);
 
 type Row = RankedBarChart['rows'][number];
 type Datum = Row & { fill: string };

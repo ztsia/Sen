@@ -120,7 +120,7 @@ export function Chart({ description: d, onOpen, onRange, table = true, decorativ
                 type="button"
                 aria-pressed={!state.hidden.has(it.key)}
                 onClick={() => dispatch({ type: 'toggle', key: it.key, seriesCount })}
-                className="-my-1.5 inline-flex min-h-8 items-center gap-1.5 rounded-sm py-1.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-[pressed=false]:opacity-50"
+                className="tap relative -my-1.5 inline-flex min-h-8 items-center gap-1.5 rounded-sm py-1.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-[pressed=false]:opacity-50"
               >
                 <span
                   aria-hidden="true"
