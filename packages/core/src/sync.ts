@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { Command } from './commands';
 import { Id, Instant, Package } from './schema';
+import { IGNORE_REASONS, TEMPLATE_KINDS, TEMPLATE_STATUSES } from './templates/types';
 
 /**
  * The outbox's sync (B07, spec §5, §6.2, §16 `/sync`): what the shell sends and what it gets back.
@@ -25,8 +26,43 @@ export const SyncEvent = z.object({
   bigText: Text(16000),
   maybeOtp: z.boolean(),
   dedupeKey: z.string().regex(/^[0-9a-f]{64}$/),
+  /**
+   * The same text as the listener masked it (D119), sent with an event whose wording a template knew, so
+   * its raw text (`title`, `text`, `bigText`) is stored unmasked. The server checks that the mask is a true
+   * mask of the stored text (`maskMatches`), and takes the dedupe key from these fields, which are never stored.
+   */
+  masked: z
+    .object({ title: Text(4000), text: Text(8000), bigText: Text(16000) })
+    .strict()
+    .optional(),
 });
 export type SyncEvent = z.infer<typeof SyncEvent>;
+
+/** The three text fields an event carries, raw or masked. */
+export interface EventText {
+  title: string | null;
+  text: string | null;
+  bigText: string | null;
+}
+
+const BULLET = '\u2022';
+const DIGIT = /^\p{Nd}$/u;
+
+/**
+ * Whether `masked` is a true mask of `stored` (D119): each field is null exactly when the stored one is, has the
+ * same number of code points, and differs only where a stored digit (any Unicode digit) became a bullet (U+2022).
+ */
+export function maskMatches(stored: EventText, masked: EventText): boolean {
+  return (['title', 'text', 'bigText'] as const).every((k) => fieldMatches(stored[k], masked[k]));
+}
+
+function fieldMatches(stored: string | null, masked: string | null): boolean {
+  if (stored === null || masked === null) return stored === masked;
+  const s = [...stored];
+  const m = [...masked];
+  if (s.length !== m.length) return false;
+  return s.every((c, i) => c === m[i] || (DIGIT.test(c) && m[i] === BULLET));
+}
 
 /** A field-level edit (§5): only the fields it names change. Today, a bank event's status. */
 export const SyncEdit = z.object({
@@ -91,8 +127,16 @@ export const CommandOutcome = z.object({
   said: z.string(),
 });
 
+/**
+ * Why the server won't take an item, ever: a malformed item; an event whose dedupe key or id doesn't match its
+ * text (its masked text, when it sends one); a mask that isn't a true mask of its text (`mask`); an edit of an
+ * event the server doesn't have.
+ */
+export const REFUSAL_REASONS = ['malformed', 'dedupe_key', 'id', 'mask', 'not_found'] as const;
+export type RefusalReason = (typeof REFUSAL_REASONS)[number];
+
 /** An item the server won't take, ever, and why: the shell stops sending it and keeps it, marked. */
-export const Refused = z.object({ id: z.string(), reason: z.string() });
+export const Refused = z.object({ id: z.string(), reason: z.enum(REFUSAL_REASONS) });
 
 export const SyncResult = z.object({
   /** Every id the server now holds, new or known: the shell marks each synced. */
@@ -115,6 +159,24 @@ export const SyncResult = z.object({
   now: Instant,
 });
 export type SyncResult = z.infer<typeof SyncResult>;
+
+/**
+ * A parse template as the phone keeps it (B09, D87): the bank's wording with its blanks, and what a read of it
+ * books. Rejected ones come down too, so the phone stops using one (`status`).
+ */
+export const SyncTemplate = z.object({
+  id: Id,
+  package: Package,
+  kind: z.enum(TEMPLATE_KINDS),
+  ignoreReason: z.enum(IGNORE_REASONS).nullable(),
+  direction: z.enum(['out', 'in']).nullable(),
+  accountId: Id.nullable(),
+  status: z.enum(TEMPLATE_STATUSES),
+  title: z.string().max(2000),
+  text: z.string().max(4000),
+  version: z.number().int().nonnegative(),
+});
+export type SyncTemplate = z.infer<typeof SyncTemplate>;
 
 /** What the phone keeps offline, pulled down by version (§5). Later slices add their kinds. */
 export const SyncChanges = z.object({
@@ -150,6 +212,8 @@ export const SyncChanges = z.object({
   accountNames: z.array(z.object({ id: Id, package: z.string(), label: z.string(), accountId: Id })),
   /** Your names as banks print them (D17), when they changed in this page; null if they didn't. */
   ownNames: z.array(z.string()).nullable(),
+  /** B09: the parse templates, active, provisional and rejected, so the phone reads notifications offline. */
+  templates: z.array(SyncTemplate),
 });
 export type SyncChanges = z.infer<typeof SyncChanges>;
 
