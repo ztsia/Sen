@@ -115,8 +115,8 @@ function HomeBody({ h }: { h: HomeView }) {
               </p>
               <ChevronRightIcon className="size-4 shrink-0 text-icon" aria-hidden="true" />
             </div>
-            {/* PaceSpark has no height prop: held to 64 px here (the brief), so it letterboxes a little (block gap) */}
-            <div className="h-16 [&>svg]:h-full [&>svg]:w-full">
+            {/* the spark is 48 px high (heightOf in blocks/chart/data.ts) */}
+            <div className="h-12">
               <PaceSpark thisCycle={h.pace.thisCycle} lastCycle={h.pace.lastCycle} days={f.days} />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">

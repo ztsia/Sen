@@ -32,10 +32,12 @@ export interface ChartProps {
   onRange?: (key: string) => void;
   /** The table behind the chart; a screen that brings its own passes false. */
   table?: boolean;
+  /** A picture only, inside a row that is itself the button (a goal's ring): nothing in it takes focus or a tap, and it is hidden from a screen reader. */
+  decorative?: boolean;
   className?: string;
 }
 
-export function Chart({ description: d, onOpen, onRange, table = true, className }: ChartProps) {
+export function Chart({ description: d, onOpen, onRange, table = true, decorative = false, className }: ChartProps) {
   const [state, dispatch] = React.useReducer(reduce, initialState);
   const stateRef = React.useRef(state);
   stateRef.current = state;
@@ -75,6 +77,7 @@ export function Chart({ description: d, onOpen, onRange, table = true, className
         data-ready={ready ? 'true' : undefined}
         className="relative w-full"
         style={height === null ? undefined : { height }}
+        {...(decorative ? { inert: true, 'aria-hidden': true } : {})}
       >
         <React.Suspense fallback={null}>
           <Kinds

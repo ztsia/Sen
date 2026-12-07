@@ -17,6 +17,6 @@ export function GoalRing({ saved, target, size = 'md' }: { saved: number; target
     size: size === 'lg' ? 96 : 48,
   };
   return (
-    <Chart description={description} table={false} className={size === 'lg' ? 'w-24 shrink-0' : 'w-12 shrink-0'} />
+    <Chart description={description} table={false} decorative className={size === 'lg' ? 'w-24 shrink-0' : 'w-12 shrink-0'} />
   );
 }
