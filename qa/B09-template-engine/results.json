@@ -1,0 +1,1408 @@
+{
+  "version": 1,
+  "mode": "diff",
+  "slug": "B09-template-engine",
+  "exit": 1,
+  "head": {
+    "sha": "4f1242cdfa5179390d43d91fe843986bd461eefb",
+    "ref": "HEAD"
+  },
+  "base": {
+    "sha": "2e8ac01cedcea3525c9bb5743b42aa1b6eb9348d",
+    "ref": "2e8ac01cedcea3525c9bb5743b42aa1b6eb9348d",
+    "cached": false
+  },
+  "maps": {
+    "head": "c3aa466c07fb367a3020c3f7c5314b5c3f2e757cb2193e6e5d71c129553f4733",
+    "base": "59a9cd0013033aa200309d251d2afc02887a69aa83b5325f0a2107375eb7aadc"
+  },
+  "sandboxes": {
+    "base": {
+      "name": "qa-2e8ac01ced",
+      "state": "up",
+      "ms": 4413
+    },
+    "head": {
+      "name": "qa-4f1242cdfa",
+      "state": "reused",
+      "ms": 24
+    }
+  },
+  "steps": [
+    {
+      "side": "base",
+      "verb": "up",
+      "ok": true,
+      "ms": 4413,
+      "note": ""
+    },
+    {
+      "side": "base",
+      "verb": "capture",
+      "ok": true,
+      "ms": 103120,
+      "note": ""
+    },
+    {
+      "side": "base",
+      "verb": "down",
+      "ok": true,
+      "ms": 2846,
+      "note": ""
+    },
+    {
+      "side": "head",
+      "verb": "up",
+      "ok": true,
+      "ms": 24,
+      "note": ""
+    },
+    {
+      "side": "head",
+      "verb": "capture",
+      "ok": true,
+      "ms": 100952,
+      "note": ""
+    },
+    {
+      "side": "head",
+      "verb": "tests",
+      "ok": true,
+      "ms": 3293,
+      "note": "3/3 met"
+    },
+    {
+      "side": "head",
+      "verb": "down",
+      "ok": true,
+      "ms": 2797,
+      "note": ""
+    },
+    {
+      "side": "run",
+      "verb": "compare",
+      "ok": true,
+      "ms": 1272,
+      "note": ""
+    }
+  ],
+  "warnings": [],
+  "blocked": null,
+  "compareError": null,
+  "mapErrors": 0,
+  "failures": [],
+  "notRun": [],
+  "screens": [
+    {
+      "id": "scr:desktop/dev-gallery-chart-kinds__chart-kinds",
+      "viewport": "desktop",
+      "key": "dev-gallery-chart-kinds__chart-kinds",
+      "screen": "dev-gallery-chart-kinds",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/dev-gallery-charts__charts",
+      "viewport": "desktop",
+      "key": "dev-gallery-charts__charts",
+      "screen": "dev-gallery-charts",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/insights--empty__empty",
+      "viewport": "desktop",
+      "key": "insights--empty__empty",
+      "screen": "insights--empty",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/insights--error__error",
+      "viewport": "desktop",
+      "key": "insights--error__error",
+      "screen": "insights--error",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/insights__screen",
+      "viewport": "desktop",
+      "key": "insights__screen",
+      "screen": "insights",
+      "status": "changed",
+      "tree": {
+        "added": 90,
+        "removed": 90,
+        "unexplained": 40
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/skipped__screen",
+      "viewport": "desktop",
+      "key": "skipped__screen",
+      "screen": "skipped",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/dev-gallery-chart-kinds__chart-kinds",
+      "viewport": "phone",
+      "key": "dev-gallery-chart-kinds__chart-kinds",
+      "screen": "dev-gallery-chart-kinds",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/dev-gallery-charts__charts",
+      "viewport": "phone",
+      "key": "dev-gallery-charts__charts",
+      "screen": "dev-gallery-charts",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/insights--empty__empty",
+      "viewport": "phone",
+      "key": "insights--empty__empty",
+      "screen": "insights--empty",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/insights--error__error",
+      "viewport": "phone",
+      "key": "insights--error__error",
+      "screen": "insights--error",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/insights__screen",
+      "viewport": "phone",
+      "key": "insights__screen",
+      "screen": "insights",
+      "status": "changed",
+      "tree": {
+        "added": 90,
+        "removed": 90,
+        "unexplained": 40
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/skipped__screen",
+      "viewport": "phone",
+      "key": "skipped__screen",
+      "screen": "skipped",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    }
+  ],
+  "expectations": [
+    {
+      "id": "exp:amount-integer-sen",
+      "viewport": null,
+      "name": "amount-integer-sen",
+      "result": "met",
+      "detail": "ch:2 · unit \"never returns anything but an integer\": 1 of 1 matched passed (260 ran, jest json)"
+    },
+    {
+      "id": "exp:literal-change-stops-match",
+      "viewport": null,
+      "name": "literal-change-stops-match",
+      "result": "met",
+      "detail": "ch:2 · unit \"stops matching when one character of a literal run changes\": 14 of 14 matched passed (260 ran, jest json)"
+    },
+    {
+      "id": "exp:golden-events-ts",
+      "viewport": null,
+      "name": "golden-events-ts",
+      "result": "met",
+      "detail": "ch:6 · unit \"events (golden)\": 52 of 52 matched passed (260 ran, jest json)"
+    }
+  ],
+  "unexpected": [
+    {
+      "id": "unx:desktop/insights__screen/1",
+      "viewport": "desktop",
+      "key": "insights__screen",
+      "kind": "tree",
+      "added": [
+        "      - button \"Wed 30 Sep, RM0.00\": \"30\"",
+        "      - button \"Thu 1 Oct, RM15.80\": \"1\"",
+        "      - button \"Fri 2 Oct, RM11.20\": \"2\"",
+        "      - button \"Sat 3 Oct, RM171.30\": \"3\"",
+        "      - button \"Sun 4 Oct, RM90.00\": \"4\"",
+        "      - button \"Mon 5 Oct, RM0.00\": \"5\"",
+        "      - button \"Tue 6 Oct, RM15.90\": \"6\"",
+        "      - button \"Wed 7 Oct, RM59.00\": \"7\"",
+        "      - button \"Thu 8 Oct, RM0.00\": \"8\"",
+        "      - button \"Fri 9 Oct, RM0.00\": \"9\"",
+        "      - button \"Sat 10 Oct, RM0.00\": \"10\"",
+        "      - button \"Sun 11 Oct, RM0.00\": \"11\"",
+        "      - button \"Mon 12 Oct, RM0.00\": \"12\"",
+        "      - button \"Tue 13 Oct, RM14.90\": \"13\"",
+        "      - button \"Wed 14 Oct, RM15.70\": \"14\"",
+        "      - button \"Thu 15 Oct, RM0.00\": \"15\"",
+        "      - button \"Fri 16 Oct, RM0.00\": \"16\"",
+        "      - button \"Sat 17 Oct, RM0.00\": \"17\"",
+        "      - button \"Sun 18 Oct, RM0.00\": \"18\"",
+        "      - button \"Mon 19 Oct, not yet\": \"19\""
+      ],
+      "removed": [
+        "      - button \"Day 1, RM0.00\": \"1\"",
+        "      - button \"Day 2, RM15.80\": \"2\"",
+        "      - button \"Day 3, RM11.20\": \"3\"",
+        "      - button \"Day 4, RM171.30\": \"4\"",
+        "      - button \"Day 5, RM90.00\": \"5\"",
+        "      - button \"Day 6, RM0.00\": \"6\"",
+        "      - button \"Day 7, RM15.90\": \"7\"",
+        "      - button \"Day 8, RM59.00\": \"8\"",
+        "      - button \"Day 9, RM0.00\": \"9\"",
+        "      - button \"Day 10, RM0.00\": \"10\"",
+        "      - button \"Day 11, RM0.00\": \"11\"",
+        "      - button \"Day 12, RM0.00\": \"12\"",
+        "      - button \"Day 13, RM0.00\": \"13\"",
+        "      - button \"Day 14, RM14.90\": \"14\"",
+        "      - button \"Day 15, RM15.70\": \"15\"",
+        "      - button \"Day 16, RM0.00\": \"16\"",
+        "      - button \"Day 17, RM0.00\": \"17\"",
+        "      - button \"Day 18, RM0.00\": \"18\"",
+        "      - button \"Day 19, RM0.00\": \"19\"",
+        "      - button \"Day 20, not yet\": \"20\""
+      ]
+    },
+    {
+      "id": "unx:phone/insights__screen/1",
+      "viewport": "phone",
+      "key": "insights__screen",
+      "kind": "tree",
+      "added": [
+        "      - button \"Wed 30 Sep, RM0.00\": \"30\"",
+        "      - button \"Thu 1 Oct, RM15.80\": \"1\"",
+        "      - button \"Fri 2 Oct, RM11.20\": \"2\"",
+        "      - button \"Sat 3 Oct, RM171.30\": \"3\"",
+        "      - button \"Sun 4 Oct, RM90.00\": \"4\"",
+        "      - button \"Mon 5 Oct, RM0.00\": \"5\"",
+        "      - button \"Tue 6 Oct, RM15.90\": \"6\"",
+        "      - button \"Wed 7 Oct, RM59.00\": \"7\"",
+        "      - button \"Thu 8 Oct, RM0.00\": \"8\"",
+        "      - button \"Fri 9 Oct, RM0.00\": \"9\"",
+        "      - button \"Sat 10 Oct, RM0.00\": \"10\"",
+        "      - button \"Sun 11 Oct, RM0.00\": \"11\"",
+        "      - button \"Mon 12 Oct, RM0.00\": \"12\"",
+        "      - button \"Tue 13 Oct, RM14.90\": \"13\"",
+        "      - button \"Wed 14 Oct, RM15.70\": \"14\"",
+        "      - button \"Thu 15 Oct, RM0.00\": \"15\"",
+        "      - button \"Fri 16 Oct, RM0.00\": \"16\"",
+        "      - button \"Sat 17 Oct, RM0.00\": \"17\"",
+        "      - button \"Sun 18 Oct, RM0.00\": \"18\"",
+        "      - button \"Mon 19 Oct, not yet\": \"19\""
+      ],
+      "removed": [
+        "      - button \"Day 1, RM0.00\": \"1\"",
+        "      - button \"Day 2, RM15.80\": \"2\"",
+        "      - button \"Day 3, RM11.20\": \"3\"",
+        "      - button \"Day 4, RM171.30\": \"4\"",
+        "      - button \"Day 5, RM90.00\": \"5\"",
+        "      - button \"Day 6, RM0.00\": \"6\"",
+        "      - button \"Day 7, RM15.90\": \"7\"",
+        "      - button \"Day 8, RM59.00\": \"8\"",
+        "      - button \"Day 9, RM0.00\": \"9\"",
+        "      - button \"Day 10, RM0.00\": \"10\"",
+        "      - button \"Day 11, RM0.00\": \"11\"",
+        "      - button \"Day 12, RM0.00\": \"12\"",
+        "      - button \"Day 13, RM0.00\": \"13\"",
+        "      - button \"Day 14, RM14.90\": \"14\"",
+        "      - button \"Day 15, RM15.70\": \"15\"",
+        "      - button \"Day 16, RM0.00\": \"16\"",
+        "      - button \"Day 17, RM0.00\": \"17\"",
+        "      - button \"Day 18, RM0.00\": \"18\"",
+        "      - button \"Day 19, RM0.00\": \"19\"",
+        "      - button \"Day 20, not yet\": \"20\""
+      ]
+    }
+  ],
+  "tour": {
+    "opened": 4,
+    "failed": 0,
+    "clipped": 0,
+    "covered": 0,
+    "stuck": 0,
+    "hoverAnswered": 0,
+    "hoverTotal": 298,
+    "new": [],
+    "standing": 0
+  },
+  "checks": {
+    "new": [
+      {
+        "id": "chk:desktop/insights__screen/1",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Wed 30 Sep, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Wed 30 Sep, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/2",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Thu 1 Oct, RM15.80\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Thu 1 Oct, RM15.80",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/3",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Fri 2 Oct, RM11.20\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Fri 2 Oct, RM11.20",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/4",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Mon 5 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Mon 5 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/5",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Tue 6 Oct, RM15.90\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Tue 6 Oct, RM15.90",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/6",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Wed 7 Oct, RM59.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Wed 7 Oct, RM59.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/7",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Thu 8 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Thu 8 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/8",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Fri 9 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Fri 9 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/9",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Sat 10 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Sat 10 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/10",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Sun 11 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Sun 11 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/11",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Mon 12 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Mon 12 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/12",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Tue 13 Oct, RM14.90\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Tue 13 Oct, RM14.90",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/13",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Wed 14 Oct, RM15.70\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Wed 14 Oct, RM15.70",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/14",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Thu 15 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Thu 15 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/15",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Fri 16 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Fri 16 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/16",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Sat 17 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Sat 17 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:desktop/insights__screen/17",
+        "viewport": "desktop",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Sun 18 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Sun 18 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/1",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Wed 30 Sep, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Wed 30 Sep, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/2",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Thu 1 Oct, RM15.80\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Thu 1 Oct, RM15.80",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/3",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Fri 2 Oct, RM11.20\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Fri 2 Oct, RM11.20",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/4",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Mon 5 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Mon 5 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/5",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Tue 6 Oct, RM15.90\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Tue 6 Oct, RM15.90",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/6",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Wed 7 Oct, RM59.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Wed 7 Oct, RM59.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/7",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Thu 8 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Thu 8 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/8",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Fri 9 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Fri 9 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/9",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Sat 10 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Sat 10 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/10",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Sun 11 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Sun 11 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/11",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Mon 12 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Mon 12 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/12",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Tue 13 Oct, RM14.90\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Tue 13 Oct, RM14.90",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/13",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Wed 14 Oct, RM15.70\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Wed 14 Oct, RM15.70",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/14",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Thu 15 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Thu 15 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/15",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Fri 16 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Fri 16 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/16",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Sat 17 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Sat 17 Oct, RM0.00",
+          "landmark": "main"
+        }
+      },
+      {
+        "id": "chk:phone/insights__screen/17",
+        "viewport": "phone",
+        "key": "insights__screen",
+        "check": "contrast",
+        "detail": "div \"Sun 18 Oct, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Sun 18 Oct, RM0.00",
+          "landmark": "main"
+        }
+      }
+    ],
+    "standing": 248,
+    "fixed": 34
+  },
+  "console": {
+    "new": [],
+    "standing": 0
+  },
+  "eyes": [],
+  "routes": null,
+  "mutants": {
+    "mode": "named",
+    "file": "qa/mutants.ts",
+    "run": 0,
+    "killed": 0,
+    "survived": [],
+    "stale": [],
+    "notJudged": [],
+    "suites": {},
+    "errors": []
+  },
+  "tests": [
+    {
+      "id": "exp:amount-integer-sen",
+      "name": "amount-integer-sen",
+      "criterion": "ch:2",
+      "suite": "unit",
+      "grep": "never returns anything but an integer",
+      "file": "packages/core/src/templates/property.test.ts",
+      "side": "head",
+      "at": "4f1242cdfa5179390d43d91fe843986bd461eefb",
+      "dir": "/home/user/.qa-Sen-qa-4f1242cdfa",
+      "result": "met",
+      "why": "1 of 1 matched passed (260 ran, jest json)",
+      "detail": "ch:2 · unit \"never returns anything but an integer\": 1 of 1 matched passed (260 ran, jest json)",
+      "command": "pnpm exec vitest run packages/core apps/worker -t 'never returns anything but an integer' --reporter=json --outputFile=/home/user/Sen/qa/B09-template-engine/logs/test-amount-integer-sen.head.report /home/user/.qa-Sen-qa-4f1242cdfa/packages/core/src/templates/property.test.ts",
+      "filtered": true,
+      "source": "jest json",
+      "exit": 0,
+      "timedOut": false,
+      "ms": 1075,
+      "counts": {
+        "total": 260,
+        "matched": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "names": [
+        "passed amountToSen (property) never returns anything but an integer within MAX_SEN, for any text"
+      ],
+      "tail": [
+        "JSON report written to /home/user/Sen/qa/B09-template-engine/logs/test-amount-integer-sen.head.report"
+      ],
+      "log": "/home/user/Sen/qa/B09-template-engine/logs/test-amount-integer-sen.head.log",
+      "base": null,
+      "clears": []
+    },
+    {
+      "id": "exp:literal-change-stops-match",
+      "name": "literal-change-stops-match",
+      "criterion": "ch:2",
+      "suite": "unit",
+      "grep": "stops matching when one character of a literal run changes",
+      "file": "packages/core/src/templates/property.test.ts",
+      "side": "head",
+      "at": "4f1242cdfa5179390d43d91fe843986bd461eefb",
+      "dir": "/home/user/.qa-Sen-qa-4f1242cdfa",
+      "result": "met",
+      "why": "14 of 14 matched passed (260 ran, jest json)",
+      "detail": "ch:2 · unit \"stops matching when one character of a literal run changes\": 14 of 14 matched passed (260 ran, jest json)",
+      "command": "pnpm exec vitest run packages/core apps/worker -t 'stops matching when one character of a literal run changes' --reporter=json --outputFile=/home/user/Sen/qa/B09-template-engine/logs/test-literal-change-stops-match.head.report /home/user/.qa-Sen-qa-4f1242cdfa/packages/core/src/templates/property.test.ts",
+      "filtered": true,
+      "source": "jest json",
+      "exit": 0,
+      "timedOut": false,
+      "ms": 1056,
+      "counts": {
+        "total": 260,
+        "matched": 14,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "names": [
+        "passed ryt-transfer-out, filled and read back (property) stops matching when one character of a literal run changes",
+        "passed ryt-transfer-in, filled and read back (property) stops matching when one character of a literal run changes",
+        "passed ryt-card-paid, filled and read back (property) stops matching when one character of a literal run changes",
+        "passed ryt-internal, filled and read back (property) stops matching when one character of a literal run changes",
+        "passed ryt-card-paid-provisional, filled and read back (property) stops matching when one character of a literal run changes",
+        "passed tng-duitnow-out, filled and read back (property) stops matching when one character of a literal run changes",
+        "passed tng-money-in, filled and read back (property) stops matching when one character of a literal run changes",
+        "passed mypb-transfer-in, filled and read back (property) stops matching when one character of a literal run changes",
+        "passed mypb-time-only, filled and read back (property) stops matching when one character of a literal run changes",
+        "passed mypb-date-only, filled and read back (property) stops matching when one character of a literal run changes"
+      ],
+      "tail": [
+        "JSON report written to /home/user/Sen/qa/B09-template-engine/logs/test-literal-change-stops-match.head.report"
+      ],
+      "log": "/home/user/Sen/qa/B09-template-engine/logs/test-literal-change-stops-match.head.log",
+      "base": null,
+      "clears": []
+    },
+    {
+      "id": "exp:golden-events-ts",
+      "name": "golden-events-ts",
+      "criterion": "ch:6",
+      "suite": "unit",
+      "grep": "events (golden)",
+      "file": "packages/core/src/templates/engine.test.ts",
+      "side": "head",
+      "at": "4f1242cdfa5179390d43d91fe843986bd461eefb",
+      "dir": "/home/user/.qa-Sen-qa-4f1242cdfa",
+      "result": "met",
+      "why": "52 of 52 matched passed (260 ran, jest json)",
+      "detail": "ch:6 · unit \"events (golden)\": 52 of 52 matched passed (260 ran, jest json)",
+      "command": "pnpm exec vitest run packages/core apps/worker -t 'events \\(golden\\)' --reporter=json --outputFile=/home/user/Sen/qa/B09-template-engine/logs/test-golden-events-ts.head.report /home/user/.qa-Sen-qa-4f1242cdfa/packages/core/src/templates/engine.test.ts",
+      "filtered": true,
+      "source": "jest json",
+      "exit": 0,
+      "timedOut": false,
+      "ms": 1150,
+      "counts": {
+        "total": 260,
+        "matched": 52,
+        "passed": 52,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "names": [
+        "passed events (golden) ryt-transfer-out-raw",
+        "passed events (golden) ryt-transfer-in-raw",
+        "passed events (golden) ryt-card-hold-raw",
+        "passed events (golden) ryt-card-paid-raw",
+        "passed events (golden) tng-duitnow-out-raw",
+        "passed events (golden) tng-money-in-raw",
+        "passed events (golden) tng-go-cash-in-raw",
+        "passed events (golden) mypb-transfer-in-raw",
+        "passed events (golden) grab-hold-raw",
+        "passed events (golden) grab-order-placed-raw"
+      ],
+      "tail": [
+        "JSON report written to /home/user/Sen/qa/B09-template-engine/logs/test-golden-events-ts.head.report"
+      ],
+      "log": "/home/user/Sen/qa/B09-template-engine/logs/test-golden-events-ts.head.log",
+      "base": null,
+      "clears": []
+    }
+  ],
+  "docs": [],
+  "suites": null,
+  "livedIn": null,
+  "metrics": {
+    "captures": 12,
+    "msPerCapture": 8413,
+    "flags": [],
+    "standing": 16
+  },
+  "unmapped": [],
+  "affected": {
+    "mode": "affected",
+    "names": [
+      "dev-gallery-chart-kinds",
+      "dev-gallery-charts",
+      "insights",
+      "insights--empty",
+      "insights--error",
+      "skipped"
+    ],
+    "why": {
+      "dev-gallery-chart-kinds": "sources: apps/web/src/blocks/chart/adapters/calendar.tsx",
+      "dev-gallery-charts": "sources: apps/web/src/blocks/chart/adapters/calendar.tsx",
+      "insights": "sources: apps/web/src/screens/insights/insights.tsx",
+      "insights--empty": "sources: apps/web/src/screens/insights/insights.tsx",
+      "insights--error": "sources: apps/web/src/screens/insights/insights.tsx",
+      "skipped": "sources: apps/web/src/screens/review/skipped.tsx"
+    },
+    "total": 81,
+    "unknown": 0,
+    "mapThese": [],
+    "skipped": 75,
+    "unmapped": []
+  },
+  "videos": [],
+  "sourcesWritten": [],
+  "readiness": {
+    "state": "stale",
+    "why": [
+      "stale: map, suites changed since 2026-11-25"
+    ],
+    "line": "project not proven ready: stale: map, suites changed since 2026-11-25",
+    "file": "/home/user/Sen/qa/ready.json"
+  },
+  "standing": {
+    "checks": 248,
+    "tour": 0,
+    "console": 0,
+    "file": "qa/standing.md",
+    "added": 108,
+    "matched": []
+  },
+  "chrome": [],
+  "identical": null,
+  "report": "/home/user/Sen/qa-artifacts/runs/B09-template-engine/compare/index.html",
+  "compare": "/home/user/Sen/qa-artifacts/runs/B09-template-engine/compare/results.json",
+  "round": {
+    "n": 1,
+    "of": "full",
+    "why": "round 1",
+    "from": null,
+    "screens": null,
+    "rerun": [],
+    "carried": [],
+    "history": {},
+    "security": {
+      "rerun": true,
+      "why": "a full round",
+      "paths": [],
+      "from": {
+        "round": 1,
+        "head": "4f1242cdfa5179390d43d91fe843986bd461eefb"
+      }
+    },
+    "criteria": [],
+    "entries": {
+      "dev-gallery-chart-kinds": "cc20b3eb9b9ce54d",
+      "dev-gallery-charts": "7e99eed52a36d72e",
+      "home": "bc529e516a136a21",
+      "cycle": "ff8340adfdecf169",
+      "payday": "1d5199ab56553777",
+      "home--empty": "a75c285ef5f6df1c",
+      "home--error": "395c388de3d96fd6",
+      "home--offline": "69567a37dffd3b42",
+      "home--capture-off": "72c25f3921e0ffbb",
+      "payday--before-salary": "a3da8c480c8f519f",
+      "payday--month": "f6c6dd0fd27e927c",
+      "insights": "bb1e3e2fb1e1d923",
+      "budgets": "28fcdd91109c9528",
+      "subscriptions": "cce2df7d51a78476",
+      "goals": "4b5ac2281983f170",
+      "goal": "dd7920b2894696b1",
+      "insights-year": "7e981f9578557704",
+      "insights--empty": "8260d31e023c1487",
+      "insights--error": "ab893373deb18894",
+      "payments": "ae718df742d2d322",
+      "txn": "6713fa93203898cf",
+      "receipt": "fbb59d2a29c4a2fa",
+      "accounts": "ece31738af1b2583",
+      "account": "d216cb9a9401f61c",
+      "balance-check": "4532a84206f65176",
+      "claims": "a738dec6799db898",
+      "claim": "0cf43002b4ad3886",
+      "payments--empty": "e1afb40f5ff1f374",
+      "payments--offline": "4836641f00710c57",
+      "claim--evidence-missing": "e0679cdaf4000159",
+      "accounts--month": "939eb84d5277e12c",
+      "accounts--capture-off": "53209f50223f2dfe",
+      "claims--month": "e9f5be01c34d51c3",
+      "more": "129afd6e52038b73",
+      "sign-in": "accfee4a39df585f",
+      "first-run": "4cf6cf7cc8300572",
+      "new-look": "153adc1cff8a7707",
+      "sign-in--invited": "ea18e7007610435b",
+      "first-run--without-capture": "c38909dac689895d",
+      "review": "49daa8e736d18a18",
+      "skipped": "f1865ddc54d5a06e",
+      "review--empty": "f98b27c778eac912",
+      "review--error": "1ebb6297781c2875",
+      "scan": "cc11da98ced6ed05",
+      "manual": "8b450019d3d0205f",
+      "crop": "08e5839fc2e3edbb",
+      "sen": "5509b11cca579fe8",
+      "agent-memory": "7f8ce2a2ceeb63a3",
+      "agent-research": "1b82ba080b72459f",
+      "agent-usage": "cc65ec31472fbd00",
+      "agent-usage--cap": "b726b74eb93ab2b3",
+      "settings": "cb92dd6958b089f1",
+      "settings-appearance": "71fc1a7a6965dfc1",
+      "settings-capture": "61e968d234d7ca9b",
+      "settings-capture-apps": "0a461a1af84b0f68",
+      "settings-capture-access": "45642d7286bf6cb7",
+      "settings-capture-running": "f6f0311c2aa3b03b",
+      "settings-capture-captured": "c73bd59e22132b5c",
+      "settings-you": "72868530f987d71b",
+      "settings-categories": "ff07248d3e04a23b",
+      "settings-email": "ddf41a570feb0202",
+      "settings-claims": "cda15e59d28d9c4e",
+      "settings-sen": "fc5704910798fe0a",
+      "settings-members": "ec507c2a0b012b4c",
+      "settings-member": "aa84a084593db593",
+      "settings-data": "bfcfbbb59d65d91f",
+      "settings-account": "b2316de514053b48",
+      "settings--month": "e7e823992e20e56f",
+      "settings-sen--cap": "7df8f434a4f48ec2",
+      "settings-members--month": "4c2e9962f3361e24",
+      "settings-capture-access--capture-off": "72e95a7a4742b81e",
+      "shared": "280c177e40cc9a21",
+      "split": "a9ecd5e00051328b",
+      "split-public": "ec458462f156f105",
+      "split--final": "c62f762b53cc1838",
+      "split--friend-paid": "1a53a20c85aae2d7",
+      "split--gone": "407d5a23b8412c88",
+      "split-public--new": "84f18c236fbc533f",
+      "split-public--final": "85fd458082021dbe",
+      "split-public--closed": "863bf932314ec633",
+      "shared--month": "2e905070933cbeec"
+    },
+    "qa": {
+      "profile": "87fc918273fb2dab",
+      "seed": "8e13bda3dae744eb",
+      "routes": {
+        "qa/routes.table.json": "ad5bce649f6cd7cd"
+      },
+      "overlayRoutes": null
+    }
+  }
+}

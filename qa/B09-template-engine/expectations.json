@@ -1,0 +1,29 @@
+[
+ {
+  "name": "amount-integer-sen",
+  "criterion": "ch:2",
+  "test": {
+   "suite": "unit",
+   "grep": "never returns anything but an integer",
+   "file": "packages/core/src/templates/property.test.ts"
+  }
+ },
+ {
+  "name": "literal-change-stops-match",
+  "criterion": "ch:2",
+  "test": {
+   "suite": "unit",
+   "grep": "stops matching when one character of a literal run changes",
+   "file": "packages/core/src/templates/property.test.ts"
+  }
+ },
+ {
+  "name": "golden-events-ts",
+  "criterion": "ch:6",
+  "test": {
+   "suite": "unit",
+   "grep": "events (golden)",
+   "file": "packages/core/src/templates/engine.test.ts"
+  }
+ }
+]
