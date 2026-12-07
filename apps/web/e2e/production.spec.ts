@@ -16,7 +16,7 @@ test('production shows Not built yet, the pinned look, and no dev tools', async 
   await expect(page.getByTestId('review-badge')).toHaveCount(0);
   await page.goto('/dev/gallery');
   await expect(page).not.toHaveURL(/gallery/);
-  await page.goto('/s/payments');
+  await page.goto('/s/budgets');
   await expect(page.getByTestId('not-built')).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -140,17 +140,15 @@ test.describe('the service worker', () => {
 });
 
 // B03 done-when 5: the walking skeleton's screens still say Not built yet in production, and no made-up
-// figure reaches it: the fake backend and its scenario aren't even in the build (modules.md rule 6).
+// figure reaches it: the fake backend and its scenario aren't even in the build (modules.md rule 6). B09 made
+// payments, txn and skipped real.
 const B03 = [
   '/',
   '/review',
   '/insights',
   '/more',
   '/scan',
-  '/s/skipped',
   '/s/manual',
-  '/s/payments',
-  '/s/txn',
   '/s/receipt',
   '/s/budgets',
   '/s/subscriptions',

@@ -13,6 +13,8 @@ const VIEWPORTS = [
 ];
 
 const IDLE = 'A second tap on a held point opens what is behind it.';
+/** Examples that draw no point by design. */
+const NOTHING_TO_TAP = new Set(['ring: one ring no target']);
 
 // floating-ui places the popover on device pixels, so its edge can sit a fraction of a pixel past the line
 // the padding asks for (seen at 374.19 px against 374). A pixel either way isn't a cut-off.
@@ -302,7 +304,19 @@ for (const vp of VIEWPORTS)
   test.describe(vp.name, () => {
     test.use({ viewport: { width: vp.width, height: vp.height }, hasTouch: true, isMobile: true });
 
-    for (const ex of examples) {
+    // a ring with no target draws only its track (D164): nothing to hold, so a tap on it opens nothing
+    for (const ex of examples.filter((e) => NOTHING_TO_TAP.has(e.id)))
+      test(`${ex.id}: draws only its track, and a tap on it holds nothing`, async ({ page }) => {
+        await open(page, '/dev/gallery');
+        const c = await settle(page, ex, 'center');
+        const box = await c.boundingBox();
+        if (!box) throw new Error('the chart is not on screen');
+        await tapAt(page, [box.x + box.width / 2, box.y + box.height / 2], 400);
+        await expect(popover(page)).toHaveCount(0);
+        await expect(page.getByTestId('chart-opened')).toHaveText(IDLE);
+      });
+
+    for (const ex of examples.filter((e) => !NOTHING_TO_TAP.has(e.id))) {
       test(`${ex.id}: a tap on each point holds it inside the screen, and a tap outside or Escape lets it go`, async ({
         page,
       }) => {
