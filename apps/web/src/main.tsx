@@ -1,6 +1,7 @@
 import './lib/zod-config';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { loadCharts } from '@/blocks/chart/load';
 import { App } from './app';
 import { router } from './router';
 import { installPress } from './frame/press';
@@ -31,4 +32,14 @@ createRoot(root).render(
   <StrictMode>
     <App />
   </StrictMode>,
+);
+
+// The charts' code is its own chunk (blocks/chart): fetched once the first frame has painted, so the
+// first screen's code doesn't carry it and a chart rarely waits for it.
+requestAnimationFrame(() =>
+  requestAnimationFrame(() => {
+    const warm = () => void loadCharts();
+    if ('requestIdleCallback' in window) window.requestIdleCallback(warm);
+    else setTimeout(warm, 200);
+  }),
 );

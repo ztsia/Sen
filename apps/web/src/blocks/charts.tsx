@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { TriangleAlertIcon } from 'lucide-react';
 import { SenMark } from '@/components/look/avatar';
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, XAxis, YAxis } from 'recharts';
 import { formatSen, percent } from '@sen/core/money';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -51,186 +51,13 @@ export function ChartCard({
   );
 }
 
-/** The values behind a chart, as a table a screen reader can read: the chart is never the only way to get them. */
-export function ChartTable({ caption, head, rows }: { caption: string; head: string[]; rows: (string | number)[][] }) {
-  return (
-    <table className="sr-only">
-      <caption>{caption}</caption>
-      <thead>
-        <tr>
-          {head.map((h) => (
-            <th key={h} scope="col">
-              {h}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r, i) => (
-          <tr key={i}>
-            {r.map((c, j) => (
-              <td key={j}>{c}</td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
+export { ChartTable } from './chart/table';
+export { Legend } from './chart/legend';
+export { foldParts, type Part } from './chart/parts';
+import { foldParts, type Part } from './chart/parts';
+import { Legend } from './chart/legend';
 
-export interface Part {
-  key: string;
-  label: string;
-  sen: number;
-}
-/**
- * At most three series (patterns.md §4): the first three in the chart's own order keep their slots,
- * and anything after them folds into Other, which takes the context grey. Never ranked by size, so a
- * part keeps its colour when the numbers change.
- */
-export function foldParts(parts: Part[], max = 3): (Part & { color: string })[] {
-  const kept = parts.slice(0, max).map((p, i) => ({ ...p, color: `var(--chart-${i + 1})` }));
-  const rest = parts.slice(max);
-  if (!rest.length) return kept;
-  return [
-    ...kept,
-    { key: 'other', label: 'Other', sen: rest.reduce((a, p) => a + p.sen, 0), color: 'var(--chart-context)' },
-  ];
-}
-
-/** Focus and context: this cycle (the accent) against last cycle (the grey), spent by each day. */
-export function PaceChart({
-  thisCycle,
-  lastCycle,
-  days,
-  income,
-}: {
-  thisCycle: number[];
-  lastCycle: number[];
-  days: number;
-  income?: number;
-}) {
-  const config = {
-    thisCycle: { label: 'This cycle', color: 'var(--chart-accent)' },
-    lastCycle: { label: 'Last cycle', color: 'var(--chart-context)' },
-  } satisfies ChartConfig;
-  const today = thisCycle.length;
-  const data = Array.from({ length: days }, (_, i) => ({
-    day: i + 1,
-    thisCycle: thisCycle[i],
-    lastCycle: lastCycle[i],
-  }));
-  const top = Math.max(income ?? 0, ...thisCycle, ...lastCycle);
-  return (
-    <>
-      <ChartContainer
-        config={config}
-        className="aspect-auto h-36 w-full"
-        initialDimension={{ width: 320, height: 144 }}
-      >
-        <LineChart data={data} margin={{ top: 16, right: 8, bottom: 0, left: 8 }} accessibilityLayer>
-          <XAxis
-            dataKey="day"
-            ticks={[1, today, days]}
-            tickLine={false}
-            axisLine={false}
-            interval={0}
-            tick={(t: { x?: number | string; y?: number | string; payload?: { value?: unknown } }) => {
-              const d = typeof t.payload?.value === 'number' ? t.payload.value : 0;
-              // the end ticks anchor inward, so neither label is cut off at the card's edge
-              const anchor = d === 1 ? 'start' : d === days ? 'end' : 'middle';
-              return (
-                <text
-                  x={t.x}
-                  y={(typeof t.y === 'number' ? t.y : 0) + 12}
-                  textAnchor={anchor}
-                  fontSize={12}
-                  fill="var(--muted-foreground)"
-                >
-                  {d === today ? 'Today' : d === days ? 'Payday' : `Day ${d}`}
-                </text>
-              );
-            }}
-          />
-          <YAxis hide domain={[0, top]} />
-          {income ? (
-            <ReferenceLine
-              y={income}
-              stroke="var(--border)"
-              label={{
-                value: `Income ${formatSen(income)}`,
-                position: 'insideTopLeft',
-                fill: 'var(--muted-foreground)',
-                fontSize: 12,
-              }}
-            />
-          ) : null}
-          <ChartTooltip
-            cursor={{ stroke: 'var(--border)' }}
-            content={
-              <ChartTooltipContent labelFormatter={(_, p) => `Day ${p?.[0]?.payload?.day ?? ''}`} indicator="line" />
-            }
-          />
-          <Line
-            dataKey="lastCycle"
-            stroke="var(--color-lastCycle)"
-            strokeWidth={2}
-            dot={false}
-            strokeLinecap="round"
-            isAnimationActive={false}
-          />
-          <Line
-            dataKey="thisCycle"
-            stroke="var(--color-thisCycle)"
-            strokeWidth={2}
-            strokeLinecap="round"
-            isAnimationActive={false}
-            dot={(p: { cx?: number; cy?: number; index?: number }) =>
-              p.index === today - 1 ? (
-                <circle
-                  key="today"
-                  cx={p.cx}
-                  cy={p.cy}
-                  r={5}
-                  fill="var(--chart-accent)"
-                  stroke="var(--card)"
-                  strokeWidth={2}
-                />
-              ) : (
-                <g key={p.index} />
-              )
-            }
-          />
-        </LineChart>
-      </ChartContainer>
-      <Legend
-        items={[
-          { label: 'This cycle', color: 'var(--chart-accent)', line: true },
-          { label: 'Last cycle', color: 'var(--chart-context)', line: true },
-        ]}
-      />
-    </>
-  );
-}
-
-/** A legend: always there for two or more series; identity is never colour alone. Text stays in text colours. */
-export function Legend({ items }: { items: { label: string; color: string; sen?: number; line?: boolean }[] }) {
-  return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-      {items.map((it) => (
-        <li key={it.label} className="inline-flex items-center gap-1.5">
-          <span
-            aria-hidden="true"
-            className={it.line ? 'h-0.5 w-3.5 rounded-full' : 'size-2.5 rounded-[3px]'}
-            style={{ background: it.color }}
-          />
-          {it.label}
-          {it.sen !== undefined ? <span className="num font-semibold text-foreground">{formatSen(it.sen)}</span> : null}
-        </li>
-      ))}
-    </ul>
-  );
-}
+export { PaceChart } from './chart/adapters/line';
 
 /** Separate series: one bar split into its parts, in the chart's own order (fixed costs · spent · left). */
 export function PartsBar({ parts, label }: { parts: Part[]; label: string }) {
