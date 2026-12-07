@@ -98,7 +98,7 @@ to the second, never rounded; neither `toISOString()`'s `.000` nor `Instant.toSt
 - Only `{time}` read: that time on `when`'s KL day; if that is more than 10 minutes after `when`, the day before.
 - Neither: `when`.
 
-`pick(templates, event) → { template, result } | null`: rejected templates are never tried; active before
+`pick(templates, event) → { template, result } | null`: only templates whose `package` is the event's are tried (a template belongs to one app, D87); rejected templates are never tried; active before
 provisional; within each, ascending template id. The first that reads wins.
 
 `hasAmount(title, body)`: `(?:RM|MYR) ?[0-9]` found anywhere in either (case-sensitive).
