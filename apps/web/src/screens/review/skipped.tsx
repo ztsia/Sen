@@ -9,6 +9,7 @@ import { AppBar } from '@/frame/app-bar';
 import { Screen } from '@/frame/screen';
 import { momentLabel } from '@/lib/dates';
 import { Loaded } from '../kit';
+import { DEV_TOOLS } from '@/lib/env';
 import { settled } from '@/lib/tap-guard';
 
 /**
@@ -44,21 +45,25 @@ export default function Skipped() {
                     <p className="selectable line-clamp-2 text-sm whitespace-pre-line text-muted-foreground wrap-anywhere">
                       {e.text}
                     </p>
-                    <Button
-                      variant="secondary"
-                      size="chip"
-                      className="mt-1 self-start"
-                      // the next notification slides into this place: a double tap restores one (QA B03 run 2, 21)
-                      onClick={settled(
-                        () =>
-                          void runCommand({ type: 'event.restore', eventId: e.id }).then((r) =>
-                            toastUndo(r.said, r.undo),
-                          ),
-                      )}
-                    >
-                      <CircleCheckIcon aria-hidden="true" />
-                      This was a payment
-                    </Button>
+                    {/* B10 serves *This was a payment*: until then production's server can't, so only previews,
+                        on the skeleton's fake, show it (B09) */}
+                    {DEV_TOOLS && (
+                      <Button
+                        variant="secondary"
+                        size="chip"
+                        className="mt-1 self-start"
+                        // the next notification slides into this place: a double tap restores one (QA B03 run 2, 21)
+                        onClick={settled(
+                          () =>
+                            void runCommand({ type: 'event.restore', eventId: e.id }).then((r) =>
+                              toastUndo(r.said, r.undo),
+                            ),
+                        )}
+                      >
+                        <CircleCheckIcon aria-hidden="true" />
+                        This was a payment
+                      </Button>
+                    )}
                   </Card>
                 </li>
               ))}
