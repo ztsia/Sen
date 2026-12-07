@@ -17,7 +17,8 @@ the first real templates and takes B09's phone check), both on **Opus** (`/model
   session's runs in `qa/B09-template-engine/ledger.md`. Security review clean.
   `pnpm e2e` green after two outdated specs were fixed (ledger); `e2e:lived` 24/24; `qa-diff` 0 check findings, two metric
   flags explained in the ledger; `pnpm security` passes (three tooling overrides added for new advisories). Report: https://claude.ai/artifact/Fwuc2HEbADHkgnHF82KRpD
-- **Not proven here:** the emulator test (no KVM in a cloud session); CI's `emulator` job in `shell.yml` runs it on the PR.
+- **CI on PR #29 is green**, the emulator included: 35 tests against `main`'s 31, the four new `KnownWordingTest` among them
+  (a notification booked offline with the server's id). The preview deployed and seeded (`/db-deploy.txt`).
 
 ## Open with the owner (decide when you merge)
 
@@ -29,8 +30,7 @@ the first real templates and takes B09's phone check), both on **Opus** (`/model
    masked text's. The OTP non-negotiable now leans on the templates: a loose provisional template (`{any}`, `{reference}`)
    that matched an OTP-bearing bank message would store its code. Only an `ignore`/`otp` template drops one before the filter.
 4. **Skipped's *This was a payment*** shows in previews only until B10 serves `event.restore`.
-5. **The preview's seed** reads `fixtures/parse/golden.json` during Vercel's preview deploy: check the first preview seeds.
-6. **Grab's GrabCoins line** is a `context` template in the golden file; `notifications.md`'s older notes call holds
+5. **Grab's GrabCoins line** is a `context` template in the golden file; `notifications.md`'s older notes call holds
    `ignore`, the code uses kind `hold` (spec §6.2, D87).
 
 ## Deviations the PR explains
