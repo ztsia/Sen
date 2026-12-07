@@ -8,7 +8,7 @@ export const examples: Record<string, LineChart> = {
   'against last cycle': {
     kind: 'line',
     title: 'Is this cycle running faster than last?',
-    takeaway: 'RM245.00 spent by day 12, RM60.00 more than last cycle at this point.',
+    takeaway: 'RM245.00 spent by day 12, RM58.80 more than last cycle at this point.',
     unit: 'sen',
     x,
     xShort: x.map((d, i) => (i === 11 ? 'Today' : d)),
