@@ -192,9 +192,7 @@
     "dir": "/home/user/Sen/qa-artifacts/cache/base-d32d5c872f-59a9cd001303"
   },
   "plugin": "2.0.2",
-  "warnings": [
-    "uncommitted changes are not in the run: it captures commits"
-  ],
+  "warnings": ["uncommitted changes are not in the run: it captures commits"],
   "stubs": [],
   "verdicts": [
     {
