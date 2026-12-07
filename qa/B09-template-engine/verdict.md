@@ -77,3 +77,4 @@ criteria: 5 pass · 0 fail · 6 unverifiable · 0 blocked · 0 waived
 - round 1: full — round 1
 
 cost: plan $0.21 · eyes $0.00 · judge $0.13 · security $0.19 · runner 0 · total $0.53
+Report: https://claude.ai/artifact/Fwuc2HEbADHkgnHF82KRpD
