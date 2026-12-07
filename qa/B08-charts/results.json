@@ -1,0 +1,5845 @@
+{
+  "version": 1,
+  "mode": "diff",
+  "slug": "B08-charts",
+  "exit": 1,
+  "head": {
+    "sha": "45ce21278723166cc8e5b4b8d9a578f13dbcfa83",
+    "ref": "HEAD"
+  },
+  "base": {
+    "sha": "d32d5c872f13c125ee0d6c9fe1642aa7360df5e7",
+    "ref": "d32d5c872f13c125ee0d6c9fe1642aa7360df5e7",
+    "cached": false
+  },
+  "maps": {
+    "head": "1c7bbd357b70871ac3a44d9e4d67efc8e87b2327c0f57752accd1a1ad0f7ebf3",
+    "base": "59a9cd0013033aa200309d251d2afc02887a69aa83b5325f0a2107375eb7aadc"
+  },
+  "sandboxes": {
+    "base": {
+      "name": "qa-d32d5c872f",
+      "state": "up",
+      "ms": 5156
+    },
+    "head": {
+      "name": "qa-45ce212787",
+      "state": "reused",
+      "ms": 35
+    }
+  },
+  "steps": [
+    {
+      "side": "base",
+      "verb": "up",
+      "ok": true,
+      "ms": 5156,
+      "note": ""
+    },
+    {
+      "side": "base",
+      "verb": "capture",
+      "ok": true,
+      "ms": 184245,
+      "note": ""
+    },
+    {
+      "side": "base",
+      "verb": "down",
+      "ok": true,
+      "ms": 2651,
+      "note": ""
+    },
+    {
+      "side": "head",
+      "verb": "up",
+      "ok": true,
+      "ms": 35,
+      "note": ""
+    },
+    {
+      "side": "head",
+      "verb": "capture",
+      "ok": true,
+      "ms": 124840,
+      "note": ""
+    },
+    {
+      "side": "head",
+      "verb": "down",
+      "ok": true,
+      "ms": 3143,
+      "note": ""
+    },
+    {
+      "side": "run",
+      "verb": "compare",
+      "ok": true,
+      "ms": 1942,
+      "note": ""
+    }
+  ],
+  "warnings": [
+    "uncommitted changes are not in the run: it captures commits"
+  ],
+  "blocked": null,
+  "compareError": null,
+  "mapErrors": 0,
+  "failures": [
+    {
+      "id": "fail:base/desktop/dev-gallery-chart-kinds",
+      "side": "base",
+      "viewport": "desktop",
+      "screen": "dev-gallery-chart-kinds",
+      "step": "{\"waitFor\":\"role=region[name=\\\"Chart kinds\\\"]\"}",
+      "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('role=region[name=\"Chart kinds\"]').visible().first() to be visible\u001b[22m\n",
+      "lines": [
+        "locator.waitFor: Timeout 20000ms exceeded.",
+        "Call log:",
+        "\u001b[2m  - waiting for locator('role=region[name=\"Chart kinds\"]').visible().first() to be visible\u001b[22m"
+      ],
+      "mapError": false,
+      "onBase": false,
+      "timeout": true,
+      "retried": true,
+      "newOnHead": "base could not reach it"
+    },
+    {
+      "id": "fail:base/phone/dev-gallery-chart-kinds",
+      "side": "base",
+      "viewport": "phone",
+      "screen": "dev-gallery-chart-kinds",
+      "step": "{\"waitFor\":\"role=region[name=\\\"Chart kinds\\\"]\"}",
+      "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('role=region[name=\"Chart kinds\"]').visible().first() to be visible\u001b[22m\n",
+      "lines": [
+        "locator.waitFor: Timeout 20000ms exceeded.",
+        "Call log:",
+        "\u001b[2m  - waiting for locator('role=region[name=\"Chart kinds\"]').visible().first() to be visible\u001b[22m"
+      ],
+      "mapError": false,
+      "onBase": false,
+      "timeout": true,
+      "retried": true,
+      "newOnHead": "base could not reach it"
+    }
+  ],
+  "notRun": [],
+  "screens": [
+    {
+      "id": "scr:desktop/dev-gallery-chart-kinds__chart-kinds",
+      "viewport": "desktop",
+      "key": "dev-gallery-chart-kinds__chart-kinds",
+      "screen": "dev-gallery-chart-kinds",
+      "status": "new",
+      "tree": null,
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": null,
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": "base could not reach it"
+    },
+    {
+      "id": "scr:desktop/dev-gallery-charts__charts",
+      "viewport": "desktop",
+      "key": "dev-gallery-charts__charts",
+      "screen": "dev-gallery-charts",
+      "status": "changed",
+      "tree": {
+        "added": 1332,
+        "removed": 16,
+        "unexplained": 36
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.03015895061728395,
+        "worstTile": 0.1586224836809725,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/goal__screen",
+      "viewport": "desktop",
+      "key": "goal__screen",
+      "screen": "goal",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.021530092592592594,
+        "worstTile": 0.09016385795637698,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/goals__screen",
+      "viewport": "desktop",
+      "key": "goals__screen",
+      "screen": "goals",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.0011396604938271604,
+        "worstTile": 0.009993745180363806,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/home--capture-off__capture-off",
+      "viewport": "desktop",
+      "key": "home--capture-off__capture-off",
+      "screen": "home--capture-off",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.012178240740740741,
+        "worstTile": 0.055272164438692074,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/home--empty__empty",
+      "viewport": "desktop",
+      "key": "home--empty__empty",
+      "screen": "home--empty",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.005189043209876543,
+        "worstTile": 0.06121882421371324,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/home--error__error",
+      "viewport": "desktop",
+      "key": "home--error__error",
+      "screen": "home--error",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/home--offline__offline",
+      "viewport": "desktop",
+      "key": "home--offline__offline",
+      "screen": "home--offline",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.02042824074074074,
+        "worstTile": 0.09101754694065117,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:desktop/home__screen",
+      "viewport": "desktop",
+      "key": "home__screen",
+      "screen": "home",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.019198302469135804,
+        "worstTile": 0.08753942303483887,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/dev-gallery-chart-kinds__chart-kinds",
+      "viewport": "phone",
+      "key": "dev-gallery-chart-kinds__chart-kinds",
+      "screen": "dev-gallery-chart-kinds",
+      "status": "new",
+      "tree": null,
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": null,
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": "base could not reach it"
+    },
+    {
+      "id": "scr:phone/dev-gallery-charts__charts",
+      "viewport": "phone",
+      "key": "dev-gallery-charts__charts",
+      "screen": "dev-gallery-charts",
+      "status": "changed",
+      "tree": {
+        "added": 1333,
+        "removed": 17,
+        "unexplained": 37
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.08452728156519626,
+        "worstTile": 0.3051697326615834,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/goal__screen",
+      "viewport": "phone",
+      "key": "goal__screen",
+      "screen": "goal",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.07086827074978734,
+        "worstTile": 0.25058453159041405,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/goals__screen",
+      "viewport": "phone",
+      "key": "goals__screen",
+      "screen": "goals",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.004496293595819662,
+        "worstTile": 0.12957294163035585,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/home--capture-off__capture-off",
+      "viewport": "phone",
+      "key": "home--capture-off__capture-off",
+      "screen": "home--capture-off",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.04485052861830113,
+        "worstTile": 0.2014844430827892,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/home--empty__empty",
+      "viewport": "phone",
+      "key": "home--empty__empty",
+      "screen": "home--empty",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.018799368088467616,
+        "worstTile": 0.1886711192810457,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/home--error__error",
+      "viewport": "phone",
+      "key": "home--error__error",
+      "screen": "home--error",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0,
+        "worstTile": 0,
+        "changed": false
+      },
+      "eyes": false,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/home--offline__offline",
+      "viewport": "phone",
+      "key": "home--offline__offline",
+      "screen": "home--offline",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.07244501154453761,
+        "worstTile": 0.1887495143427742,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    },
+    {
+      "id": "scr:phone/home__screen",
+      "viewport": "phone",
+      "key": "home__screen",
+      "screen": "home",
+      "status": "same",
+      "tree": {
+        "added": 0,
+        "removed": 0,
+        "unexplained": 0
+      },
+      "elements": {
+        "changed": 0,
+        "drift": 0
+      },
+      "pixel": {
+        "ratio": 0.06841961356179366,
+        "worstTile": 0.20712473220769792,
+        "changed": true
+      },
+      "eyes": true,
+      "checksRan": [
+        "contrast",
+        "target",
+        "clipped",
+        "overlap",
+        "covered",
+        "keyboard",
+        "focus"
+      ],
+      "newOnHead": null
+    }
+  ],
+  "expectations": [
+    {
+      "id": "exp:palette-result-reported",
+      "viewport": null,
+      "name": "palette-result-reported",
+      "result": "met",
+      "detail": "ch:4 · doc docs/ui/patterns.md: 3 of 3 text(s) found at head 45ce21278723 · base: 2 of 3 already there"
+    }
+  ],
+  "unexpected": [
+    {
+      "id": "unx:desktop/dev-gallery-charts__charts/1",
+      "viewport": "desktop",
+      "key": "dev-gallery-charts__charts",
+      "kind": "tree",
+      "added": [
+        "  - region \"Chart kinds\":",
+        "    - heading \"Chart kinds\" [level=2]",
+        "    - paragraph: A second tap on a held point opens what is behind it.",
+        "    - text: How does each category move month by month?",
+        "    - application: Jun Aug Nov",
+        "    - list \"Legend\":",
+        "      - listitem:",
+        "        - button \"Food\" [pressed]",
+        "      - listitem:",
+        "        - button \"Transport\" [pressed]",
+        "      - listitem:",
+        "        - button \"Shopping\" [pressed]",
+        "    - table \"How does each category move month by month?\":",
+        "      - caption: How does each category move month by month?",
+        "      - rowgroup:",
+        "        - row \"Food Transport Shopping\":",
+        "          - columnheader",
+        "          - columnheader \"Food\"",
+        "          - columnheader \"Transport\"",
+        "          - columnheader \"Shopping\""
+      ],
+      "removed": [
+        "    - text: Am I on track? Day 14 Last cycle RM2,110.00 This cycle RM2,380.00",
+        "    - list:",
+        "      - listitem: This cycle",
+        "      - listitem: Last cycle",
+        "    - application: RM842.50 RM523.00 RM412.00 RM306.00 RM123.00 Meals Shopping Groceries Transport Drinks &desserts",
+        "    - list:",
+        "      - listitem: Fixed costs RM1,520.00",
+        "      - listitem: Spent RM1,395.50",
+        "      - listitem: Left RM1,284.50",
+        "    - list:",
+        "      - listitem: Eating out RM842.50",
+        "      - listitem: Groceries RM412.00",
+        "      - listitem: Transport RM306.00",
+        "      - listitem: Other RM123.00",
+        "    - img \"Discretionary spending each day of the cycle\": 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31",
+        "    - text: \"Which budgets are at risk? Drinks & desserts RM123.00 of RM150.00 At risk: 82% spent, 61% of the cycle gone Shopping RM523.00 of RM800.00 On track\""
+      ]
+    },
+    {
+      "id": "unx:phone/dev-gallery-charts__charts/1",
+      "viewport": "phone",
+      "key": "dev-gallery-charts__charts",
+      "kind": "tree",
+      "added": [
+        "    - paragraph: Updated 2 min ago",
+        "  - region \"Chart kinds\":",
+        "    - heading \"Chart kinds\" [level=2]",
+        "    - paragraph: A second tap on a held point opens what is behind it.",
+        "    - text: How does each category move month by month?",
+        "    - application: Jun Aug Nov",
+        "    - list \"Legend\":",
+        "      - listitem:",
+        "        - button \"Food\" [pressed]",
+        "      - listitem:",
+        "        - button \"Transport\" [pressed]",
+        "      - listitem:",
+        "        - button \"Shopping\" [pressed]",
+        "    - table \"How does each category move month by month?\":",
+        "      - caption: How does each category move month by month?",
+        "      - rowgroup:",
+        "        - row \"Food Transport Shopping\":",
+        "          - columnheader",
+        "          - columnheader \"Food\"",
+        "          - columnheader \"Transport\""
+      ],
+      "removed": [
+        "    - paragraph: Updated just now",
+        "    - text: Am I on track? Day 24 Last cycle RM2,990.00",
+        "    - list:",
+        "      - listitem: This cycle",
+        "      - listitem: Last cycle",
+        "    - application: RM842.50 RM523.00 RM412.00 RM306.00 RM123.00 Meals Shopping Groceries Transport Drinks &desserts",
+        "    - list:",
+        "      - listitem: Fixed costs RM1,520.00",
+        "      - listitem: Spent RM1,395.50",
+        "      - listitem: Left RM1,284.50",
+        "    - list:",
+        "      - listitem: Eating out RM842.50",
+        "      - listitem: Groceries RM412.00",
+        "      - listitem: Transport RM306.00",
+        "      - listitem: Other RM123.00",
+        "    - img \"Discretionary spending each day of the cycle\": 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31",
+        "    - text: \"Which budgets are at risk? Drinks & desserts RM123.00 of RM150.00 At risk: 82% spent, 61% of the cycle gone Shopping RM523.00 of RM800.00 On track\""
+      ]
+    }
+  ],
+  "tour": {
+    "opened": 4,
+    "failed": 0,
+    "clipped": 0,
+    "covered": 0,
+    "stuck": 0,
+    "hoverAnswered": 0,
+    "hoverTotal": 318,
+    "new": [],
+    "standing": 0
+  },
+  "checks": {
+    "new": [
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/1",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 2, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 2, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/2",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM12.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM12.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/3",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM23.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM23.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/4",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 6, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 6, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/5",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM15.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM15.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/6",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/7",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 11, RM27.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 11, RM27.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/8",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 1, RM52.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 1, RM52.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/9",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM8.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM8.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/10",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 4, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 4, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/11",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM12.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM12.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/12",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/13",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 8, RM6.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 8, RM6.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/14",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 9, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 9, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/15",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM3.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM3.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/16",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 12, RM22.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 12, RM22.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/17",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 13, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 13, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/18",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 14, RM7.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 14, RM7.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/19",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 15, RM31.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 15, RM31.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/20",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 16, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 16, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/21",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 17, RM9.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 17, RM9.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/22",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 19, RM28.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 19, RM28.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/23",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 20, RM15.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 20, RM15.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/24",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 1, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 1, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/25",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/26",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 4, RM12.50\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 4, RM12.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/27",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM28.90\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM28.90",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/28",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM9.80\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM9.80",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/29",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 8, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 8, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/30",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 9, RM31.50\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 9, RM31.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/31",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM17.30\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM17.30",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/32",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 11, RM5.20\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 11, RM5.20",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/33",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 13, RM22.40\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 13, RM22.40",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/34",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 14, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 14, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/35",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 15, RM14.50\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 15, RM14.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/36",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 17, RM6.10\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 17, RM6.10",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/37",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 19, RM11.90\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 19, RM11.90",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/38",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Income, RM5,850.00\" 10×144 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Income, RM5,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:3"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/39",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Fixed costs, RM2,500.00\" 10×62 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Fixed costs, RM2,500.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:4"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/40",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Spending, RM3,000.00\" 10×74 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Spending, RM3,000.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:5"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/41",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Savings, RM350.00\" 10×9 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Savings, RM350.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:6"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/42",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Rent, RM1,850.00\" 10×46 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Rent, RM1,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:7"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/43",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Bills, RM650.00\" 10×16 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Bills, RM650.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:8"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/44",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Food, RM2,420.00\" 10×60 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Food, RM2,420.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:9"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/45",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Transport, RM580.00\" 10×14 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Transport, RM580.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:10"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/46",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Salary, RM5,850.00\" 10×163 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Salary, RM5,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:11"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/47",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Side gig, RM600.00\" 10×17 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Side gig, RM600.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:12"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/48",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Spent, RM3,372.50\" 10×94 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Spent, RM3,372.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:13"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/49",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Saved, RM3,077.50\" 10×86 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Saved, RM3,077.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:14"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/50",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Groce…, −RM624.50\" 24×12 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Groce…, −RM624.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:15"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/51",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Trans…, −RM287.00\" 24×6 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Trans…, −RM287.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:16"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/52",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Eatin…, −RM412.00\" 24×8 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Eatin…, −RM412.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:17"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/53",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Refund, RM125.00\" 24×2 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Refund, RM125.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:18"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/54",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Other, −RM199.00\" 24×4 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Other, −RM199.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:19"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/55",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Start, RM150.00\" 39×19 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Start, RM150.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:20"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/56",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Left, RM145.00\" 39×19 under 24 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Left, RM145.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:21"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/57",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "covered",
+        "detail": "button \"Emergency fundRM1,200.00\" 192×32 under button.tap \"CarRM800.00\"",
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Emergency fundRM1,200.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:22"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/58",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "covered",
+        "detail": "button \"Fixed costsRM1,800.00\" 165×32 under button.tap \"LeftRM1,247.50\"",
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Fixed costsRM1,800.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:23"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/59",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "covered",
+        "detail": "button \"Fixed costsRM1,520.00\" 165×32 under button.tap \"LeftRM1,284.50\"",
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Fixed costsRM1,520.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:24"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/60",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "covered",
+        "detail": "button \"Eating outRM842.50\" 142×32 under button.tap \"TransportRM306.00\"",
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Eating outRM842.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:25"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-chart-kinds__chart-kinds/61",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "covered",
+        "detail": "button \"GroceriesRM412.00\" 141×32 under button.tap \"OtherRM123.00\"",
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "GroceriesRM412.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:26"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/1",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 2, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 2, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/2",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM12.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM12.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/3",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM23.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM23.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/4",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 6, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 6, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/5",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM15.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM15.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/6",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/7",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 11, RM27.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 11, RM27.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/8",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 1, RM52.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 1, RM52.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/9",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM8.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM8.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/10",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 4, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 4, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/11",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM12.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM12.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/12",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/13",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 8, RM6.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 8, RM6.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/14",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 9, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 9, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/15",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM3.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM3.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/16",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 12, RM22.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 12, RM22.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/17",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 13, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 13, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/18",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 14, RM7.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 14, RM7.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/19",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 15, RM31.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 15, RM31.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/20",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 16, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 16, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/21",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 17, RM9.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 17, RM9.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/22",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 19, RM28.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 19, RM28.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/23",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 20, RM15.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 20, RM15.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/24",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 1, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 1, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/25",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/26",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 4, RM12.50\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 4, RM12.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/27",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM28.90\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM28.90",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/28",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM9.80\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM9.80",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/29",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 8, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 8, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/30",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 9, RM31.50\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 9, RM31.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/31",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM17.30\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM17.30",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/32",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 11, RM5.20\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 11, RM5.20",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/33",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 13, RM22.40\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 13, RM22.40",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/34",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 14, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 14, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/35",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 15, RM14.50\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 15, RM14.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/36",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 17, RM6.10\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 17, RM6.10",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/37",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 19, RM11.90\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 19, RM11.90",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/38",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Income, RM5,850.00\" 10×144 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Income, RM5,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:3"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/39",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Fixed costs, RM2,500.00\" 10×62 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Fixed costs, RM2,500.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:4"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/40",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Spending, RM3,000.00\" 10×74 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Spending, RM3,000.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:5"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/41",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Savings, RM350.00\" 10×9 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Savings, RM350.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:6"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/42",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Rent, RM1,850.00\" 10×46 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Rent, RM1,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:7"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/43",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Bills, RM650.00\" 10×16 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Bills, RM650.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:8"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/44",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Food, RM2,420.00\" 10×60 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Food, RM2,420.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:9"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/45",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Transport, RM580.00\" 10×14 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Transport, RM580.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:10"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/46",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Salary, RM5,850.00\" 10×163 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Salary, RM5,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:11"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/47",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Side gig, RM600.00\" 10×17 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Side gig, RM600.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:12"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/48",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Spent, RM3,372.50\" 10×94 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Spent, RM3,372.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:13"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/49",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Saved, RM3,077.50\" 10×86 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Saved, RM3,077.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:14"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/50",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Groce…, −RM624.50\" 24×12 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Groce…, −RM624.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:15"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/51",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Trans…, −RM287.00\" 24×6 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Trans…, −RM287.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:16"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/52",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Eatin…, −RM412.00\" 24×8 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Eatin…, −RM412.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:17"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/53",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Refund, RM125.00\" 24×2 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Refund, RM125.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:18"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/54",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Other, −RM199.00\" 24×4 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Other, −RM199.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:19"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/55",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Start, RM150.00\" 39×19 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Start, RM150.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:20"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/56",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Left, RM145.00\" 39×19 under 24 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Left, RM145.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:21"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/57",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "overlap",
+        "detail": "target button \"Fixed costsRM1,520.00\" 165×32 overlaps button \"LeftRM1,284.50\" 123×32 by 123×4",
+        "onBase": false,
+        "fingerprint": {
+          "check": "overlap",
+          "role": "button",
+          "name": "Fixed costsRM1,520.00",
+          "landmark": "region \"Charts\""
+        }
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/58",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "covered",
+        "detail": "button \"Emergency fundRM1,200.00\" 192×32 under button.tap \"CarRM800.00\"",
+        "onBase": false,
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Emergency fundRM1,200.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:22"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/59",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "covered",
+        "detail": "button \"Fixed costsRM1,800.00\" 165×32 under button.tap \"LeftRM1,247.50\"",
+        "onBase": false,
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Fixed costsRM1,800.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:23"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/60",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "covered",
+        "detail": "button \"Fixed costsRM1,520.00\" 165×32 under button.tap \"LeftRM1,284.50\"",
+        "onBase": false,
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Fixed costsRM1,520.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:24"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/61",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "covered",
+        "detail": "button \"Eating outRM842.50\" 142×32 under button.tap \"TransportRM306.00\"",
+        "onBase": false,
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Eating outRM842.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:25"
+      },
+      {
+        "id": "chk:desktop/dev-gallery-charts__charts/62",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "check": "covered",
+        "detail": "button \"GroceriesRM412.00\" 141×32 under button.tap \"OtherRM123.00\"",
+        "onBase": false,
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "GroceriesRM412.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:26"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/1",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 2, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 2, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/2",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM12.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM12.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/3",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM23.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM23.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/4",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 6, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 6, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/5",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM15.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM15.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/6",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/7",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 11, RM27.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 11, RM27.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/8",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 1, RM52.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 1, RM52.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/9",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM8.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM8.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/10",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 4, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 4, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/11",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM12.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM12.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/12",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/13",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 8, RM6.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 8, RM6.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/14",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 9, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 9, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/15",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM3.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM3.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/16",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 12, RM22.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 12, RM22.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/17",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 13, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 13, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/18",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 14, RM7.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 14, RM7.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/19",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 15, RM31.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 15, RM31.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/20",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 16, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 16, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/21",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 17, RM9.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 17, RM9.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/22",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 19, RM28.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 19, RM28.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/23",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 20, RM15.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 20, RM15.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/24",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 1, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 1, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/25",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/26",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 4, RM12.50\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 4, RM12.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/27",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM28.90\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM28.90",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/28",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM9.80\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM9.80",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/29",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 8, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 8, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/30",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 9, RM31.50\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 9, RM31.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/31",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM17.30\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM17.30",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/32",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 11, RM5.20\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 11, RM5.20",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/33",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 13, RM22.40\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 13, RM22.40",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/34",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 14, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 14, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/35",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 15, RM14.50\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 15, RM14.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/36",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 17, RM6.10\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 17, RM6.10",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/37",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "contrast",
+        "detail": "div \"Day 19, RM11.90\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 19, RM11.90",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/38",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Income, RM5,850.00\" 10×144 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Income, RM5,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:3"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/39",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Fixed costs, RM2,500.00\" 10×62 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Fixed costs, RM2,500.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:4"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/40",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Spending, RM3,000.00\" 10×74 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Spending, RM3,000.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:5"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/41",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Savings, RM350.00\" 10×9 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Savings, RM350.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:6"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/42",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Rent, RM1,850.00\" 10×46 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Rent, RM1,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:7"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/43",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Bills, RM650.00\" 10×16 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Bills, RM650.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:8"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/44",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Food, RM2,420.00\" 10×60 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Food, RM2,420.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:9"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/45",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Transport, RM580.00\" 10×14 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Transport, RM580.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:10"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/46",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Salary, RM5,850.00\" 10×163 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Salary, RM5,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:11"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/47",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Side gig, RM600.00\" 10×17 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Side gig, RM600.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:12"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/48",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Spent, RM3,372.50\" 10×94 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Spent, RM3,372.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:13"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/49",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "rect \"Saved, RM3,077.50\" 10×86 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Saved, RM3,077.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:14"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/50",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "g \"Transport, RM287.00\" 97×45 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Transport, RM287.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:10"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/51",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "g \"Shopping, RM226.00\" 97×35 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Shopping, RM226.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:27"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/52",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "g \"Utilities, RM143.00\" 40×55 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Utilities, RM143.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:28"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/53",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "g \"Phone, RM99.00\" 27×55 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Phone, RM99.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:29"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/54",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "g \"Subscriptions, RM64.80\" 39×25 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Subscriptions, RM64.80",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:30"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/55",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "g \"Gifts, RM45.00\" 28×25 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Gifts, RM45.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:31"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/56",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Salary, RM5,850.00\" 18×116 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Salary, RM5,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:11"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/57",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Rent, −RM1,850.00\" 18×37 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Rent, −RM1,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:32"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/58",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Groce…, −RM624.50\" 18×12 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Groce…, −RM624.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:15"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/59",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Trans…, −RM287.00\" 18×6 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Trans…, −RM287.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:16"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/60",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Eatin…, −RM412.00\" 18×8 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Eatin…, −RM412.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:17"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/61",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Refund, RM125.00\" 18×2 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Refund, RM125.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:18"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/62",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Other, −RM199.00\" 18×4 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Other, −RM199.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:19"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/63",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Left, RM2,602.50\" 18×52 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Left, RM2,602.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:33"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/64",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Start, RM150.00\" 30×19 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Start, RM150.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:20"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/65",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Bills, −RM620.00\" 30×80 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Bills, −RM620.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:34"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/66",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Pay, RM900.00\" 30×116 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Pay, RM900.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:35"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/67",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Food, −RM285.00\" 30×37 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Food, −RM285.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:36"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/68",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "target",
+        "detail": "path \"Left, RM145.00\" 30×19 under 48 px",
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Left, RM145.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:21"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/69",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "covered",
+        "detail": "button \"Emergency fundRM1,200.00\" 192×32 under button.tap \"HolidayRM500.00\"",
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Emergency fundRM1,200.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:22"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/70",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "covered",
+        "detail": "button \"Fixed costsRM1,800.00\" 165×32 under button.tap \"LeftRM1,247.50\"",
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Fixed costsRM1,800.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:23"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/71",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "covered",
+        "detail": "button \"Fixed costsRM1,520.00\" 165×32 under button.tap \"LeftRM1,284.50\"",
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Fixed costsRM1,520.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:24"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/72",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "covered",
+        "detail": "button \"Eating outRM842.50\" 142×32 under button.tap \"TransportRM306.00\"",
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Eating outRM842.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:25"
+      },
+      {
+        "id": "chk:phone/dev-gallery-chart-kinds__chart-kinds/73",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "check": "covered",
+        "detail": "button \"GroceriesRM412.00\" 141×32 under button.tap \"OtherRM123.00\"",
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "GroceriesRM412.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:26"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/1",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 2, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 2, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/2",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM12.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM12.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/3",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM23.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM23.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/4",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 6, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 6, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/5",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM15.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM15.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/6",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/7",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 11, RM27.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 11, RM27.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/8",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 1, RM52.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 1, RM52.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/9",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM8.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM8.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/10",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 4, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 4, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/11",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM12.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM12.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/12",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/13",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 8, RM6.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 8, RM6.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/14",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 9, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 9, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/15",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM3.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM3.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/16",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 12, RM22.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 12, RM22.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/17",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 13, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 13, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/18",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 14, RM7.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 14, RM7.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/19",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 15, RM31.00\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 15, RM31.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/20",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 16, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 16, RM0.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/21",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 17, RM9.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 17, RM9.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/22",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 19, RM28.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 19, RM28.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/23",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 20, RM15.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 20, RM15.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:1"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/24",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 1, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 1, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/25",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 3, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 3, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/26",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 4, RM12.50\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 4, RM12.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/27",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 5, RM28.90\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 5, RM28.90",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/28",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 7, RM9.80\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 7, RM9.80",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/29",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 8, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 8, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/30",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 9, RM31.50\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 9, RM31.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/31",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 10, RM17.30\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 10, RM17.30",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/32",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 11, RM5.20\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 11, RM5.20",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/33",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 13, RM22.40\" 36×36 contrast 2.2:1 (#4b5b6c on #7096c6), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 13, RM22.40",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/34",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 14, RM0.00\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 14, RM0.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/35",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 15, RM14.50\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 15, RM14.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/36",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 17, RM6.10\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 17, RM6.10",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/37",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "contrast",
+        "detail": "div \"Day 19, RM11.90\" 36×36 contrast 3.3:1 (#4b5b6c on #90b7e8), needs 4.5:1",
+        "onBase": false,
+        "fingerprint": {
+          "check": "contrast",
+          "role": "button",
+          "name": "Day 19, RM11.90",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:2"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/38",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Income, RM5,850.00\" 10×144 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Income, RM5,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:3"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/39",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Fixed costs, RM2,500.00\" 10×62 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Fixed costs, RM2,500.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:4"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/40",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Spending, RM3,000.00\" 10×74 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Spending, RM3,000.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:5"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/41",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Savings, RM350.00\" 10×9 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Savings, RM350.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:6"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/42",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Rent, RM1,850.00\" 10×46 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Rent, RM1,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:7"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/43",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Bills, RM650.00\" 10×16 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Bills, RM650.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:8"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/44",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Food, RM2,420.00\" 10×60 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Food, RM2,420.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:9"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/45",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Transport, RM580.00\" 10×14 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Transport, RM580.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:10"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/46",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Salary, RM5,850.00\" 10×163 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Salary, RM5,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:11"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/47",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Side gig, RM600.00\" 10×17 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Side gig, RM600.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:12"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/48",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Spent, RM3,372.50\" 10×94 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Spent, RM3,372.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:13"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/49",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "rect \"Saved, RM3,077.50\" 10×86 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Saved, RM3,077.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:14"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/50",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "g \"Transport, RM287.00\" 97×45 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Transport, RM287.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:10"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/51",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "g \"Shopping, RM226.00\" 97×35 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Shopping, RM226.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:27"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/52",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "g \"Utilities, RM143.00\" 40×55 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Utilities, RM143.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:28"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/53",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "g \"Phone, RM99.00\" 27×55 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Phone, RM99.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:29"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/54",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "g \"Subscriptions, RM64.80\" 39×25 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Subscriptions, RM64.80",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:30"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/55",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "g \"Gifts, RM45.00\" 28×25 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Gifts, RM45.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:31"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/56",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Salary, RM5,850.00\" 18×116 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Salary, RM5,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:11"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/57",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Rent, −RM1,850.00\" 18×37 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Rent, −RM1,850.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:32"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/58",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Groce…, −RM624.50\" 18×12 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Groce…, −RM624.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:15"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/59",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Trans…, −RM287.00\" 18×6 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Trans…, −RM287.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:16"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/60",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Eatin…, −RM412.00\" 18×8 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Eatin…, −RM412.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:17"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/61",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Refund, RM125.00\" 18×2 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Refund, RM125.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:18"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/62",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Other, −RM199.00\" 18×4 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Other, −RM199.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:19"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/63",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Left, RM2,602.50\" 18×52 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Left, RM2,602.50",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:33"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/64",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Start, RM150.00\" 30×19 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Start, RM150.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:20"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/65",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Bills, −RM620.00\" 30×80 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Bills, −RM620.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:34"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/66",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Pay, RM900.00\" 30×116 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Pay, RM900.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:35"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/67",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Food, −RM285.00\" 30×37 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Food, −RM285.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:36"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/68",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "target",
+        "detail": "path \"Left, RM145.00\" 30×19 under 48 px",
+        "onBase": false,
+        "fingerprint": {
+          "check": "target",
+          "role": "button",
+          "name": "Left, RM145.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:21"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/69",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "covered",
+        "detail": "button \"Emergency fundRM1,200.00\" 192×32 under button.tap \"HolidayRM500.00\"",
+        "onBase": false,
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Emergency fundRM1,200.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:22"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/70",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "covered",
+        "detail": "button \"Fixed costsRM1,800.00\" 165×32 under button.tap \"LeftRM1,247.50\"",
+        "onBase": false,
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Fixed costsRM1,800.00",
+          "landmark": "region \"Chart kinds\""
+        },
+        "chrome": "chrome:23"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/71",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "covered",
+        "detail": "button \"Fixed costsRM1,520.00\" 165×32 under button.tap \"LeftRM1,284.50\"",
+        "onBase": false,
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Fixed costsRM1,520.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:24"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/72",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "covered",
+        "detail": "button \"Eating outRM842.50\" 142×32 under button.tap \"TransportRM306.00\"",
+        "onBase": false,
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "Eating outRM842.50",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:25"
+      },
+      {
+        "id": "chk:phone/dev-gallery-charts__charts/73",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "check": "covered",
+        "detail": "button \"GroceriesRM412.00\" 141×32 under button.tap \"OtherRM123.00\"",
+        "onBase": false,
+        "fingerprint": {
+          "check": "covered",
+          "role": "button",
+          "name": "GroceriesRM412.00",
+          "landmark": "region \"Charts\""
+        },
+        "chrome": "chrome:26"
+      }
+    ],
+    "standing": 0,
+    "fixed": 0
+  },
+  "console": {
+    "new": [],
+    "standing": 0
+  },
+  "eyes": [
+    "scr:desktop/dev-gallery-chart-kinds__chart-kinds",
+    "scr:desktop/dev-gallery-charts__charts",
+    "scr:desktop/goal__screen",
+    "scr:desktop/goals__screen",
+    "scr:desktop/home--capture-off__capture-off",
+    "scr:desktop/home--empty__empty",
+    "scr:desktop/home--offline__offline",
+    "scr:desktop/home__screen",
+    "scr:phone/dev-gallery-chart-kinds__chart-kinds",
+    "scr:phone/dev-gallery-charts__charts",
+    "scr:phone/goal__screen",
+    "scr:phone/goals__screen",
+    "scr:phone/home--capture-off__capture-off",
+    "scr:phone/home--empty__empty",
+    "scr:phone/home--offline__offline",
+    "scr:phone/home__screen"
+  ],
+  "routes": null,
+  "mutants": {
+    "mode": "named",
+    "file": "qa/mutants.ts",
+    "run": 0,
+    "killed": 0,
+    "survived": [],
+    "stale": [],
+    "notJudged": [],
+    "suites": {},
+    "errors": []
+  },
+  "tests": [],
+  "docs": [
+    {
+      "id": "exp:palette-result-reported",
+      "name": "palette-result-reported",
+      "criterion": "ch:4",
+      "file": "docs/ui/patterns.md",
+      "contains": [
+        "B08",
+        "none passed all twelve",
+        "owner decides"
+      ],
+      "result": "met",
+      "why": "3 of 3 text(s) found at head 45ce21278723 · base: 2 of 3 already there",
+      "detail": "ch:4 · doc docs/ui/patterns.md: 3 of 3 text(s) found at head 45ce21278723 · base: 2 of 3 already there",
+      "head": "45ce21278723166cc8e5b4b8d9a578f13dbcfa83",
+      "base": "d32d5c872f13c125ee0d6c9fe1642aa7360df5e7",
+      "found": [
+        "B08",
+        "none passed all twelve",
+        "owner decides"
+      ],
+      "missing": []
+    }
+  ],
+  "suites": null,
+  "livedIn": null,
+  "metrics": {
+    "captures": 18,
+    "msPerCapture": 6936,
+    "flags": [
+      {
+        "id": "met:desktop/dev-gallery-chart-kinds__chart-kinds/screen.readyMs",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "metric": "screen.readyMs",
+        "kind": "over",
+        "head": 2869,
+        "base": null,
+        "limit": 1000
+      },
+      {
+        "id": "met:desktop/dev-gallery-chart-kinds__chart-kinds/screen.longTaskMs",
+        "viewport": "desktop",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "metric": "screen.longTaskMs",
+        "kind": "over",
+        "head": 613,
+        "base": null,
+        "limit": 200
+      },
+      {
+        "id": "met:desktop/dev-gallery-charts__charts/screen.longTaskMs",
+        "viewport": "desktop",
+        "key": "dev-gallery-charts__charts",
+        "metric": "screen.longTaskMs",
+        "kind": "over",
+        "head": 543,
+        "base": 154,
+        "limit": 200
+      },
+      {
+        "id": "met:phone/dev-gallery-chart-kinds__chart-kinds/screen.readyMs",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "metric": "screen.readyMs",
+        "kind": "over",
+        "head": 2770,
+        "base": null,
+        "limit": 1000
+      },
+      {
+        "id": "met:phone/dev-gallery-chart-kinds__chart-kinds/screen.longTaskMs",
+        "viewport": "phone",
+        "key": "dev-gallery-chart-kinds__chart-kinds",
+        "metric": "screen.longTaskMs",
+        "kind": "over",
+        "head": 513,
+        "base": null,
+        "limit": 200
+      },
+      {
+        "id": "met:phone/dev-gallery-charts__charts/screen.longTaskMs",
+        "viewport": "phone",
+        "key": "dev-gallery-charts__charts",
+        "metric": "screen.longTaskMs",
+        "kind": "over",
+        "head": 576,
+        "base": 136,
+        "limit": 200
+      }
+    ],
+    "standing": 16
+  },
+  "unmapped": [
+    {
+      "id": "unm:1",
+      "file": "apps/web/src/main.tsx"
+    }
+  ],
+  "affected": {
+    "mode": "affected",
+    "names": [
+      "dev-gallery-chart-kinds",
+      "dev-gallery-charts",
+      "home",
+      "home--empty",
+      "home--error",
+      "home--offline",
+      "home--capture-off",
+      "goals",
+      "goal"
+    ],
+    "why": {
+      "dev-gallery-chart-kinds": "sources: apps/web/src/blocks/chart/adapters/bar.tsx",
+      "dev-gallery-charts": "sources: apps/web/src/blocks/chart/adapters/bar.tsx",
+      "home": "sources: apps/web/src/screens/home/home.tsx",
+      "home--empty": "sources: apps/web/src/screens/home/home.tsx",
+      "home--error": "sources: apps/web/src/screens/home/home.tsx",
+      "home--offline": "sources: apps/web/src/screens/home/home.tsx",
+      "home--capture-off": "sources: apps/web/src/screens/home/home.tsx",
+      "goals": "sources: apps/web/src/screens/insights/goals.tsx",
+      "goal": "sources: apps/web/src/screens/insights/goal.tsx"
+    },
+    "total": 81,
+    "unknown": 0,
+    "mapThese": [],
+    "skipped": 72,
+    "unmapped": [
+      "apps/web/src/main.tsx"
+    ]
+  },
+  "videos": [],
+  "sourcesWritten": [],
+  "readiness": {
+    "state": "stale",
+    "why": [
+      "stale: map, suites changed since 2026-11-25"
+    ],
+    "line": "project not proven ready: stale: map, suites changed since 2026-11-25",
+    "file": "/home/user/Sen/qa/ready.json"
+  },
+  "standing": {
+    "checks": 0,
+    "tour": 0,
+    "console": 0,
+    "file": "qa/standing.md",
+    "added": 0,
+    "matched": []
+  },
+  "chrome": [
+    {
+      "id": "chrome:1",
+      "fingerprint": {
+        "check": "contrast",
+        "role": "button",
+        "name": "Day 2, RM0.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "contrast on button \"Day 2, RM0.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/1",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/2",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/3",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/4",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/5",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/6",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/7",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/8",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/9",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/10",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/11",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/12",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/13",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/14",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/15",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/16",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/17",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/18",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/19",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/20",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/21",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/22",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/23",
+        "chk:desktop/dev-gallery-charts__charts/1",
+        "chk:desktop/dev-gallery-charts__charts/2",
+        "chk:desktop/dev-gallery-charts__charts/3",
+        "chk:desktop/dev-gallery-charts__charts/4",
+        "chk:desktop/dev-gallery-charts__charts/5",
+        "chk:desktop/dev-gallery-charts__charts/6",
+        "chk:desktop/dev-gallery-charts__charts/7",
+        "chk:desktop/dev-gallery-charts__charts/8",
+        "chk:desktop/dev-gallery-charts__charts/9",
+        "chk:desktop/dev-gallery-charts__charts/10",
+        "chk:desktop/dev-gallery-charts__charts/11",
+        "chk:desktop/dev-gallery-charts__charts/12",
+        "chk:desktop/dev-gallery-charts__charts/13",
+        "chk:desktop/dev-gallery-charts__charts/14",
+        "chk:desktop/dev-gallery-charts__charts/15",
+        "chk:desktop/dev-gallery-charts__charts/16",
+        "chk:desktop/dev-gallery-charts__charts/17",
+        "chk:desktop/dev-gallery-charts__charts/18",
+        "chk:desktop/dev-gallery-charts__charts/19",
+        "chk:desktop/dev-gallery-charts__charts/20",
+        "chk:desktop/dev-gallery-charts__charts/21",
+        "chk:desktop/dev-gallery-charts__charts/22",
+        "chk:desktop/dev-gallery-charts__charts/23",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/1",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/2",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/3",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/4",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/5",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/6",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/7",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/8",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/9",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/10",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/11",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/12",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/13",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/14",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/15",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/16",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/17",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/18",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/19",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/20",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/21",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/22",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/23",
+        "chk:phone/dev-gallery-charts__charts/1",
+        "chk:phone/dev-gallery-charts__charts/2",
+        "chk:phone/dev-gallery-charts__charts/3",
+        "chk:phone/dev-gallery-charts__charts/4",
+        "chk:phone/dev-gallery-charts__charts/5",
+        "chk:phone/dev-gallery-charts__charts/6",
+        "chk:phone/dev-gallery-charts__charts/7",
+        "chk:phone/dev-gallery-charts__charts/8",
+        "chk:phone/dev-gallery-charts__charts/9",
+        "chk:phone/dev-gallery-charts__charts/10",
+        "chk:phone/dev-gallery-charts__charts/11",
+        "chk:phone/dev-gallery-charts__charts/12",
+        "chk:phone/dev-gallery-charts__charts/13",
+        "chk:phone/dev-gallery-charts__charts/14",
+        "chk:phone/dev-gallery-charts__charts/15",
+        "chk:phone/dev-gallery-charts__charts/16",
+        "chk:phone/dev-gallery-charts__charts/17",
+        "chk:phone/dev-gallery-charts__charts/18",
+        "chk:phone/dev-gallery-charts__charts/19",
+        "chk:phone/dev-gallery-charts__charts/20",
+        "chk:phone/dev-gallery-charts__charts/21",
+        "chk:phone/dev-gallery-charts__charts/22",
+        "chk:phone/dev-gallery-charts__charts/23"
+      ]
+    },
+    {
+      "id": "chrome:2",
+      "fingerprint": {
+        "check": "contrast",
+        "role": "button",
+        "name": "Day 1, RM0.00",
+        "landmark": "region \"Charts\""
+      },
+      "text": "contrast on button \"Day 1, RM0.00\" in region \"Charts\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/24",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/25",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/26",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/27",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/28",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/29",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/30",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/31",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/32",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/33",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/34",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/35",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/36",
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/37",
+        "chk:desktop/dev-gallery-charts__charts/24",
+        "chk:desktop/dev-gallery-charts__charts/25",
+        "chk:desktop/dev-gallery-charts__charts/26",
+        "chk:desktop/dev-gallery-charts__charts/27",
+        "chk:desktop/dev-gallery-charts__charts/28",
+        "chk:desktop/dev-gallery-charts__charts/29",
+        "chk:desktop/dev-gallery-charts__charts/30",
+        "chk:desktop/dev-gallery-charts__charts/31",
+        "chk:desktop/dev-gallery-charts__charts/32",
+        "chk:desktop/dev-gallery-charts__charts/33",
+        "chk:desktop/dev-gallery-charts__charts/34",
+        "chk:desktop/dev-gallery-charts__charts/35",
+        "chk:desktop/dev-gallery-charts__charts/36",
+        "chk:desktop/dev-gallery-charts__charts/37",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/24",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/25",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/26",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/27",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/28",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/29",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/30",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/31",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/32",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/33",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/34",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/35",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/36",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/37",
+        "chk:phone/dev-gallery-charts__charts/24",
+        "chk:phone/dev-gallery-charts__charts/25",
+        "chk:phone/dev-gallery-charts__charts/26",
+        "chk:phone/dev-gallery-charts__charts/27",
+        "chk:phone/dev-gallery-charts__charts/28",
+        "chk:phone/dev-gallery-charts__charts/29",
+        "chk:phone/dev-gallery-charts__charts/30",
+        "chk:phone/dev-gallery-charts__charts/31",
+        "chk:phone/dev-gallery-charts__charts/32",
+        "chk:phone/dev-gallery-charts__charts/33",
+        "chk:phone/dev-gallery-charts__charts/34",
+        "chk:phone/dev-gallery-charts__charts/35",
+        "chk:phone/dev-gallery-charts__charts/36",
+        "chk:phone/dev-gallery-charts__charts/37"
+      ]
+    },
+    {
+      "id": "chrome:3",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Income, RM5,850.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Income, RM5,850.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/38",
+        "chk:desktop/dev-gallery-charts__charts/38",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/38",
+        "chk:phone/dev-gallery-charts__charts/38"
+      ]
+    },
+    {
+      "id": "chrome:4",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Fixed costs, RM2,500.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Fixed costs, RM2,500.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/39",
+        "chk:desktop/dev-gallery-charts__charts/39",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/39",
+        "chk:phone/dev-gallery-charts__charts/39"
+      ]
+    },
+    {
+      "id": "chrome:5",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Spending, RM3,000.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Spending, RM3,000.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/40",
+        "chk:desktop/dev-gallery-charts__charts/40",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/40",
+        "chk:phone/dev-gallery-charts__charts/40"
+      ]
+    },
+    {
+      "id": "chrome:6",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Savings, RM350.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Savings, RM350.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/41",
+        "chk:desktop/dev-gallery-charts__charts/41",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/41",
+        "chk:phone/dev-gallery-charts__charts/41"
+      ]
+    },
+    {
+      "id": "chrome:7",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Rent, RM1,850.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Rent, RM1,850.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/42",
+        "chk:desktop/dev-gallery-charts__charts/42",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/42",
+        "chk:phone/dev-gallery-charts__charts/42"
+      ]
+    },
+    {
+      "id": "chrome:8",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Bills, RM650.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Bills, RM650.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/43",
+        "chk:desktop/dev-gallery-charts__charts/43",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/43",
+        "chk:phone/dev-gallery-charts__charts/43"
+      ]
+    },
+    {
+      "id": "chrome:9",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Food, RM2,420.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Food, RM2,420.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/44",
+        "chk:desktop/dev-gallery-charts__charts/44",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/44",
+        "chk:phone/dev-gallery-charts__charts/44"
+      ]
+    },
+    {
+      "id": "chrome:10",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Transport, RM580.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Transport, RM580.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/45",
+        "chk:desktop/dev-gallery-charts__charts/45",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/45",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/50",
+        "chk:phone/dev-gallery-charts__charts/45",
+        "chk:phone/dev-gallery-charts__charts/50"
+      ]
+    },
+    {
+      "id": "chrome:11",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Salary, RM5,850.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Salary, RM5,850.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/46",
+        "chk:desktop/dev-gallery-charts__charts/46",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/46",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/56",
+        "chk:phone/dev-gallery-charts__charts/46",
+        "chk:phone/dev-gallery-charts__charts/56"
+      ]
+    },
+    {
+      "id": "chrome:12",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Side gig, RM600.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Side gig, RM600.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/47",
+        "chk:desktop/dev-gallery-charts__charts/47",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/47",
+        "chk:phone/dev-gallery-charts__charts/47"
+      ]
+    },
+    {
+      "id": "chrome:13",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Spent, RM3,372.50",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Spent, RM3,372.50\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/48",
+        "chk:desktop/dev-gallery-charts__charts/48",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/48",
+        "chk:phone/dev-gallery-charts__charts/48"
+      ]
+    },
+    {
+      "id": "chrome:14",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Saved, RM3,077.50",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Saved, RM3,077.50\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/49",
+        "chk:desktop/dev-gallery-charts__charts/49",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/49",
+        "chk:phone/dev-gallery-charts__charts/49"
+      ]
+    },
+    {
+      "id": "chrome:15",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Groce…, −RM624.50",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Groce…, −RM624.50\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/50",
+        "chk:desktop/dev-gallery-charts__charts/50",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/58",
+        "chk:phone/dev-gallery-charts__charts/58"
+      ]
+    },
+    {
+      "id": "chrome:16",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Trans…, −RM287.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Trans…, −RM287.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/51",
+        "chk:desktop/dev-gallery-charts__charts/51",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/59",
+        "chk:phone/dev-gallery-charts__charts/59"
+      ]
+    },
+    {
+      "id": "chrome:17",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Eatin…, −RM412.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Eatin…, −RM412.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/52",
+        "chk:desktop/dev-gallery-charts__charts/52",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/60",
+        "chk:phone/dev-gallery-charts__charts/60"
+      ]
+    },
+    {
+      "id": "chrome:18",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Refund, RM125.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Refund, RM125.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/53",
+        "chk:desktop/dev-gallery-charts__charts/53",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/61",
+        "chk:phone/dev-gallery-charts__charts/61"
+      ]
+    },
+    {
+      "id": "chrome:19",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Other, −RM199.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Other, −RM199.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/54",
+        "chk:desktop/dev-gallery-charts__charts/54",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/62",
+        "chk:phone/dev-gallery-charts__charts/62"
+      ]
+    },
+    {
+      "id": "chrome:20",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Start, RM150.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Start, RM150.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/55",
+        "chk:desktop/dev-gallery-charts__charts/55",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/64",
+        "chk:phone/dev-gallery-charts__charts/64"
+      ]
+    },
+    {
+      "id": "chrome:21",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Left, RM145.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Left, RM145.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/56",
+        "chk:desktop/dev-gallery-charts__charts/56",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/68",
+        "chk:phone/dev-gallery-charts__charts/68"
+      ]
+    },
+    {
+      "id": "chrome:22",
+      "fingerprint": {
+        "check": "covered",
+        "role": "button",
+        "name": "Emergency fundRM1,200.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "covered on button \"Emergency fundRM1,200.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/57",
+        "chk:desktop/dev-gallery-charts__charts/58",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/69",
+        "chk:phone/dev-gallery-charts__charts/69"
+      ]
+    },
+    {
+      "id": "chrome:23",
+      "fingerprint": {
+        "check": "covered",
+        "role": "button",
+        "name": "Fixed costsRM1,800.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "covered on button \"Fixed costsRM1,800.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/58",
+        "chk:desktop/dev-gallery-charts__charts/59",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/70",
+        "chk:phone/dev-gallery-charts__charts/70"
+      ]
+    },
+    {
+      "id": "chrome:24",
+      "fingerprint": {
+        "check": "covered",
+        "role": "button",
+        "name": "Fixed costsRM1,520.00",
+        "landmark": "region \"Charts\""
+      },
+      "text": "covered on button \"Fixed costsRM1,520.00\" in region \"Charts\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/59",
+        "chk:desktop/dev-gallery-charts__charts/60",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/71",
+        "chk:phone/dev-gallery-charts__charts/71"
+      ]
+    },
+    {
+      "id": "chrome:25",
+      "fingerprint": {
+        "check": "covered",
+        "role": "button",
+        "name": "Eating outRM842.50",
+        "landmark": "region \"Charts\""
+      },
+      "text": "covered on button \"Eating outRM842.50\" in region \"Charts\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/60",
+        "chk:desktop/dev-gallery-charts__charts/61",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/72",
+        "chk:phone/dev-gallery-charts__charts/72"
+      ]
+    },
+    {
+      "id": "chrome:26",
+      "fingerprint": {
+        "check": "covered",
+        "role": "button",
+        "name": "GroceriesRM412.00",
+        "landmark": "region \"Charts\""
+      },
+      "text": "covered on button \"GroceriesRM412.00\" in region \"Charts\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:desktop/dev-gallery-chart-kinds__chart-kinds/61",
+        "chk:desktop/dev-gallery-charts__charts/62",
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/73",
+        "chk:phone/dev-gallery-charts__charts/73"
+      ]
+    },
+    {
+      "id": "chrome:27",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Shopping, RM226.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Shopping, RM226.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/51",
+        "chk:phone/dev-gallery-charts__charts/51"
+      ]
+    },
+    {
+      "id": "chrome:28",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Utilities, RM143.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Utilities, RM143.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/52",
+        "chk:phone/dev-gallery-charts__charts/52"
+      ]
+    },
+    {
+      "id": "chrome:29",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Phone, RM99.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Phone, RM99.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/53",
+        "chk:phone/dev-gallery-charts__charts/53"
+      ]
+    },
+    {
+      "id": "chrome:30",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Subscriptions, RM64.80",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Subscriptions, RM64.80\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/54",
+        "chk:phone/dev-gallery-charts__charts/54"
+      ]
+    },
+    {
+      "id": "chrome:31",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Gifts, RM45.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Gifts, RM45.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/55",
+        "chk:phone/dev-gallery-charts__charts/55"
+      ]
+    },
+    {
+      "id": "chrome:32",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Rent, −RM1,850.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Rent, −RM1,850.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/57",
+        "chk:phone/dev-gallery-charts__charts/57"
+      ]
+    },
+    {
+      "id": "chrome:33",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Left, RM2,602.50",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Left, RM2,602.50\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/63",
+        "chk:phone/dev-gallery-charts__charts/63"
+      ]
+    },
+    {
+      "id": "chrome:34",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Bills, −RM620.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Bills, −RM620.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/65",
+        "chk:phone/dev-gallery-charts__charts/65"
+      ]
+    },
+    {
+      "id": "chrome:35",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Pay, RM900.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Pay, RM900.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/66",
+        "chk:phone/dev-gallery-charts__charts/66"
+      ]
+    },
+    {
+      "id": "chrome:36",
+      "fingerprint": {
+        "check": "target",
+        "role": "button",
+        "name": "Food, −RM285.00",
+        "landmark": "region \"Chart kinds\""
+      },
+      "text": "target on button \"Food, −RM285.00\" in region \"Chart kinds\"",
+      "screens": [
+        "dev-gallery-chart-kinds",
+        "dev-gallery-charts"
+      ],
+      "findings": [
+        "chk:phone/dev-gallery-chart-kinds__chart-kinds/67",
+        "chk:phone/dev-gallery-charts__charts/67"
+      ]
+    }
+  ],
+  "identical": null,
+  "report": "/home/user/Sen/qa-artifacts/runs/B08-charts/compare/index.html",
+  "compare": "/home/user/Sen/qa-artifacts/runs/B08-charts/compare/results.json",
+  "round": {
+    "n": 1,
+    "of": "full",
+    "why": "round 1",
+    "from": null,
+    "screens": null,
+    "rerun": [],
+    "carried": [],
+    "history": {},
+    "security": {
+      "rerun": true,
+      "why": "a full round",
+      "paths": [],
+      "from": {
+        "round": 1,
+        "head": "45ce21278723166cc8e5b4b8d9a578f13dbcfa83"
+      }
+    },
+    "criteria": [],
+    "entries": {
+      "dev-gallery-chart-kinds": "cc20b3eb9b9ce54d",
+      "dev-gallery-charts": "7e99eed52a36d72e",
+      "home": "bc529e516a136a21",
+      "cycle": "ff8340adfdecf169",
+      "payday": "1d5199ab56553777",
+      "home--empty": "a75c285ef5f6df1c",
+      "home--error": "395c388de3d96fd6",
+      "home--offline": "69567a37dffd3b42",
+      "home--capture-off": "72c25f3921e0ffbb",
+      "payday--before-salary": "a3da8c480c8f519f",
+      "payday--month": "f6c6dd0fd27e927c",
+      "insights": "bb1e3e2fb1e1d923",
+      "budgets": "28fcdd91109c9528",
+      "subscriptions": "cce2df7d51a78476",
+      "goals": "4b5ac2281983f170",
+      "goal": "dd7920b2894696b1",
+      "insights-year": "7e981f9578557704",
+      "insights--empty": "8260d31e023c1487",
+      "insights--error": "ab893373deb18894",
+      "payments": "ae718df742d2d322",
+      "txn": "6713fa93203898cf",
+      "receipt": "fbb59d2a29c4a2fa",
+      "accounts": "ece31738af1b2583",
+      "account": "d216cb9a9401f61c",
+      "balance-check": "4532a84206f65176",
+      "claims": "a738dec6799db898",
+      "claim": "0cf43002b4ad3886",
+      "payments--empty": "e1afb40f5ff1f374",
+      "payments--offline": "4836641f00710c57",
+      "claim--evidence-missing": "e0679cdaf4000159",
+      "accounts--month": "939eb84d5277e12c",
+      "accounts--capture-off": "53209f50223f2dfe",
+      "claims--month": "e9f5be01c34d51c3",
+      "more": "129afd6e52038b73",
+      "sign-in": "accfee4a39df585f",
+      "first-run": "4cf6cf7cc8300572",
+      "new-look": "153adc1cff8a7707",
+      "sign-in--invited": "ea18e7007610435b",
+      "first-run--without-capture": "c38909dac689895d",
+      "review": "49daa8e736d18a18",
+      "skipped": "f1865ddc54d5a06e",
+      "review--empty": "f98b27c778eac912",
+      "review--error": "1ebb6297781c2875",
+      "scan": "cc11da98ced6ed05",
+      "manual": "8b450019d3d0205f",
+      "crop": "08e5839fc2e3edbb",
+      "sen": "5509b11cca579fe8",
+      "agent-memory": "7f8ce2a2ceeb63a3",
+      "agent-research": "1b82ba080b72459f",
+      "agent-usage": "cc65ec31472fbd00",
+      "agent-usage--cap": "b726b74eb93ab2b3",
+      "settings": "cb92dd6958b089f1",
+      "settings-appearance": "71fc1a7a6965dfc1",
+      "settings-capture": "61e968d234d7ca9b",
+      "settings-capture-apps": "0a461a1af84b0f68",
+      "settings-capture-access": "45642d7286bf6cb7",
+      "settings-capture-running": "f6f0311c2aa3b03b",
+      "settings-capture-captured": "c73bd59e22132b5c",
+      "settings-you": "72868530f987d71b",
+      "settings-categories": "ff07248d3e04a23b",
+      "settings-email": "ddf41a570feb0202",
+      "settings-claims": "cda15e59d28d9c4e",
+      "settings-sen": "fc5704910798fe0a",
+      "settings-members": "ec507c2a0b012b4c",
+      "settings-member": "aa84a084593db593",
+      "settings-data": "bfcfbbb59d65d91f",
+      "settings-account": "b2316de514053b48",
+      "settings--month": "e7e823992e20e56f",
+      "settings-sen--cap": "7df8f434a4f48ec2",
+      "settings-members--month": "4c2e9962f3361e24",
+      "settings-capture-access--capture-off": "72e95a7a4742b81e",
+      "shared": "280c177e40cc9a21",
+      "split": "a9ecd5e00051328b",
+      "split-public": "ec458462f156f105",
+      "split--final": "c62f762b53cc1838",
+      "split--friend-paid": "1a53a20c85aae2d7",
+      "split--gone": "407d5a23b8412c88",
+      "split-public--new": "84f18c236fbc533f",
+      "split-public--final": "85fd458082021dbe",
+      "split-public--closed": "863bf932314ec633",
+      "shared--month": "2e905070933cbeec"
+    },
+    "qa": {
+      "profile": "87fc918273fb2dab",
+      "seed": "8e13bda3dae744eb",
+      "routes": {
+        "qa/routes.table.json": "ad5bce649f6cd7cd"
+      },
+      "overlayRoutes": null
+    }
+  }
+}

@@ -45,3 +45,4 @@ The same pointer brief, run on both models, each in its own worktree:
 | 10 Nov | B08 | `de3ee421` | $97.33 | 2× workflow:implementer on sonnet-5-5 $0.99; 5× workflow:qa-reviewer on opus-5-5 $149.12; 4× workflow:qa-eyes on opus-5-5 $17.19; 1× general-purpose on opus-5-5 $1.11 | $265.75 | opus 100%, sonnet 0% |
 | 12 Nov | D151, D152 | `ef258ec9` | $9.53 | 7× general-purpose on fable-5-2 $0 | $9.53 | opus 100%, other 0% |
 | 13 Nov | respec | `42f65960` | $0 | 3× workflow:implementer on sonnet-5-5 $2.68 | $2.68 | sonnet 100%, other 0% |
+| 7 Dec | B08/charts | `ee2a65ca` | $12.75 (incl. advisor $0.72) | 7× workflow:implementer on haiku-5-5 $0.61 | $13.37 | sonnet 90%, opus 5%, haiku 5% |

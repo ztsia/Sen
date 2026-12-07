@@ -32,6 +32,7 @@ import { AppBar } from '@/frame/app-bar';
 import { Screen } from '@/frame/screen';
 import { AVATAR_NAMES } from './dev-panel';
 import { CardsGallery, DetailGallery } from './gallery-cards';
+import { ChartKindsGallery } from './chart-gallery';
 
 // The gallery (B01): every building block in patterns.md §7, in every state, in the current look.
 // Switch the look, light and dark, reduced motion and text size in the dev panel. All figures are
@@ -386,6 +387,12 @@ export default function Gallery() {
         <OfflineBanner />
         <Pad>
           <UpdatedAgo at={new Date(Date.now() - 2 * 60000)} />
+        </Pad>
+      </Section>
+
+      <Section id="chart-kinds" title="Chart kinds">
+        <Pad>
+          <ChartKindsGallery />
         </Pad>
       </Section>
 

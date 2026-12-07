@@ -2,8 +2,9 @@ import { SenMark } from '@/components/look/avatar';
 import { useUi } from '@/frame/ui-store';
 import { useState } from 'react';
 import { ChevronRightIcon, PlusIcon, TargetIcon } from 'lucide-react';
-import { formatSen, percent } from '@sen/core/money';
+import { formatSen } from '@sen/core/money';
 import type { GoalSummary, GoalsView } from '@sen/core/views';
+import { GoalRing } from '@/blocks/charts';
 import { GroupCard } from '@/blocks/group';
 import { MoneyInput, checkAmount } from '@/blocks/money-input';
 import { Money } from '@/blocks/money';
@@ -188,39 +189,6 @@ function GoalForm({ accounts, onClose }: { accounts: { id: string; name: string 
       </Field>
       <Button onClick={() => void save()}>Save</Button>
     </div>
-  );
-}
-
-/**
- * A progress ring (D130), in the accent: saved against its target, with the percentage in its middle.
- * Not a risk meter, like GoalMeter: a goal that's behind isn't an alarm, so it never takes the warning.
- * Composed here, not in blocks/charts.tsx, since no block draws a ring yet.
- */
-export function GoalRing({ saved, target, size = 'md' }: { saved: number; target: number; size?: 'md' | 'lg' }) {
-  const share = target > 0 ? Math.min(1, saved / target) : 0;
-  const r = 20;
-  const c = 2 * Math.PI * r;
-  const px = size === 'lg' ? 96 : 48;
-  return (
-    <span className="relative inline-flex shrink-0 items-center justify-center" style={{ width: px, height: px }}>
-      <svg viewBox="0 0 48 48" className="size-full -rotate-90" aria-hidden="true">
-        <circle cx="24" cy="24" r={r} fill="none" stroke="var(--muted)" strokeWidth="5" />
-        <circle
-          cx="24"
-          cy="24"
-          r={r}
-          fill="none"
-          stroke="var(--chart-accent)"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeDasharray={c}
-          strokeDashoffset={c * (1 - share)}
-        />
-      </svg>
-      <span className={cn('num absolute font-semibold', size === 'lg' ? 'text-lg' : 'text-xs')} aria-hidden="true">
-        {percent(share)}%
-      </span>
-    </span>
   );
 }
 

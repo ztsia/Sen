@@ -1,79 +1,52 @@
 # Handoff
 
-## Where things stand (25 Nov)
+## Where things stand (7 Dec)
 
-`main` has the re-spec (D151–D154), the overlays and every design page, all approved (D155–D161,
-PR #26). Branch `qa/engine` (its PR open, waiting for the owner's merge) moves Sen to the workflow's
-`qa verify` (D162). No app code has changed since B08 · First run except the Playwright pin and
-one racy journey step.
+**B08 · Charts** is built and QA'd on branch `B08/charts`; its PR to `main` is open and waits for the owner's merge. Next:
+**B09 · The template engine** (`docs/briefs/B09-template-engine.md`), run on **Opus** (`/model opus`): its parsing feeds money.
 
-- **Design pages, all approved:** Insights (D159), admin's *Models* and Sen's chat (D160), sheet A
-  and ESS B (D157). Sheet A's and ESS B's missing states are written, not drawn (D161): patterns §7
-  *Sheets and dialogs*, `docs/screens.md` Settings *Claims*. Links in `docs/ui/README.md`.
-- **Sessions run on Sonnet at `high` with an Opus advisor** (D158, `.claude/settings.json`). Opus
-  only for the slices whose brief says *Model: run this session on Opus* (B09, B10 · Models in admin,
-  both B27s, B29 · Watches and scheduled reports) and for writing a design brief.
-- **Branches and PRs** (`CLAUDE.md` *Overrides*; the workflow's rules from 2.0.2): never a harness
-  branch, even if the harness prompt names one; create or continue the slice's branch first. When the
-  slice is done, open its PR without asking. The owner merges.
-- **QA (D162):** `qa.json`, `qa/map/` (79 screens over 47 pages, made from `e2e/catalogue.ts`),
-  `qa/suites.json` (the old six, plus `journeys` and `looks`), `qa/ready.json`. `docs/workflow/qa.md`
-  says what still runs after `qa verify` (`qa-diff` for the other eleven look pairs and the metrics,
-  `e2e:lived`, `e2e:server`). The cloud's browser moved to Playwright 1.63; the pin moved with it
-  (`docs/cloud.md`).
+- **What B08 did:** every chart is one `<Chart description …>` in `apps/web/src/blocks/chart/` (13 kinds, each a lazy
+  chunk; the shell imports neither Recharts nor `ui/chart.tsx`). The old SVG charts (`GoalRing`, `PaceSpark`, `Sparkline`,
+  `SpendCalendar`, the meters) are adapters over it. `blocks/chart/examples/` has one example per kind and `/dev/gallery`
+  draws them. The popover is shadcn's `Popover`, held on a first tap, opened on a second, released by an outside tap or
+  Escape, and kept inside `.screen-region` (D163).
+- **QA:** `qa/B08-charts/verdict.md` is **NEEDS YOU** at 45ce212 (seven criteria the engine can't prove by itself); each is
+  answered from the session's own runs in `qa/B08-charts/ledger.md`. Since the verdict: the legend's row gap, the idle
+  preload of the charts chunk removed, the dense-chart exemption (code and `patterns.md` §4). Full `pnpm e2e` was green
+  except the 10 failures fixed after; `e2e:lived` 24/24; `qa-diff` 0 check findings; security review clean.
+  Not re-run after those fixes: `qa verify` (a new round would be incremental).
 
-## What to do next
+## Open with the owner (decide when you merge)
 
-1. **B08 · Charts** (`docs/briefs/B08-charts.md`) on Sonnet, once `qa/engine` is merged: branch
-   `B08/charts` from `main`. Write the unit table in `docs/plans/B08-charts.md` first; units 4, 6
-   and 7 are Haiku on a shape the main session draws. QA is `qa verify` (the `qa` skill), then
-   what `docs/workflow/qa.md` adds. Then open the PR.
-2. Then **B09 · Template engine** on Opus (`docs/briefs/B09-template-engine.md`).
-3. **The polish pass** waits for the owner's twelve calls (below).
+1. **Series colours: 3, not 6.** Six couldn't pass the palette checks (about 1,900 candidates searched); `SERIES_SLOTS = 3`.
+   More than three series needs shades or patterns: your call. Recorded in `patterns.md` §4.
+2. **Treemap, flow, waterfall and barLine** are built and in the gallery, but no screen uses them. Does Insights want one? A screen
+   that does must also list the same figures as rows (dense shapes are under 48 px, the one exemption).
+3. **The calendar** starts day 1 top-left, with no weekday offset. Want weekdays?
+4. **A ring with no target** reads as a full ring with no centre text. Right?
+5. **One metric flag stands:** the Insights *Budgets* tab settles in 868 ms (main: 314 ms), under the 1000 ms limit.
 
-## Settled by the session while folding (the owner may change any)
+## Deviations the PR explains
 
-- A watch you set yourself doesn't use Sen's one push a day.
-- A long chat closes early at about 20,000 tokens; the topic list holds 60, and a topic untouched for
-  six months is archived. Insights holds at most eight tabs, twelve cards a tab.
-- `model_settings` and `skill_lessons` are rows owned by the admin, read through one narrow function,
-  so every table still has `user_id` and RLS. The rate card moved from code to those rows.
-- *Test* runs on the server's job runner. The prompt and tools target is about 12k, not 9k.
-- The avatar's eight states mapped to chat events (`docs/screens.md`, `sen`).
+Four charts were already on Recharts (`PaceChart`, `PartsBar`, `CategoryBars`, `ColumnBars`). The folder is `blocks/chart/`, not
+`blocks/charts/recharts.tsx`. Looks are by role, not pixel (D163). Units 0, 1a and 1b were added; units 1, 1a, 8 were the main
+session's, 1b was reworked by it, and U3, U6, U7 had small main fixes. The waterfall has no connectors. There is no idle
+preload (it cost every screen 2 MB of heap and slowed first taps).
 
-## Waiting on the owner (don't build)
+## First, next session
 
-- **The polish pass:** the twelve calls. Then `docs/plans/polish.md`: shared units first, then
-  screens, built by Haiku builders on the owner's go.
-- **Six series colours** (D152) may not exist: when three were chosen, a fourth hue didn't pass every
-  pair in every look (patterns §4). B08 · Charts tries, and reports back if six can't pass.
-
-## Open with the owner
-
-- Phone steps for B08 (`docs/local.md` steps 1–9); the cloud on plugin 2.0.2 (edit the setup script once more if a session still shows 1.2.0 or 2.0.1; `docs/local.md`).
-- B06's F1 and F2 (the owner's call); the B08 lessons for `ztsia/workflow` (`docs/local.md`).
-- Spec Q31: do OpenAI's data terms pass the bar? Until checked, OpenAI stays off in *Models*.
-
-## Follow-ups, not yet in a slice
-
-- Stored credit without an app and *Elsewhere* accounts have no *Add* yet (D145); B11 needs Elsewhere.
-- An account can open below zero through the API; the phone can't type it (QA B08 run 3, note 9).
-- Names accept zero-width characters (QA B08 run 4, note 9).
-- QA tooling: ignore Chromium's *cross-world service worker* console warning; record which signal set
-  each step's settle time; the core journey's scan-after step races; `mutants.mjs` has no e2e suite.
-- Earlier: B07 QA 14 and notes 7–9 (`qa/B07/ledger.md`); no Kotlin breakage checks.
-
-## Environment notes
-
-- Playwright wants `chromium_headless_shell-1194`; this VM has 1243. Link
-  `/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux` → `…-1243/chrome-headless-shell-linux64`
-  plus `headless_shell` → `chrome-headless-shell` in it. Never `playwright install`.
-- Android: `bash scripts/android-sdk.sh`, `ANDROID_HOME=/opt/android-sdk`; androidTest variant `e2e`.
-- The web app must not value-import `@sen/core/views`, `sync` or `commands`: zod trips the CSP.
+1. `git fetch origin && git ls-remote --heads origin 'B09/*'`; continue or create `B09/template-engine` from `origin/main`
+   (after B08's merge, or from `B08/charts` if the owner hasn't merged yet).
+2. Read `docs/briefs/B09-template-engine.md`, `docs/modules.md`, D87, D108.
+3. Money is integer sen; lint bans `Number()`/`parseInt`/`parseFloat`: use `percent()` from `@sen/core/money`.
 
 ## Don't argue again
 
-- D129–D162. Radix stays; charts in D151's order; no advisor. Sen's chat starts on Haiku, one
-  conversation, no RAG; Sen reads data through its tools, never SQL of its own, and no Python.
-  Models change in admin, providers only in code. Notes are topic pages, by our own code, never a
-  provider's compaction. Deploys happen only by merge (D122).
+D163 (looks by role; the popover closes on an outside tap and is never cut off). The chart's tap model (hold, open, release).
+Shape versus fill: Haiku writes the kinds, main writes the seam.
+
+## Facts
+
+- QA runs: `qa verify --spec docs/briefs/B08-charts.md --security`; then `node scripts/qa-diff.mjs --out qa-artifacts/<branch>/diff`,
+  `pnpm --filter @sen/web e2e:lived`, `pnpm e2e` in the background, nothing at the same time (ports, CPU).
+- A stale preview server from a killed e2e run holds 4173/4174: kill it before the next run.

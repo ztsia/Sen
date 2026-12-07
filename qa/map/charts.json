@@ -1,0 +1,46 @@
+{
+  "area": "charts",
+  "flows": {
+    "open:dev-gallery": [
+      { "goto": "/dev/gallery" },
+      { "waitFor": "role=heading[name=\"Gallery\"]" }
+    ]
+  },
+  "screens": [
+    {
+      "name": "dev-gallery-chart-kinds",
+      "flow": "open:dev-gallery",
+      "steps": [
+        { "waitFor": "role=region[name=\"Chart kinds\"]" },
+        { "capture": "chart-kinds" }
+      ],
+      "expectData": "How does each category move month by month?",
+      "sources": [
+        "apps/web/src/dev/gallery.tsx",
+        "apps/web/src/dev/chart-gallery.tsx",
+        "apps/web/src/blocks/chart/**",
+        "apps/web/src/blocks/charts.tsx",
+        "apps/web/src/components/ui/popover.tsx",
+        "apps/web/src/components/ui/progress.tsx"
+      ]
+    },
+    {
+      "name": "dev-gallery-charts",
+      "flow": "open:dev-gallery",
+      "steps": [
+        { "click": "role=link[name=\"charts\"]" },
+        { "waitFor": "role=region[name=\"Charts\"]" },
+        { "capture": "charts" }
+      ],
+      "expectData": "Spent by each day",
+      "sources": [
+        "apps/web/src/dev/gallery.tsx",
+        "apps/web/src/dev/chart-gallery.tsx",
+        "apps/web/src/blocks/chart/**",
+        "apps/web/src/blocks/charts.tsx",
+        "apps/web/src/components/ui/popover.tsx",
+        "apps/web/src/components/ui/progress.tsx"
+      ]
+    }
+  ]
+}

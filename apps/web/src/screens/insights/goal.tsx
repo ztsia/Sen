@@ -11,7 +11,7 @@ import { AppBar } from '@/frame/app-bar';
 import { Screen } from '@/frame/screen';
 import { longDay, momentLabel, shortDay } from '@/lib/dates';
 import { Loaded, useScreenSearch } from '../kit';
-import { GoalRing } from './goals';
+import { GoalRing } from '@/blocks/charts';
 
 /**
  * One goal (screens.md, spec §10): its ring and amount on top, what it needs each cycle, the median

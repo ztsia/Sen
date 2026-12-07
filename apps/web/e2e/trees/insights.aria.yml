@@ -14,9 +14,11 @@
   - tabpanel "On track":
     - text: Am I on track?
     - application: /Day 1 Today Payday Income RM5,\d+\.\d+/
-    - list:
-      - listitem: This cycle
-      - listitem: Last cycle
+    - list "Legend":
+      - listitem:
+        - button "This cycle" [pressed]
+      - listitem:
+        - button "Last cycle" [pressed]
     - table "Spent by each day, this cycle and last":
       - caption: Spent by each day, this cycle and last
       - rowgroup:
@@ -104,7 +106,7 @@
     - paragraph: "/You've spent RM3,\\d+\\.\\d+ so far, RM273\\.\\d+ more than last cycle by this day\\. An estimate for payday: RM5,\\d+\\.\\d+\\./"
     - button "Ask Sen about this"
     - text: Where did it go, and what changed?
-    - application: /RM1,\d+\.\d+ RM932\.\d+ RM500\.\d+ RM320\.\d+ RM243\.\d+ RM180\.\d+ RM100\.\d+ RM88\.\d+ Home & bills Meals Family Shopping Groceries Car Cash Phone &internet/
+    - application: /RM1,\d+\.\d+ RM932\.\d+ RM500\.\d+ RM320\.\d+ RM243\.\d+ RM180\.\d+ RM100\.\d+ RM88\.\d+ Home & bills Meals Family Shopping Groceries Car Cash Phone & internet/
     - paragraph: The bar is this cycle; the line is the usual level by this day.
     - group "See the payments in a category":
       - button "Home & bills"
@@ -158,7 +160,37 @@
     - paragraph: /Meals is RM222\.\d+ above its usual level by this day\./
     - button "Ask Sen about this"
     - text: When does the money leak?
-    - img "Each day of the cycle, shaded by treats and extras spent": /1 2 3 4 5 6 7 8 9 \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+/
+    - group "Each day of the cycle, shaded by treats and extras spent":
+      - button /Day 1, RM0\.\d+/
+      - button /Day 2, RM15\.\d+/
+      - button /Day 3, RM11\.\d+/
+      - button /Day 4, RM171\.\d+/
+      - button /Day 5, RM90\.\d+/
+      - button /Day 6, RM0\.\d+/
+      - button /Day 7, RM15\.\d+/
+      - button /Day 8, RM59\.\d+/
+      - button /Day 9, RM0\.\d+/
+      - button /Day \d+, RM0\.\d+/
+      - button /Day \d+, RM0\.\d+/
+      - button /Day \d+, RM0\.\d+/
+      - button /Day \d+, RM0\.\d+/
+      - button /Day \d+, RM14\.\d+/
+      - button /Day \d+, RM15\.\d+/
+      - button /Day \d+, RM0\.\d+/
+      - button /Day \d+, RM0\.\d+/
+      - button /Day \d+, RM0\.\d+/
+      - button /Day \d+, RM0\.\d+/
+      - button /Day \d+, not yet/
+      - button /Day \d+, not yet/
+      - button /Day \d+, not yet/
+      - button /Day \d+, not yet/
+      - button /Day \d+, not yet/
+      - button /Day \d+, not yet/
+      - button /Day \d+, not yet/
+      - button /Day \d+, not yet/
+      - button /Day \d+, not yet/
+      - button /Day \d+, not yet/
+      - button /Day \d+, not yet/
     - table "Treats and extras spent each day":
       - caption: Treats and extras spent each day
       - rowgroup:

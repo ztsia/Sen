@@ -1,0 +1,204 @@
+{
+  "qaFiles": {
+    "from": "checkout",
+    "map": "/home/user/Sen/qa/map"
+  },
+  "agents": {
+    "head": "45ce21278723166cc8e5b4b8d9a578f13dbcfa83",
+    "calls": [
+      {
+        "role": "mapper",
+        "n": 1,
+        "session": "61cacec4-ba48-4428-970e-92669db8b3d5",
+        "model": "haiku",
+        "ok": true,
+        "why": null,
+        "usd": 0.016304529999999998,
+        "turns": 20,
+        "ms": 92880,
+        "tokens": {
+          "input": 32,
+          "output": 10644,
+          "cacheRead": 382833,
+          "cacheWrite": 35755
+        },
+        "at": "2026-12-07T05:45:53.809Z"
+      },
+      {
+        "role": "planner",
+        "n": 1,
+        "session": "715ec247-28a1-48b6-bfec-ff9f9ebcd408",
+        "model": "sonnet",
+        "ok": true,
+        "why": null,
+        "usd": 0.17341639999999997,
+        "turns": 7,
+        "ms": 27787,
+        "tokens": {
+          "input": 14,
+          "output": 2881,
+          "cacheRead": 160664,
+          "cacheWrite": 32128
+        },
+        "at": "2026-12-07T05:46:52.215Z"
+      },
+      {
+        "role": "planner",
+        "n": 2,
+        "session": "715ec247-28a1-48b6-bfec-ff9f9ebcd408",
+        "model": "sonnet",
+        "ok": true,
+        "why": null,
+        "usd": 0.18843639999999998,
+        "turns": 2,
+        "ms": 7497,
+        "tokens": {
+          "input": 20,
+          "output": 3437,
+          "cacheRead": 225464,
+          "cacheWrite": 32870
+        },
+        "at": "2026-12-07T05:46:59.714Z"
+      },
+      {
+        "role": "planner",
+        "n": 3,
+        "session": "715ec247-28a1-48b6-bfec-ff9f9ebcd408",
+        "model": "sonnet",
+        "ok": true,
+        "why": null,
+        "usd": 0.2074101,
+        "turns": 2,
+        "ms": 8399,
+        "tokens": {
+          "input": 26,
+          "output": 4146,
+          "cacheRead": 291941,
+          "cacheWrite": 34176
+        },
+        "at": "2026-12-07T05:47:08.277Z"
+      },
+      {
+        "role": "security",
+        "n": 1,
+        "session": "06d9ebc2-093d-4fa8-bb59-d5b481f6f96f",
+        "model": "sonnet",
+        "ok": true,
+        "why": null,
+        "usd": 0.1091873,
+        "turns": 3,
+        "ms": 8424,
+        "tokens": {
+          "input": 4,
+          "output": 732,
+          "cacheRead": 24353,
+          "cacheWrite": 24856
+        },
+        "at": "2026-12-07T05:47:16.835Z"
+      },
+      {
+        "role": "security",
+        "n": 2,
+        "session": "06d9ebc2-093d-4fa8-bb59-d5b481f6f96f",
+        "model": "sonnet",
+        "ok": true,
+        "why": null,
+        "usd": 0.1183137,
+        "turns": 2,
+        "ms": 4753,
+        "tokens": {
+          "input": 10,
+          "output": 901,
+          "cacheRead": 74517,
+          "cacheWrite": 25458
+        },
+        "at": "2026-12-07T05:47:21.590Z"
+      },
+      {
+        "role": "eyes",
+        "n": 1,
+        "session": "f4492c15-52ae-4418-97a6-62f423cf5c23",
+        "model": "opus",
+        "ok": true,
+        "why": null,
+        "usd": 0.758686,
+        "turns": 33,
+        "ms": 134746,
+        "tokens": {
+          "input": 38,
+          "output": 11783,
+          "cacheRead": 451930,
+          "cacheWrite": 54061
+        },
+        "at": "2026-12-07T05:54:58.751Z"
+      },
+      {
+        "role": "judge",
+        "n": 1,
+        "session": "758da75a-a12c-4f88-82be-540eeebbab01",
+        "model": "sonnet",
+        "ok": true,
+        "why": null,
+        "usd": 0.213699,
+        "turns": 9,
+        "ms": 41784,
+        "tokens": {
+          "input": 18,
+          "output": 5133,
+          "cacheRead": 296330,
+          "cacheWrite": 33175
+        },
+        "at": "2026-12-07T05:55:40.743Z"
+      }
+    ]
+  },
+  "cost-mapper": 0.0163,
+  "cost-plan": 0.2074,
+  "cost-security": 0.1183,
+  "cost-eyes": 0.7587,
+  "cost-judge": 0.2137,
+  "slug": "B08-charts",
+  "mode": "diff",
+  "startedAt": "2026-12-07T05:47:21.679Z",
+  "finishedAt": "2026-12-07T05:52:43.865Z",
+  "head": {
+    "ref": "HEAD",
+    "sha": "45ce21278723166cc8e5b4b8d9a578f13dbcfa83"
+  },
+  "base": {
+    "ref": "d32d5c872f13c125ee0d6c9fe1642aa7360df5e7",
+    "sha": "d32d5c872f13c125ee0d6c9fe1642aa7360df5e7",
+    "cached": false
+  },
+  "maps": {
+    "head": "1c7bbd357b70871ac3a44d9e4d67efc8e87b2327c0f57752accd1a1ad0f7ebf3",
+    "base": "59a9cd0013033aa200309d251d2afc02887a69aa83b5325f0a2107375eb7aadc"
+  },
+  "exit": 1,
+  "sandboxes": {
+    "base": {
+      "name": "qa-d32d5c872f",
+      "state": "up",
+      "ms": 5156
+    },
+    "head": {
+      "name": "qa-45ce212787",
+      "state": "reused",
+      "ms": 35
+    }
+  },
+  "cache": {
+    "hit": false,
+    "dir": "/home/user/Sen/qa-artifacts/cache/base-d32d5c872f-59a9cd001303"
+  },
+  "plugin": "2.0.2",
+  "warnings": ["uncommitted changes are not in the run: it captures commits"],
+  "stubs": [],
+  "verdicts": [
+    {
+      "head": "45ce21278723166cc8e5b4b8d9a578f13dbcfa83",
+      "verdict": "NEEDS YOU",
+      "at": "2026-12-07T05:55:40.971Z"
+    }
+  ]
+}
